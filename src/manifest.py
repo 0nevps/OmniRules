@@ -16,6 +16,7 @@ class RulesetArtifactMeta:
     name: str
     description: str
     rules: list[Rule]
+    group: str = "General"
     files: list[Path] = field(default_factory=list)
 
 
@@ -52,6 +53,7 @@ def write_manifest(
             }
 
         rulesets_payload[meta.name] = {
+            "group": meta.group,
             "description": meta.description,
             "total_rules": len(meta.rules),
             "counts_by_type": _counts_by_type(meta.rules),
@@ -87,45 +89,56 @@ def write_ruleset_readme(
         "",
         "## Overview",
         "",
-        "| Ruleset | Description | Total | Domain | IP | Other |",
-        "| :--- | :--- | ---: | ---: | ---: | ---: |",
+        "| Group | Ruleset | Description | Total | Domain | IP | Other |",
+        "| :--- | :--- | :--- | ---: | ---: | ---: | ---: |",
     ]
 
-    sorted_metas = sorted(metas, key=lambda m: m.name)
-    for meta in sorted_metas:
-        counts = Counter(r.type for r in meta.rules)
-        domain_cnt = (
-            counts[RuleType.DOMAIN]
-            + counts[RuleType.DOMAIN_SUFFIX]
-            + counts[RuleType.DOMAIN_KEYWORD]
-            + counts[RuleType.DOMAIN_REGEX]
-        )
-        ip_cnt = counts[RuleType.IP_CIDR] + counts[RuleType.IP_CIDR6] + counts[RuleType.IP_ASN]
-        other_cnt = len(meta.rules) - domain_cnt - ip_cnt
-        desc = meta.description.replace("|", "\\|")
-        lines.append(
-            f"| `{meta.name}` | {desc} | {len(meta.rules)} | {domain_cnt} | {ip_cnt} | {other_cnt} |"
-        )
+    # Preserve group appearance order, keep rulesets deterministic within each group
+    grouped: dict[str, list[RulesetArtifactMeta]] = {}
+    for meta in metas:
+        grouped.setdefault(meta.group, []).append(meta)
+
+    ordered_metas: list[RulesetArtifactMeta] = []
+    for group_name, group_items in grouped.items():
+        for meta in group_items:
+            ordered_metas.append(meta)
+            counts = Counter(r.type for r in meta.rules)
+            domain_cnt = (
+                counts[RuleType.DOMAIN]
+                + counts[RuleType.DOMAIN_SUFFIX]
+                + counts[RuleType.DOMAIN_KEYWORD]
+                + counts[RuleType.DOMAIN_REGEX]
+            )
+            ip_cnt = counts[RuleType.IP_CIDR] + counts[RuleType.IP_CIDR6] + counts[RuleType.IP_ASN]
+            other_cnt = len(meta.rules) - domain_cnt - ip_cnt
+            desc = meta.description.replace("|", "\\|")
+            grp = group_name.replace("|", "\\|")
+            lines.append(
+                f"| {grp} | `{meta.name}` | {desc} | {len(meta.rules)} | {domain_cnt} | {ip_cnt} | {other_cnt} |"
+            )
 
     lines.extend(["", "## Direct Subscription Links", ""])
 
-    for meta in sorted_metas:
-        lines.append(f"### `{meta.name}`")
-        if meta.description:
+    for group_name, group_items in grouped.items():
+        lines.append(f"### {group_name}")
+        lines.append("")
+        for meta in group_items:
+            lines.append(f"#### `{meta.name}`")
+            if meta.description:
+                lines.append("")
+                lines.append(meta.description)
             lines.append("")
-            lines.append(meta.description)
-        lines.append("")
-        lines.append("| Client / Artifact | File | Raw URL |")
-        lines.append("| :--- | :--- | :--- |")
+            lines.append("| Client / Artifact | File | Raw URL |")
+            lines.append("| :--- | :--- | :--- |")
 
-        rel_paths = sorted(
-            f.relative_to(out_dir).as_posix() for f in meta.files if f.is_file()
-        )
-        for rel in rel_paths:
-            client = rel.split("/", 1)[0]
-            url = f"{base_url}/{rel}"
-            lines.append(f"| `{client}` | `{rel}` | `{url}` |")
-        lines.append("")
+            rel_paths = sorted(
+                f.relative_to(out_dir).as_posix() for f in meta.files if f.is_file()
+            )
+            for rel in rel_paths:
+                client = rel.split("/", 1)[0]
+                url = f"{base_url}/{rel}"
+                lines.append(f"| `{client}` | `{rel}` | `{url}` |")
+            lines.append("")
 
     dest = out_dir / "README.md"
     dest.write_text("\n".join(lines), encoding="utf-8")

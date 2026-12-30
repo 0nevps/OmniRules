@@ -216,6 +216,7 @@ class TestConfigLoader:
               on_source_error: warn
             rulesets:
               demo:
+                group: "AI"
                 description: "Demo"
                 min_rules: 2
                 sources: []
@@ -226,6 +227,7 @@ class TestConfigLoader:
             encoding="utf-8",
         )
         cfg = load_config(cfg_file)
+        assert cfg.rulesets["demo"].group == "AI"
         assert cfg.rulesets["demo"].targets == ["mihomo", "surge"]
         assert cfg.rulesets["demo"].collapse_domain is False
         assert cfg.rulesets["demo"].on_source_error == "warn"

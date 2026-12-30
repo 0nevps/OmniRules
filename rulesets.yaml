@@ -5,39 +5,342 @@ defaults:
   on_source_error: fail
 
 rulesets:
-  ai:
-    description: "AI services (ChatGPT, Claude, Gemini, Cursor, etc.)"
-    min_rules: 50
-    sources:
-      - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-!cn.list
-        format: domain-list
-      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/OpenAI/OpenAI.list
-        format: classical
-    exclude:
-      files:
-        - custom/ai_exclude.list
-      inline: []
-    include:
-      files:
-        - custom/ai_include.list
-      inline: []
-
+  # ============================================================================
+  # 1. 个人最高优先级自定义（Custom）
+  # ============================================================================
   direct:
-    description: "Personal direct rules"
+    group: "Custom"
+    description: "Personal high-priority direct rules"
     min_rules: 1
-    targets: [mihomo, surge, loon, egern, qx]
     sources: []
     include:
       files:
         - custom/direct_include.list
-      inline: []
 
   proxy:
-    description: "Personal proxy rules"
+    group: "Custom"
+    description: "Personal high-priority proxy rules"
     min_rules: 1
-    targets: [mihomo, surge, loon, egern, qx]
     sources: []
     include:
       files:
         - custom/proxy_include.list
-      inline: []
+
+  # ============================================================================
+  # 2. 广告、隐私追踪与劫持拦截（Reject）
+  # ============================================================================
+  ads:
+    group: "Reject"
+    description: "Ad blocking & privacy trackers"
+    min_rules: 300
+    sources:
+      - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ads-all.list
+        format: domain-list
+    exclude:
+      files:
+        - custom/ads_exclude.list
+    include:
+      files:
+        - custom/ads_include.list
+
+  httpdns:
+    group: "Reject"
+    description: "HTTPDNS & DNS hijacking blocklist"
+    min_rules: 20
+    sources:
+      - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-httpdns-cn.list
+        format: domain-list
+      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Hijacking/Hijacking.list
+        format: classical
+
+  # ============================================================================
+  # 3. AI 服务（细粒度独立 + 全量聚合）
+  # ============================================================================
+  openai:
+    group: "AI"
+    description: "OpenAI / ChatGPT / Sora"
+    min_rules: 15
+    sources:
+      - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/openai.list
+        format: domain-list
+      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/OpenAI/OpenAI.list
+        format: classical
+
+  claude:
+    group: "AI"
+    description: "Anthropic / Claude"
+    min_rules: 10
+    sources:
+      - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/anthropic.list
+        format: domain-list
+      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Claude/Claude.list
+        format: classical
+
+  gemini:
+    group: "AI"
+    description: "Google Gemini / AI Studio"
+    min_rules: 20
+    sources:
+      - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/google-gemini.list
+        format: domain-list
+      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Gemini/Gemini.list
+        format: classical
+
+  copilot:
+    group: "AI"
+    description: "AI Coding (GitHub Copilot, Cursor, Windsurf, Codeium, etc.)"
+    min_rules: 20
+    sources:
+      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Copilot/Copilot.list
+        format: classical
+    include:
+      files:
+        - custom/copilot_include.list
+
+  ai:
+    group: "AI"
+    description: "All non-CN AI services (aggregated: OpenAI + Claude + Gemini + AI Coding + others)"
+    min_rules: 100
+    sources:
+      - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-!cn.list
+        format: domain-list
+      - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/openai.list
+        format: domain-list
+      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/OpenAI/OpenAI.list
+        format: classical
+      - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/anthropic.list
+        format: domain-list
+      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Claude/Claude.list
+        format: classical
+      - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/google-gemini.list
+        format: domain-list
+      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Gemini/Gemini.list
+        format: classical
+      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Copilot/Copilot.list
+        format: classical
+    exclude:
+      files:
+        - custom/ai_exclude.list
+    include:
+      files:
+        - custom/ai_include.list
+        - custom/copilot_include.list
+
+  # ============================================================================
+  # 4. 流媒体（细粒度独立 + 海外流媒体聚合）
+  # ============================================================================
+  youtube:
+    group: "Streaming"
+    description: "YouTube / YouTube Music"
+    min_rules: 50
+    sources:
+      - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/youtube.list
+        format: domain-list
+      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/YouTube/YouTube.list
+        format: classical
+
+  netflix:
+    group: "Streaming"
+    description: "Netflix (domains + IP CIDRs)"
+    min_rules: 50
+    sources:
+      - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/netflix.list
+        format: domain-list
+      - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/netflix.list
+        format: ipcidr-list
+
+  disney:
+    group: "Streaming"
+    description: "Disney+"
+    min_rules: 50
+    sources:
+      - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/disney.list
+        format: domain-list
+
+  tiktok:
+    group: "Streaming"
+    description: "TikTok (International)"
+    min_rules: 15
+    sources:
+      - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/tiktok.list
+        format: domain-list
+
+  spotify:
+    group: "Streaming"
+    description: "Spotify"
+    min_rules: 10
+    sources:
+      - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/spotify.list
+        format: domain-list
+
+  bilibili:
+    group: "Streaming"
+    description: "BiliBili (for direct or HK/TW anime unlock)"
+    min_rules: 20
+    sources:
+      - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/bilibili.list
+        format: domain-list
+
+  streaming:
+    group: "Streaming"
+    description: "Global streaming media (aggregated: YouTube + Netflix + Disney+ + HBO + PrimeVideo + Hulu + Spotify + TikTok)"
+    min_rules: 200
+    sources:
+      - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/youtube.list
+        format: domain-list
+      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/YouTube/YouTube.list
+        format: classical
+      - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/netflix.list
+        format: domain-list
+      - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/netflix.list
+        format: ipcidr-list
+      - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/disney.list
+        format: domain-list
+      - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/hbo.list
+        format: domain-list
+      - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/primevideo.list
+        format: domain-list
+      - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/hulu.list
+        format: domain-list
+      - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/spotify.list
+        format: domain-list
+      - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/tiktok.list
+        format: domain-list
+
+  # ============================================================================
+  # 5. 社交与即时通讯（细粒度独立 + 聚合）
+  # ============================================================================
+  telegram:
+    group: "Social"
+    description: "Telegram (domains + official IP CIDRs)"
+    min_rules: 15
+    sources:
+      - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/telegram.list
+        format: domain-list
+      - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/telegram.list
+        format: ipcidr-list
+
+  twitter:
+    group: "Social"
+    description: "X / Twitter (domains + IP CIDRs)"
+    min_rules: 20
+    sources:
+      - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/twitter.list
+        format: domain-list
+      - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/twitter.list
+        format: ipcidr-list
+
+  discord:
+    group: "Social"
+    description: "Discord"
+    min_rules: 10
+    sources:
+      - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/discord.list
+        format: domain-list
+
+  social:
+    group: "Social"
+    description: "Global social platforms (aggregated: Telegram + X/Twitter + Discord + Instagram + Reddit + WhatsApp)"
+    min_rules: 80
+    sources:
+      - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/telegram.list
+        format: domain-list
+      - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/telegram.list
+        format: ipcidr-list
+      - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/twitter.list
+        format: domain-list
+      - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/twitter.list
+        format: ipcidr-list
+      - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/discord.list
+        format: domain-list
+      - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/instagram.list
+        format: domain-list
+      - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/reddit.list
+        format: domain-list
+      - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/whatsapp.list
+        format: domain-list
+
+  # ============================================================================
+  # 6. 开发者服务（细粒度独立 + 聚合）
+  # ============================================================================
+  github:
+    group: "Dev"
+    description: "GitHub / GitHub Assets / Releases"
+    min_rules: 15
+    sources:
+      - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/github.list
+        format: domain-list
+
+  dev:
+    group: "Dev"
+    description: "Developer platforms & package registries (GitHub, Docker, npm, PyPI, etc.)"
+    min_rules: 200
+    sources:
+      - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-dev.list
+        format: domain-list
+      - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/github.list
+        format: domain-list
+
+  # ============================================================================
+  # 7. 科技大厂与系统生态（Tech）
+  # ============================================================================
+  apple_cn:
+    group: "Tech"
+    description: "Apple services with CN CDN acceleration (recommended DIRECT)"
+    min_rules: 50
+    sources:
+      - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/apple-cn.list
+        format: domain-list
+
+  apple:
+    group: "Tech"
+    description: "Apple global services"
+    min_rules: 300
+    sources:
+      - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/apple.list
+        format: domain-list
+
+  google:
+    group: "Tech"
+    description: "Google services (Search, Gmail, Drive, Cloud, etc.)"
+    min_rules: 300
+    sources:
+      - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/google.list
+        format: domain-list
+
+  microsoft:
+    group: "Tech"
+    description: "Microsoft services (Office 365, OneDrive, Bing, Azure, etc.)"
+    min_rules: 200
+    sources:
+      - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/microsoft.list
+        format: domain-list
+
+  # ============================================================================
+  # 8. 局域网与国内直连兜底（Direct & LAN）
+  # ============================================================================
+  lan:
+    group: "Direct & LAN"
+    description: "Private / LAN domains & RFC1918/RFC6598/ULA IP CIDRs"
+    min_rules: 50
+    sources:
+      - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/private.list
+        format: domain-list
+      - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/private.list
+        format: ipcidr-list
+
+  cn_domain:
+    group: "Direct & LAN"
+    description: "Mainland China domains (DIRECT)"
+    min_rules: 10000
+    sources:
+      - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cn.list
+        format: domain-list
+
+  cn_ip:
+    group: "Direct & LAN"
+    description: "Mainland China IPv4/IPv6 CIDRs (collapsed, DIRECT)"
+    min_rules: 1000
+    sources:
+      - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/cn.list
+        format: ipcidr-list

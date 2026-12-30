@@ -1,0 +1,8 @@
+# 本地补充的 AI 编程工具规则（同步合并进 copilot 与 ai）
+DOMAIN-SUFFIX,cursor.sh
+DOMAIN-SUFFIX,cursor.com
+DOMAIN-SUFFIX,cursorapi.com
+DOMAIN-SUFFIX,codeium.com
+DOMAIN-SUFFIX,windsurf.com
+DOMAIN-SUFFIX,augmentcode.com
+DOMAIN-SUFFIX,zed.dev

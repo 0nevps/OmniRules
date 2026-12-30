@@ -272,6 +272,7 @@ def cmd_build(args: argparse.Namespace) -> int:
             RulesetArtifactMeta(
                 name=rs.name,
                 description=rs.description,
+                group=rs.group,
                 rules=result.rules,
                 files=emitted_files,
             )

@@ -199,6 +199,7 @@ class DefaultsConfig:
 class RulesetConfig:
     name: str
     description: str = ""
+    group: str = "General"
     min_rules: int = 1
     targets: list[str] = field(default_factory=lambda: list(VALID_TARGETS))
     collapse_cidr: bool = True
@@ -299,6 +300,7 @@ def load_config(config_path: Path) -> HubConfig:
 
         ctx = f"rulesets.{name}"
         description = str(raw_rs.get("description", ""))
+        group = str(raw_rs.get("group", "General")).strip() or "General"
         min_rules = raw_rs.get("min_rules", 1)
         if not isinstance(min_rules, int) or isinstance(min_rules, bool) or min_rules < 0:
             raise ConfigError(f"{ctx}.min_rules: must be a non-negative integer")
@@ -353,6 +355,7 @@ def load_config(config_path: Path) -> HubConfig:
         rulesets[name] = RulesetConfig(
             name=name,
             description=description,
+            group=group,
             min_rules=min_rules,
             targets=targets,
             collapse_cidr=collapse_cidr,
