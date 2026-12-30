@@ -127,7 +127,60 @@ rulesets:
         - custom/copilot_include.list
 
   # ============================================================================
-  # 4. 流媒体（细粒度独立 + 海外流媒体聚合）
+  # 4. 加密货币与 Web3（细粒度头部交易所 + 全量聚合，便于避开风控地区节点）
+  # ============================================================================
+  binance:
+    group: "Crypto"
+    description: "Binance (recommended non-US compliant node, e.g. JP/TW)"
+    min_rules: 20
+    sources:
+      - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/binance.list
+        format: domain-list
+      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Binance/Binance.list
+        format: classical
+
+  okx:
+    group: "Crypto"
+    description: "OKX exchange"
+    min_rules: 5
+    sources:
+      - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/okx.list
+        format: domain-list
+      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/OKX/OKX.list
+        format: classical
+
+  bybit:
+    group: "Crypto"
+    description: "Bybit exchange"
+    min_rules: 10
+    sources:
+      - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/bybit.list
+        format: domain-list
+
+  crypto:
+    group: "Crypto"
+    description: "Cryptocurrency exchanges, wallets & Web3 services (aggregated)"
+    min_rules: 150
+    sources:
+      - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-cryptocurrency.list
+        format: domain-list
+      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Crypto/Crypto.list
+        format: classical
+      - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/binance.list
+        format: domain-list
+      - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/okx.list
+        format: domain-list
+      - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/bybit.list
+        format: domain-list
+    exclude:
+      files:
+        - custom/crypto_exclude.list
+    include:
+      files:
+        - custom/crypto_include.list
+
+  # ============================================================================
+  # 5. 流媒体（细粒度独立 + 海外流媒体聚合）
   # ============================================================================
   youtube:
     group: "Streaming"
@@ -208,7 +261,7 @@ rulesets:
         format: domain-list
 
   # ============================================================================
-  # 5. 社交与即时通讯（细粒度独立 + 聚合）
+  # 6. 社交与即时通讯（细粒度独立 + 聚合）
   # ============================================================================
   telegram:
     group: "Social"
@@ -261,7 +314,7 @@ rulesets:
         format: domain-list
 
   # ============================================================================
-  # 6. 开发者服务（细粒度独立 + 聚合）
+  # 7. 开发者服务（细粒度独立 + 聚合）
   # ============================================================================
   github:
     group: "Dev"
@@ -282,7 +335,7 @@ rulesets:
         format: domain-list
 
   # ============================================================================
-  # 7. 科技大厂与系统生态（Tech）
+  # 8. 科技大厂与系统生态（Tech）
   # ============================================================================
   apple_cn:
     group: "Tech"
@@ -317,7 +370,7 @@ rulesets:
         format: domain-list
 
   # ============================================================================
-  # 8. 局域网与国内直连兜底（Direct & LAN）
+  # 9. 局域网与国内直连兜底（Direct & LAN）
   # ============================================================================
   lan:
     group: "Direct & LAN"

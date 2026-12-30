@@ -14,12 +14,13 @@
 | 2 | **Reject** | `ads`、`httpdns` | `REJECT`（广告拦截与 HTTPDNS 拦截） |
 | 3 | **Custom** | `proxy` | `PROXY`（最高优先级强制代理） |
 | 4 | **AI** | `openai` / `claude` / `gemini` / `copilot`（或聚合 `ai`） | 专用 AI 节点（如 US / SG） |
-| 5 | **Streaming** | `youtube` / `netflix` / `disney` / `tiktok` / `spotify` / `bilibili`（或聚合 `streaming`） | 对应解锁流媒体节点（`bilibili` 可直连或港澳台） |
-| 6 | **Social** | `telegram` / `twitter` / `discord`（或聚合 `social`） | 代理节点（`telegram` 建议固定低延迟节点） |
-| 7 | **Dev** | `github`（或聚合 `dev`） | 代理节点 |
-| 8 | **Tech** | `apple_cn` → `apple`、`google`、`microsoft` | `apple_cn` 走 `DIRECT`，其余按需直连或代理 |
-| 9 | **Direct & LAN** | `lan` → `cn_domain` → `cn_ip` | `DIRECT`（局域网与国内直连） |
-| 10 | **兜底** | `MATCH` / `FINAL` | `PROXY`（海外白名单模式） |
+| 5 | **Crypto** | `binance` / `okx` / `bybit`（或聚合 `crypto`） | 专用合规节点（如 JP / TW，避开受限地区 IP） |
+| 6 | **Streaming** | `youtube` / `netflix` / `disney` / `tiktok` / `spotify` / `bilibili`（或聚合 `streaming`） | 对应解锁流媒体节点（`bilibili` 可直连或港澳台） |
+| 7 | **Social** | `telegram` / `twitter` / `discord`（或聚合 `social`） | 代理节点（`telegram` 建议固定低延迟节点） |
+| 8 | **Dev** | `github`（或聚合 `dev`） | 代理节点 |
+| 9 | **Tech** | `apple_cn` → `apple`、`google`、`microsoft` | `apple_cn` 走 `DIRECT`，其余按需直连或代理 |
+| 10 | **Direct & LAN** | `lan` → `cn_domain` → `cn_ip` | `DIRECT`（局域网与国内直连） |
+| 11 | **兜底** | `MATCH` / `FINAL` | `PROXY`（海外白名单模式） |
 
 ## 快速开始
 
