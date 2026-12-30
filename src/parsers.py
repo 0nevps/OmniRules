@@ -447,7 +447,7 @@ def parse_rules(
     actual_fmt = detect_format(content, source_hint) if fmt == "auto" else fmt
     source_name = source_hint or f"<{actual_fmt}>"
 
-    if actual_fmt in ("classical", "surge"):
+    if actual_fmt in ("classical", "surge", "shadowrocket"):
         return _parse_classical(content, _CLASSICAL_TYPE_MAP, source_name, strict)
     if actual_fmt == "qx":
         return _parse_classical(content, _QX_TYPE_MAP, source_name, strict)

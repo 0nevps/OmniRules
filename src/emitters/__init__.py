@@ -32,6 +32,7 @@ def emit_target(
     from src.emitters.egern import emit_egern
     from src.emitters.mihomo import emit_mihomo
     from src.emitters.qx import emit_qx
+    from src.emitters.shadowrocket import emit_shadowrocket
     from src.emitters.singbox import emit_singbox
     from src.emitters.surge import emit_loon, emit_surge
 
@@ -43,6 +44,8 @@ def emit_target(
         return emit_egern(ruleset_name, rules, out_dir)
     if target == "qx":
         return emit_qx(ruleset_name, rules, out_dir)
+    if target == "shadowrocket":
+        return emit_shadowrocket(ruleset_name, rules, out_dir)
     if target == "mihomo":
         return emit_mihomo(
             ruleset_name,

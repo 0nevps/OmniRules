@@ -13,6 +13,7 @@ from src.cli import main as cli_main
 from src.emitters.egern import emit_egern
 from src.emitters.mihomo import emit_mihomo
 from src.emitters.qx import emit_qx
+from src.emitters.shadowrocket import emit_shadowrocket
 from src.emitters.singbox import emit_singbox
 from src.emitters.surge import emit_loon, emit_surge
 from src.models import Rule, RuleType
@@ -101,6 +102,31 @@ class TestEmitters:
             "IP6-CIDR,2606:4700::/32",
             "IP-ASN,13335",
         ]
+
+    def test_shadowrocket_emitter_and_roundtrip(self, tmp_path: Path) -> None:
+        rules = [
+            *_sample_rules(),
+            Rule(RuleType.DST_PORT, "443"),
+        ]
+        res = emit_shadowrocket("ai", rules, tmp_path)
+        assert [p.name for p in res.files] == ["ai.list"]
+        # DOMAIN-REGEX and PROCESS-NAME skipped
+        assert len(res.warnings) == 2
+        sr_text = (tmp_path / "shadowrocket" / "ai.list").read_text(encoding="utf-8")
+        assert sr_text.splitlines() == [
+            "DOMAIN,api.example.com",
+            "DOMAIN-SUFFIX,anthropic.com",
+            "DOMAIN-KEYWORD,openai",
+            "IP-CIDR,104.18.0.0/16,no-resolve",
+            "IP-CIDR,2606:4700::/32,no-resolve",
+            "IP-ASN,13335,no-resolve",
+            "DEST-PORT,443",
+        ]
+        parsed, warns = parse_rules(sr_text, fmt="shadowrocket")
+        assert warns == []
+        assert parsed == {
+            r for r in rules if r.type not in (RuleType.DOMAIN_REGEX, RuleType.PROCESS_NAME)
+        }
 
     def test_mihomo_emitter_text_and_extra(self, tmp_path: Path) -> None:
         rules = _sample_rules()
@@ -209,7 +235,7 @@ class TestCLIEndToEnd:
         cfg.write_text(
             f"""
 defaults:
-  targets: [mihomo, sing-box, surge, loon, egern, qx]
+  targets: [mihomo, sing-box, surge, loon, egern, qx, sr]
   collapse_cidr: true
   collapse_domain: true
   on_source_error: fail
@@ -258,4 +284,4 @@ rulesets:
         capsys.readouterr()
         assert cli_main(["diff", "--old", str(dist1), "--new", str(dist3), "--json"]) == 0
         diff_changed = json.loads(capsys.readouterr().out)
-        assert diff_changed["changed_files"] == 6  # surge, loon, egern, qx, mihomo/ai.list, singbox/ai.json
+        assert diff_changed["changed_files"] == 7  # surge, loon, egern, qx, shadowrocket, mihomo/ai.list, singbox/ai.json

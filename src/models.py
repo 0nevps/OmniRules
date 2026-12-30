@@ -40,12 +40,21 @@ RULE_TYPE_ORDER: dict[RuleType, int] = {
     RuleType.DST_PORT: 8,
 }
 
-VALID_TARGETS: tuple[str, ...] = ("mihomo", "singbox", "surge", "loon", "egern", "qx")
-_TARGET_ALIASES: dict[str, str] = {"sing-box": "singbox"}
+VALID_TARGETS: tuple[str, ...] = (
+    "mihomo",
+    "singbox",
+    "surge",
+    "loon",
+    "egern",
+    "qx",
+    "shadowrocket",
+)
+_TARGET_ALIASES: dict[str, str] = {"sing-box": "singbox", "sr": "shadowrocket"}
 VALID_FORMATS: tuple[str, ...] = (
     "auto",
     "classical",
     "surge",
+    "shadowrocket",
     "qx",
     "clash-yaml",
     "domain-list",
