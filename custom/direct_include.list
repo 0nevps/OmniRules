@@ -1,0 +1,5 @@
+# 本地自定义直连规则（不写策略名）
+DOMAIN-SUFFIX,localhost
+IP-CIDR,10.0.0.0/8
+IP-CIDR,172.16.0.0/12
+IP-CIDR,192.168.0.0/16
