@@ -92,6 +92,45 @@ jobs:
           sudo mv /tmp/mihomo /usr/local/bin/mihomo
           mihomo -v
 
+      - name: Install sing-box binary
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          DOWNLOAD_URL=$(python3 - <<'PY'
+          import json, os, re, urllib.request
+          req = urllib.request.Request(
+              "https://api.github.com/repos/SagerNet/sing-box/releases/latest",
+              headers={
+                  "Accept": "application/vnd.github+json",
+                  "Authorization": f"Bearer {os.environ['GH_TOKEN']}",
+                  "User-Agent": "RulesetHub-CI",
+              },
+          )
+          with urllib.request.urlopen(req, timeout=30) as resp:
+              release = json.load(resp)
+          chosen = None
+          for asset in release.get("assets", []):
+              name = asset.get("name", "")
+              if re.match(r"^sing-box-[^-]+-linux-amd64\.tar\.gz$", name):
+                  chosen = asset.get("browser_download_url")
+                  break
+          if not chosen:
+              raise SystemExit("Could not find sing-box linux-amd64 release asset")
+          print(chosen)
+          PY
+          )
+          echo "Downloading sing-box from: $DOWNLOAD_URL"
+          curl -fSL "$DOWNLOAD_URL" -o /tmp/sing-box.tar.gz
+          mkdir -p /tmp/sing-box-extract
+          tar -xzf /tmp/sing-box.tar.gz -C /tmp/sing-box-extract
+          SINGBOX_PATH=$(find /tmp/sing-box-extract -type f -name sing-box | head -n 1)
+          chmod +x "$SINGBOX_PATH"
+          sudo mv "$SINGBOX_PATH" /usr/local/bin/sing-box
+          rm -rf /tmp/sing-box.tar.gz /tmp/sing-box-extract
+          sing-box version
+
       - name: Build all rulesets
         if: github.event_name != 'pull_request'
         run: |
@@ -132,12 +171,12 @@ jobs:
           git add -A
 
           if [ "$IS_NEW_BRANCH" = "false" ]; then
-            if git diff --cached --quiet -- surge loon egern qx mihomo; then
-              echo "No rule changes detected across surge/loon/egern/qx/mihomo; skipping commit."
+            if git diff --cached --quiet -- surge loon egern qx mihomo singbox; then
+              echo "No rule changes detected across surge/loon/egern/qx/mihomo/singbox; skipping commit."
               exit 0
             fi
           fi
 
-          DIFF_SUMMARY=$(git diff --cached --shortstat -- surge loon egern qx mihomo || true)
+          DIFF_SUMMARY=$(git diff --cached --shortstat -- surge loon egern qx mihomo singbox || true)
           git commit -m "chore(ruleset): update compiled rulesets" -m "${DIFF_SUMMARY}"
           git push origin ruleset

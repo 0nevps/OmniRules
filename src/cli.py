@@ -15,6 +15,7 @@ from typing import Sequence
 
 from src.emitters import emit_target
 from src.emitters.mihomo import MihomoCompileError
+from src.emitters.singbox import SingboxCompileError
 from src.fetcher import FetchError, Fetcher
 from src.manifest import RulesetArtifactMeta, sha256_file, write_manifest, write_ruleset_readme
 from src.models import (
@@ -191,6 +192,8 @@ def cmd_build(args: argparse.Namespace) -> int:
     fetcher = Fetcher(cache_dir=cache_dir, cache_ttl=args.cache_ttl)
     compile_mrs = not args.no_mrs
     mihomo_bin = args.mihomo_bin
+    compile_srs = not args.no_srs
+    singbox_bin = args.singbox_bin
 
     metas: list[RulesetArtifactMeta] = []
 
@@ -251,8 +254,10 @@ def cmd_build(args: argparse.Namespace) -> int:
                     out_dir,
                     compile_mrs=compile_mrs,
                     mihomo_bin=mihomo_bin,
+                    compile_srs=compile_srs,
+                    singbox_bin=singbox_bin,
                 )
-            except MihomoCompileError as exc:
+            except (MihomoCompileError, SingboxCompileError) as exc:
                 print(f"ERROR: {exc}", file=sys.stderr)
                 return 1
 
@@ -311,7 +316,7 @@ def cmd_diff(args: argparse.Namespace) -> int:
             continue
         old_p = old_files.get(rel)
         new_p = new_files.get(rel)
-        is_binary = rel.endswith(".mrs")
+        is_binary = rel.endswith((".mrs", ".srs"))
 
         if old_p is None and new_p is not None:
             if is_binary:
@@ -395,6 +400,12 @@ def build_parser() -> argparse.ArgumentParser:
         "--mihomo-bin",
         default=os.environ.get("MIHOMO_BIN", "mihomo"),
         help="Path or name of mihomo binary (default: mihomo)",
+    )
+    p_build.add_argument("--no-srs", action="store_true", help="Skip compiling sing-box .srs files")
+    p_build.add_argument(
+        "--singbox-bin",
+        default=os.environ.get("SINGBOX_BIN", "sing-box"),
+        help="Path or name of sing-box binary (default: sing-box)",
     )
     p_build.add_argument(
         "--cache-dir",

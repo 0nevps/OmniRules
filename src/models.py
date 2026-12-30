@@ -40,7 +40,8 @@ RULE_TYPE_ORDER: dict[RuleType, int] = {
     RuleType.DST_PORT: 8,
 }
 
-VALID_TARGETS: tuple[str, ...] = ("mihomo", "surge", "loon", "egern", "qx")
+VALID_TARGETS: tuple[str, ...] = ("mihomo", "singbox", "surge", "loon", "egern", "qx")
+_TARGET_ALIASES: dict[str, str] = {"sing-box": "singbox"}
 VALID_FORMATS: tuple[str, ...] = (
     "auto",
     "classical",
@@ -50,6 +51,7 @@ VALID_FORMATS: tuple[str, ...] = (
     "domain-list",
     "ipcidr-list",
     "egern-yaml",
+    "singbox-json",
 )
 VALID_ON_SOURCE_ERROR: tuple[str, ...] = ("fail", "warn")
 
@@ -225,12 +227,17 @@ def _validate_targets(targets: Any, context: str) -> list[str]:
         raise ConfigError(f"{context}: 'targets' must be a non-empty list")
     result: list[str] = []
     for t in targets:
-        if not isinstance(t, str) or t not in VALID_TARGETS:
+        if not isinstance(t, str):
             raise ConfigError(
                 f"{context}: invalid target {t!r} (valid: {', '.join(VALID_TARGETS)})"
             )
-        if t not in result:
-            result.append(t)
+        canonical = _TARGET_ALIASES.get(t.strip().lower(), t.strip().lower())
+        if canonical not in VALID_TARGETS:
+            raise ConfigError(
+                f"{context}: invalid target {t!r} (valid: {', '.join(VALID_TARGETS)})"
+            )
+        if canonical not in result:
+            result.append(canonical)
     return result
 
 

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import ipaddress
+import json
 import re
 from typing import Iterable
 
@@ -322,8 +323,68 @@ def _parse_egern_yaml(content: str, source_name: str, strict: bool) -> tuple[set
     return rules, warnings
 
 
+def _as_str_list(val: object) -> list[str]:
+    if val is None:
+        return []
+    if isinstance(val, list):
+        return [str(x) for x in val if x is not None]
+    return [str(val)]
+
+
+def _parse_singbox_json(content: str, source_name: str, strict: bool) -> tuple[set[Rule], list[str]]:
+    rules: set[Rule] = set()
+    warnings: list[str] = []
+    try:
+        doc = json.loads(content)
+    except json.JSONDecodeError as exc:
+        raise ParseError(f"{source_name}: invalid JSON: {exc}") from exc
+
+    if not isinstance(doc, dict) or not isinstance(doc.get("rules"), list):
+        raise ParseError(f"{source_name}: singbox-json missing top-level 'rules' list")
+
+    field_map: tuple[tuple[str, RuleType], ...] = (
+        ("domain", RuleType.DOMAIN),
+        ("domain_suffix", RuleType.DOMAIN_SUFFIX),
+        ("domain_keyword", RuleType.DOMAIN_KEYWORD),
+        ("domain_regex", RuleType.DOMAIN_REGEX),
+        ("ip_cidr", RuleType.IP_CIDR),
+        ("process_name", RuleType.PROCESS_NAME),
+    )
+
+    for r_idx, rule_obj in enumerate(doc["rules"], start=1):
+        if not isinstance(rule_obj, dict):
+            continue
+        for key, rtype in field_map:
+            for item in _as_str_list(rule_obj.get(key)):
+                parsed = normalize_rule(rtype, item)
+                if parsed is None:
+                    msg = f"{source_name}:rules[{r_idx}].{key}: invalid value {item!r}"
+                    if strict:
+                        raise ParseError(msg)
+                    warnings.append(msg)
+                    continue
+                rules.add(parsed)
+
+        for item in _as_str_list(rule_obj.get("port")):
+            parsed = normalize_rule(RuleType.DST_PORT, item)
+            if parsed is not None:
+                rules.add(parsed)
+
+        for item in _as_str_list(rule_obj.get("port_range")):
+            # Convert sing-box "1000:2000" to IR "1000-2000"
+            normalized_range = item.strip().replace(":", "-")
+            parsed = normalize_rule(RuleType.DST_PORT, normalized_range)
+            if parsed is not None:
+                rules.add(parsed)
+
+    return rules, warnings
+
+
 def detect_format(content: str, source_hint: str = "") -> str:
     """Heuristically detect upstream ruleset format from URL hint and first 20 content lines."""
+    stripped_start = content.lstrip()
+    if stripped_start.startswith("{") and '"rules"' in stripped_start[:512]:
+        return "singbox-json"
     sample_lines: list[str] = []
     for raw in content.splitlines():
         s = raw.strip()
@@ -398,6 +459,8 @@ def parse_rules(
         return _parse_ipcidr_list(content, source_name, strict)
     if actual_fmt == "egern-yaml":
         return _parse_egern_yaml(content, source_name, strict)
+    if actual_fmt == "singbox-json":
+        return _parse_singbox_json(content, source_name, strict)
 
     raise ParseError(f"Unknown parser format: {actual_fmt!r}")
 

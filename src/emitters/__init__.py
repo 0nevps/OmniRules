@@ -25,11 +25,14 @@ def emit_target(
     *,
     compile_mrs: bool = True,
     mihomo_bin: str = "mihomo",
+    compile_srs: bool = True,
+    singbox_bin: str = "sing-box",
 ) -> EmitResult:
     """Dispatch emission to the appropriate client emitter."""
     from src.emitters.egern import emit_egern
     from src.emitters.mihomo import emit_mihomo
     from src.emitters.qx import emit_qx
+    from src.emitters.singbox import emit_singbox
     from src.emitters.surge import emit_loon, emit_surge
 
     if target == "surge":
@@ -47,5 +50,13 @@ def emit_target(
             out_dir,
             compile_mrs=compile_mrs,
             mihomo_bin=mihomo_bin,
+        )
+    if target == "singbox":
+        return emit_singbox(
+            ruleset_name,
+            rules,
+            out_dir,
+            compile_srs=compile_srs,
+            singbox_bin=singbox_bin,
         )
     raise ValueError(f"Unsupported emit target: {target!r}")

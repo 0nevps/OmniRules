@@ -1,5 +1,5 @@
 defaults:
-  targets: [mihomo, surge, loon, egern, qx]
+  targets: [mihomo, singbox, surge, loon, egern, qx]
   collapse_cidr: true
   collapse_domain: true
   on_source_error: fail

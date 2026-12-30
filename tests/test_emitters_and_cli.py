@@ -13,6 +13,7 @@ from src.cli import main as cli_main
 from src.emitters.egern import emit_egern
 from src.emitters.mihomo import emit_mihomo
 from src.emitters.qx import emit_qx
+from src.emitters.singbox import emit_singbox
 from src.emitters.surge import emit_loon, emit_surge
 from src.models import Rule, RuleType
 from src.parsers import parse_rules
@@ -114,6 +115,61 @@ class TestEmitters:
             "PROCESS-NAME,Tailscale",
         ]
 
+    def test_singbox_emitter_json_and_roundtrip(self, tmp_path: Path) -> None:
+        rules = [
+            *_sample_rules(),
+            Rule(RuleType.DST_PORT, "443"),
+            Rule(RuleType.DST_PORT, "8000-8080"),
+        ]
+        res = emit_singbox("ai", rules, tmp_path, compile_srs=False)
+        assert [p.name for p in res.files] == ["ai.json"]
+        # IP-ASN is unsupported in sing-box headless rule-sets
+        assert len(res.warnings) == 1
+        assert "IP-ASN" in res.warnings[0]
+
+        json_text = (tmp_path / "singbox" / "ai.json").read_text(encoding="utf-8")
+        doc = json.loads(json_text)
+        assert doc == {
+            "version": 2,
+            "rules": [
+                {
+                    "domain": ["api.example.com"],
+                    "domain_suffix": ["anthropic.com"],
+                    "domain_keyword": ["openai"],
+                    "domain_regex": [r"^chat\..*\.ai$"],
+                },
+                {
+                    "ip_cidr": ["104.18.0.0/16", "2606:4700::/32"],
+                },
+                {
+                    "process_name": ["Tailscale"],
+                },
+                {
+                    "port": [443],
+                },
+                {
+                    "port_range": ["8000:8080"],
+                },
+            ],
+        }
+        # Round-trip parse via singbox-json auto-detection
+        parsed, warns = parse_rules(json_text, fmt="auto")
+        assert warns == []
+        assert parsed == {r for r in rules if r.type != RuleType.IP_ASN}
+
+    @pytest.mark.skipif(shutil.which("sing-box") is None, reason="sing-box binary not installed")
+    def test_singbox_emitter_srs_and_determinism(self, tmp_path: Path) -> None:
+        rules = _sample_rules()
+        out1 = tmp_path / "sb1"
+        out2 = tmp_path / "sb2"
+        res1 = emit_singbox("ai", rules, out1, compile_srs=True)
+        res2 = emit_singbox("ai", rules, out2, compile_srs=True)
+        assert sorted(p.name for p in res1.files) == ["ai.json", "ai.srs"]
+        assert (out1 / "singbox" / "ai.srs").stat().st_size > 0
+        assert (out1 / "singbox" / "ai.srs").read_bytes() == (
+            out2 / "singbox" / "ai.srs"
+        ).read_bytes()
+
     @pytest.mark.skipif(shutil.which("mihomo") is None, reason="mihomo binary not installed")
     def test_mihomo_emitter_mrs_and_determinism(self, tmp_path: Path) -> None:
         rules = _sample_rules()
@@ -153,7 +209,7 @@ class TestCLIEndToEnd:
         cfg.write_text(
             f"""
 defaults:
-  targets: [mihomo, surge, loon, egern, qx]
+  targets: [mihomo, sing-box, surge, loon, egern, qx]
   collapse_cidr: true
   collapse_domain: true
   on_source_error: fail
@@ -181,8 +237,8 @@ rulesets:
         # 2. build twice -> byte-identical manifest and README
         dist1 = tmp_path / "dist1"
         dist2 = tmp_path / "dist2"
-        assert cli_main(["build", "--config", str(cfg), "--out", str(dist1), "--no-mrs", "--repo", "u/r"]) == 0
-        assert cli_main(["build", "--config", str(cfg), "--out", str(dist2), "--no-mrs", "--repo", "u/r"]) == 0
+        assert cli_main(["build", "--config", str(cfg), "--out", str(dist1), "--no-mrs", "--no-srs", "--repo", "u/r"]) == 0
+        assert cli_main(["build", "--config", str(cfg), "--out", str(dist2), "--no-mrs", "--no-srs", "--repo", "u/r"]) == 0
 
         assert (dist1 / "manifest.json").read_bytes() == (dist2 / "manifest.json").read_bytes()
         assert (dist1 / "README.md").read_bytes() == (dist2 / "README.md").read_bytes()
@@ -198,8 +254,8 @@ rulesets:
             "DOMAIN-SUFFIX,anthropic.com\nDOMAIN-SUFFIX,claude.ai\n", encoding="utf-8"
         )
         dist3 = tmp_path / "dist3"
-        assert cli_main(["build", "--config", str(cfg), "--out", str(dist3), "--no-mrs", "--repo", "u/r"]) == 0
+        assert cli_main(["build", "--config", str(cfg), "--out", str(dist3), "--no-mrs", "--no-srs", "--repo", "u/r"]) == 0
         capsys.readouterr()
         assert cli_main(["diff", "--old", str(dist1), "--new", str(dist3), "--json"]) == 0
         diff_changed = json.loads(capsys.readouterr().out)
-        assert diff_changed["changed_files"] == 5  # surge, loon, egern, qx, mihomo/ai.list
+        assert diff_changed["changed_files"] == 6  # surge, loon, egern, qx, mihomo/ai.list, singbox/ai.json
