@@ -1,55 +1,81 @@
-# Ruleset Hub (`myRuleset`)
+# Ruleset Hub (`MyRuleset`)
 
-多端代理规则集自动构建系统：以 `main` 分支作为单一事实来源，自动拉取上游社区规则、执行本地二次裁剪（增 / 删 / 正则剔除 / 域名与 CIDR 折叠 / 熔断检查），并通过 GitHub Actions 编译发布适用于 **Mihomo、sing-box、Surge、Loon、Egern、Quantumult X、Shadowrocket** 的规则产物到独立的 `ruleset` 分支。
+A declarative multi-client proxy ruleset builder with a single source of truth on `main`. It fetches and merges upstream community lists, applies local overrides (include / exclude / regex / domain & CIDR collapsing / circuit-breaker protection), and automatically publishes compiled artifacts via GitHub Actions to an isolated `ruleset` branch for **7 proxy clients**:
 
-详细架构与设计规范见 [docs/design.md](docs/design.md)。
+- **Mihomo** (`.list`, `*_domain.mrs`, `*_ip.mrs`, `*_extra.list`)
+- **sing-box** (`.json` v2 headless source + compiled `.srs` binary)
+- **Surge** (`.list`)
+- **Loon** (`.list`)
+- **Egern** (`.yaml`)
+- **Quantumult X** (`.list`)
+- **Shadowrocket** (`.list`)
 
-## 规则集分组与推荐匹配顺序
+## Ruleset Groups & Recommended Matching Order
 
-客户端配置规则时，建议按以下**自上而下**顺序引用（细粒度独立规则集可按需单独指定地区节点，或直接订阅对应聚合规则集）：
+When configuring your proxy client, place rules from **top to bottom** in the following priority order (use fine-grained service rulesets for per-region routing, or subscribe to the aggregated rulesets for simplicity):
 
-| 优先级 | 分组 | 规则集 | 推荐策略 |
+| Priority | Group | Rulesets | Recommended Policy |
 | :---: | :--- | :--- | :--- |
-| 1 | **Custom** | `direct` | `DIRECT`（最高优先级强制直连） |
-| 2 | **Reject** | `ads`、`httpdns` | `REJECT`（广告拦截与 HTTPDNS 拦截） |
-| 3 | **Custom** | `proxy` | `PROXY`（最高优先级强制代理） |
-| 4 | **AI** | `openai` / `claude` / `gemini` / `copilot`（或聚合 `ai`） | 专用 AI 节点（如 US / SG） |
-| 5 | **Crypto** | `binance` / `okx` / `bybit`（或聚合 `crypto`） | 专用合规节点（如 JP / TW，避开受限地区 IP） |
-| 6 | **Streaming** | `youtube` / `netflix` / `disney` / `tiktok` / `spotify` / `bilibili`（或聚合 `streaming`） | 对应解锁流媒体节点（`bilibili` 可直连或港澳台） |
-| 7 | **Social** | `telegram` / `twitter` / `discord`（或聚合 `social`） | 代理节点（`telegram` 建议固定低延迟节点） |
-| 8 | **Dev** | `github`（或聚合 `dev`） | 代理节点 |
-| 9 | **Tech** | `apple_cn` → `apple`、`google`、`microsoft` | `apple_cn` 走 `DIRECT`，其余按需直连或代理 |
-| 10 | **Direct & LAN** | `lan` → `cn_domain` → `cn_ip` | `DIRECT`（局域网与国内直连） |
-| 11 | **兜底** | `MATCH` / `FINAL` | `PROXY`（海外白名单模式） |
+| 1 | **Custom** | `direct` | `DIRECT` (highest-priority personal direct rules) |
+| 2 | **Reject** | `ads`, `httpdns` | `REJECT` (ad blocking, trackers & HTTPDNS blocking) |
+| 3 | **Custom** | `proxy` | `PROXY` (highest-priority personal proxy rules) |
+| 4 | **AI** | `openai`, `claude`, `gemini`, `copilot` (or aggregated `ai`) | Dedicated AI node (e.g., US / SG) |
+| 5 | **Crypto** | `binance`, `okx`, `bybit` (or aggregated `crypto`) | Compliant non-restricted region node (e.g., JP / TW) |
+| 6 | **Streaming** | `youtube`, `netflix`, `disney`, `tiktok`, `spotify`, `bilibili` (or aggregated `streaming`) | Media unlock nodes (`bilibili` direct or HK/TW) |
+| 7 | **Social** | `telegram`, `twitter`, `discord` (or aggregated `social`) | Proxy node (stable low-latency node for Telegram) |
+| 8 | **Dev** | `github` (or aggregated `dev`) | Proxy node |
+| 9 | **Tech** | `apple_cn` → `apple`, `google`, `microsoft` | `DIRECT` for `apple_cn`; route others as needed |
+| 10 | **Direct & LAN** | `lan` → `cn_domain` → `cn_ip` | `DIRECT` (private networks & Mainland China) |
+| 11 | **Fallback** | `MATCH` / `FINAL` | `PROXY` |
 
-## 快速开始
+## Processing Pipeline
+
+Each ruleset is compiled deterministically in 6 stages:
+
+1. **Fetch & Parse** — Downloads upstream text/YAML/JSON feeds with retries, timeouts, optional local caching, and HTML/XML error-page pollution detection.
+2. **Exclude** — Removes rules matching exact entries, `VALUE,<domain>` (domain + all subdomains), or `regex:<pattern>`.
+3. **Include** — Adds local whitelist rules after exclusions so local overrides always take precedence.
+4. **Domain Collapse** — Removes redundant subdomains already covered by a broader `DOMAIN-SUFFIX`.
+5. **CIDR Collapse** — Aggregates overlapping and adjacent IPv4/IPv6 CIDR blocks.
+6. **Sort & Circuit Breaker** — Sorts deterministically and aborts the build if the final count drops below `min_rules`.
+
+## Local Usage
 
 ```bash
-# 创建虚拟环境并安装依赖（仅依赖 PyYAML）
+# Set up a virtual environment (PyYAML is the only runtime dependency)
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt pytest
 
-# 1. 校验配置与本地 custom/*.list 语法
+# 1. Validate rulesets.yaml and custom/*.list syntax
 python -m src.cli validate --config rulesets.yaml
 
-# 2. 构建所有规则集（使用本地缓存方便调试；若本机未安装 mihomo/sing-box 可追加 --no-mrs / --no-srs）
+# 2. Build all rulesets (add --no-mrs / --no-srs if mihomo or sing-box is not installed locally)
 python -m src.cli build --config rulesets.yaml --out dist --cache-dir .cache
 
-# 3. 仅构建单个或多个规则集
+# 3. Build specific rulesets only
 python -m src.cli build --only openai,claude,ai --out dist --cache-dir .cache
 
-# 4. 对比两次构建的产物变化
+# 4. Diff two build directories
 python -m src.cli diff --old /tmp/prev --new dist
 
-# 5. 运行单元测试
+# 5. Run unit tests
 pytest -v
 ```
 
-## 目录结构
+## Automation & Branch Isolation
 
-- `rulesets.yaml`：全局规则集清单（上游源、分组、裁剪规则、输出目标与熔断阈值）
-- `custom/`：本地二次裁剪文件（`*_include.list` / `*_exclude.list`，不写策略名）
-- `src/`：解析器、裁剪折叠引擎、七端 Emitter（含 Mihomo `.mrs` 与 sing-box `.srs` 编译）、Manifest 生成器与 CLI
-- `tests/`：单元测试
-- `.github/workflows/build.yml`：push / PR 校验 / 每日定时同步并零噪音推送至 `ruleset` 分支
+- **`main` branch**: Source configuration (`rulesets.yaml`), local overrides (`custom/*.list`), builder (`src/`), and tests (`tests/`).
+- **`ruleset` branch**: Auto-generated client artifacts, `manifest.json` (with SHA-256 checksums), and a categorized `README.md` containing direct subscription URLs.
+- **GitHub Actions** (`.github/workflows/build.yml`):
+  - Runs automatically on pushes to `main`, daily at `20:00 UTC` (`04:00 CST`), and on manual `workflow_dispatch`.
+  - Runs `pytest` and config validation on pull requests without modifying `ruleset`.
+  - Skips committing to `ruleset` when rule contents have not changed (zero-noise commits).
+
+## Repository Layout
+
+- `rulesets.yaml` — Declarative manifest of upstream sources, groups, overrides, targets, and `min_rules` thresholds
+- `custom/` — Local include/exclude override lists (no policy column)
+- `src/` — IR models, fetcher, multi-format parsers, processor, 7-client emitters (including `.mrs` & `.srs` compilation), manifest generator, and CLI
+- `tests/` — Unit tests covering parsing, pruning precedence, domain/CIDR collapsing, emitters, and CLI
+- `.github/workflows/build.yml` — Automated test, build, and publish workflow
