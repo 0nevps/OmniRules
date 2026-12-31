@@ -8,6 +8,7 @@ on:
       - "rulesets.yaml"
       - "custom/**"
       - "src/**"
+      - "web/**"
       - "requirements.txt"
       - ".github/workflows/build.yml"
   pull_request:
@@ -171,12 +172,12 @@ jobs:
           git add -A
 
           if [ "$IS_NEW_BRANCH" = "false" ]; then
-            if git diff --cached --quiet -- surge loon egern qx mihomo singbox shadowrocket; then
-              echo "No rule changes detected across surge/loon/egern/qx/mihomo/singbox/shadowrocket; skipping commit."
+            if git diff --cached --quiet -- surge loon egern qx mihomo singbox shadowrocket index.html; then
+              echo "No rule or web UI changes detected; skipping commit."
               exit 0
             fi
           fi
 
-          DIFF_SUMMARY=$(git diff --cached --shortstat -- surge loon egern qx mihomo singbox shadowrocket || true)
+          DIFF_SUMMARY=$(git diff --cached --shortstat -- surge loon egern qx mihomo singbox shadowrocket index.html || true)
           git commit -m "chore(ruleset): update compiled rulesets" -m "${DIFF_SUMMARY}"
           git push origin ruleset

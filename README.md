@@ -59,9 +59,23 @@ python -m src.cli build --only openai,claude,ai --out dist --cache-dir .cache
 # 4. Diff two build directories
 python -m src.cli diff --old /tmp/prev --new dist
 
-# 5. Run unit tests
+# 5. Preview the interactive Web Explorer locally
+python3 -m http.server -d dist 8080
+
+# 6. Run unit tests
 pytest -v
 ```
+
+## Web Explorer (`index.html`)
+
+Each build emits a zero-dependency static Web UI (`index.html`) at the root of the `ruleset` branch alongside `manifest.json`:
+
+- Switch between all **7 clients** (including Mihomo `.mrs`/`.list` and sing-box `.srs`/`.json` modes)
+- Switch subscription URL bases (**GitHub Raw**, **jsDelivr CDN**, **Same Origin**, or a **Custom URL Prefix**)
+- Filter rulesets by name/group or run **Rule Lookup** to scan rulesets for a domain, keyword, or IP
+- Preview rule files with in-file search, copy individual URLs/snippets, or multi-select rulesets to export a complete ordered client configuration
+
+To host it online, point **GitHub Pages** (`ruleset` branch, `/ (root)`) or **Cloudflare Pages** (`ruleset` branch, no build command) directly at the `ruleset` branch.
 
 ## Automation & Branch Isolation
 
@@ -77,5 +91,6 @@ pytest -v
 - `rulesets.yaml` — Declarative manifest of upstream sources, groups, overrides, targets, and `min_rules` thresholds
 - `custom/` — Local include/exclude override lists (no policy column)
 - `src/` — IR models, fetcher, multi-format parsers, processor, 7-client emitters (including `.mrs` & `.srs` compilation), manifest generator, and CLI
+- `web/` — Static single-page Ruleset Explorer (`index.html`) copied into the `ruleset` branch root
 - `tests/` — Unit tests covering parsing, pruning precedence, domain/CIDR collapsing, emitters, and CLI
 - `.github/workflows/build.yml` — Automated test, build, and publish workflow

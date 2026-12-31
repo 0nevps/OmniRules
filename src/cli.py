@@ -17,7 +17,13 @@ from src.emitters import emit_target
 from src.emitters.mihomo import MihomoCompileError
 from src.emitters.singbox import SingboxCompileError
 from src.fetcher import FetchError, Fetcher
-from src.manifest import RulesetArtifactMeta, sha256_file, write_manifest, write_ruleset_readme
+from src.manifest import (
+    RulesetArtifactMeta,
+    sha256_file,
+    write_manifest,
+    write_ruleset_readme,
+    write_web_ui,
+)
 from src.models import (
     VALID_TARGETS,
     ConfigError,
@@ -284,9 +290,13 @@ def cmd_build(args: argparse.Namespace) -> int:
         )
 
     repo = args.repo or _detect_github_repo(cfg.base_dir)
-    manifest_path = write_manifest(out_dir, metas)
+    manifest_path = write_manifest(out_dir, metas, repo=repo, branch=args.branch)
     readme_path = write_ruleset_readme(out_dir, metas, repo=repo, branch=args.branch)
-    logger.info("Wrote %s and %s", manifest_path, readme_path)
+    ui_path = write_web_ui(out_dir, cfg.base_dir)
+    if ui_path is not None:
+        logger.info("Wrote %s, %s, and %s", manifest_path, readme_path, ui_path)
+    else:
+        logger.info("Wrote %s and %s", manifest_path, readme_path)
     return 0
 
 
@@ -312,7 +322,7 @@ def cmd_diff(args: argparse.Namespace) -> int:
     changes: list[dict[str, object]] = []
 
     for rel in all_keys:
-        if rel in ("README.md", "manifest.json"):
+        if rel in ("README.md", "manifest.json", "index.html"):
             continue
         old_p = old_files.get(rel)
         new_p = new_files.get(rel)

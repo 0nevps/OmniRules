@@ -268,6 +268,10 @@ rulesets:
 
         assert (dist1 / "manifest.json").read_bytes() == (dist2 / "manifest.json").read_bytes()
         assert (dist1 / "README.md").read_bytes() == (dist2 / "README.md").read_bytes()
+        manifest_doc = json.loads((dist1 / "manifest.json").read_text(encoding="utf-8"))
+        assert manifest_doc["repo"] == "u/r"
+        assert manifest_doc["branch"] == "ruleset"
+        assert manifest_doc["order"] == ["ai"]
 
         # Verify diff reports no changes between identical builds
         capsys.readouterr()

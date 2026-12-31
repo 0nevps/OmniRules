@@ -1,0 +1,1791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ruleset Hub — Multi-Client Proxy Ruleset Explorer</title>
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --bg-elevated: #121620;
+      --bg-card: #161b26;
+      --bg-card-hover: #1c2231;
+      --bg-input: #0e1118;
+      --border: #252c3d;
+      --border-strong: #374159;
+      --text: #e6ebf5;
+      --text-muted: #8f9bb3;
+      --text-dim: #66728c;
+      --accent: #5b8cff;
+      --accent-soft: rgba(91, 140, 255, 0.14);
+      --accent-hover: #76a0ff;
+      --green: #38c98a;
+      --green-soft: rgba(56, 201, 138, 0.14);
+      --amber: #f5b642;
+      --amber-soft: rgba(245, 182, 66, 0.14);
+      --red: #f46666;
+      --red-soft: rgba(244, 102, 102, 0.14);
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.14);
+      --cyan: #38bdf8;
+      --cyan-soft: rgba(56, 189, 248, 0.14);
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      --radius: 12px;
+      --radius-sm: 8px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    [data-theme="light"] {
+      --bg: #f5f7fb;
+      --bg-elevated: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f9fbff;
+      --bg-input: #f1f4fa;
+      --border: #dfe5f0;
+      --border-strong: #c5d0e4;
+      --text: #141925;
+      --text-muted: #52607a;
+      --text-dim: #7b88a1;
+      --accent: #2f6bff;
+      --accent-soft: rgba(47, 107, 255, 0.10);
+      --accent-hover: #1d57e8;
+      --green: #14965f;
+      --green-soft: rgba(20, 150, 95, 0.10);
+      --amber: #c47f0a;
+      --amber-soft: rgba(196, 127, 10, 0.11);
+      --red: #d63a3a;
+      --red-soft: rgba(214, 58, 58, 0.10);
+      --purple: #7c4dff;
+      --purple-soft: rgba(124, 77, 255, 0.10);
+      --cyan: #0284c7;
+      --cyan-soft: rgba(2, 132, 199, 0.10);
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 96px;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px 20px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #5b8cff 0%, #8b5cf6 100%);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: -0.5px;
+      box-shadow: 0 4px 14px rgba(91, 140, 255, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-link, .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .pill-link:hover, .icon-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-card-hover);
+      text-decoration: none;
+    }
+
+    /* Stats Strip */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .stat-value {
+      font-size: 22px;
+      font-weight: 700;
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Control Panel */
+    .panel {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .control-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .client-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tab-btn {
+      padding: 7px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .sub-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 2px;
+    }
+
+    .segmented button {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .segmented button.active {
+      background: var(--bg-card);
+      color: var(--text);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+    }
+
+    select, input[type="text"], input[type="search"] {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      font-size: 13px;
+      font-family: var(--sans);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    select:focus, input[type="text"]:focus, input[type="search"]:focus {
+      border-color: var(--accent);
+    }
+
+    .search-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .search-input-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .search-input-wrap input {
+      width: 100%;
+      padding-left: 34px;
+      padding-right: 42px;
+      height: 38px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-dim);
+      pointer-events: none;
+      font-size: 14px;
+    }
+
+    .kbd-hint {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-dim);
+      border: 1px solid var(--border);
+      padding: 1px 5px;
+      border-radius: 4px;
+      pointer-events: none;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-card-hover);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 12px;
+    }
+
+    .checkbox-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    /* Group Pills */
+    .group-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .group-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .group-pill:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .group-pill.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .group-pill .cnt {
+      font-family: var(--mono);
+      font-size: 11px;
+      opacity: 0.8;
+    }
+
+    /* Lookup Progress Banner */
+    .lookup-banner {
+      display: none;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-soft);
+      border: 1px solid rgba(91, 140, 255, 0.35);
+      font-size: 13px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .lookup-banner.visible { display: flex; }
+
+    /* Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.15s, transform 0.15s;
+    }
+
+    .card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .card.selected {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .card-title-wrap input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .card-name {
+      font-family: var(--mono);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .priority-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .badge-group { background: var(--accent-soft); color: var(--accent); }
+    .badge-reject { background: var(--red-soft); color: var(--red); }
+    .badge-ai { background: var(--purple-soft); color: var(--purple); }
+    .badge-crypto { background: var(--amber-soft); color: var(--amber); }
+    .badge-direct { background: var(--green-soft); color: var(--green); }
+    .badge-stream { background: var(--cyan-soft); color: var(--cyan); }
+
+    .card-desc {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-muted);
+      min-height: 20px;
+    }
+
+    .meta-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--text-muted);
+      font-family: var(--mono);
+    }
+
+    .meta-chip {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .files-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .file-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .file-chip:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .file-chip .size {
+      color: var(--text-dim);
+    }
+
+    .match-box {
+      background: var(--green-soft);
+      border: 1px solid rgba(56, 201, 138, 0.35);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .match-box-title {
+      font-family: var(--sans);
+      font-weight: 600;
+      color: var(--green);
+      font-size: 11px;
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+    }
+
+    .card-actions .btn { flex: 1; }
+
+    /* Empty / Error state */
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 20px;
+      background: var(--bg-elevated);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+    }
+
+    /* Sticky Batch Export Bar */
+    .batch-bar {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%) translateY(120px);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow);
+      border-radius: 14px;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      z-index: 40;
+      transition: transform 0.2s ease;
+      max-width: calc(100vw - 32px);
+      flex-wrap: wrap;
+    }
+
+    .batch-bar.visible {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .batch-count {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.62);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      width: 100%;
+      max-width: 920px;
+      max-height: 86vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-title {
+      font-size: 15px;
+      font-weight: 700;
+      font-family: var(--mono);
+      margin: 0;
+    }
+
+    .modal-toolbar {
+      padding: 10px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--bg-card);
+    }
+
+    .modal-body {
+      padding: 0;
+      overflow: auto;
+      flex: 1;
+      background: var(--bg-input);
+    }
+
+    .code-view {
+      margin: 0;
+      padding: 14px 18px;
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.65;
+      white-space: pre;
+      color: var(--text);
+      tab-size: 2;
+    }
+
+    .modal-footer {
+      padding: 10px 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .policy-grid {
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 8px;
+      background: var(--bg-card);
+      max-height: 190px;
+      overflow: auto;
+    }
+
+    .policy-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      font-family: var(--mono);
+    }
+
+    .policy-item input {
+      width: 110px;
+      padding: 4px 8px;
+      font-size: 12px;
+      font-family: var(--mono);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--accent);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow);
+      font-size: 13px;
+      font-weight: 500;
+      z-index: 100;
+      opacity: 0;
+      transform: translateY(-10px);
+      pointer-events: none;
+      transition: opacity 0.18s, transform 0.18s;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 720px) {
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cards-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">RH</div>
+        <div>
+          <h1>Ruleset Hub</h1>
+          <p>Multi-client proxy ruleset explorer, rule lookup &amp; config generator</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <a id="repoLink" class="pill-link" href="#" target="_blank" rel="noopener" style="display:none;">
+          GitHub Repo
+        </a>
+        <a class="pill-link" href="./manifest.json" target="_blank" rel="noopener">
+          manifest.json
+        </a>
+        <button id="themeToggle" class="icon-btn" type="button" title="Toggle light/dark theme">
+          Theme
+        </button>
+      </div>
+    </header>
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Rulesets</div>
+        <div class="stat-value" id="statRulesets">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Total Rules</div>
+        <div class="stat-value" id="statTotalRules">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Clients Supported</div>
+        <div class="stat-value" id="statClients">7</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Selected for Export</div>
+        <div class="stat-value" id="statSelected">0</div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="control-row">
+        <div class="client-tabs" id="clientTabs"></div>
+        <div class="sub-controls">
+          <div id="formatToggleWrap" class="segmented" style="display:none;"></div>
+          <select id="mirrorSelect" title="Subscription URL base">
+            <option value="raw">GitHub Raw</option>
+            <option value="jsdelivr">jsDelivr CDN</option>
+            <option value="origin">Same Origin (this host)</option>
+            <option value="custom">Custom URL Prefix</option>
+          </select>
+          <input
+            id="customPrefixInput"
+            type="text"
+            placeholder="https://proxy.example.com/"
+            style="display:none; width: 220px;"
+          />
+        </div>
+      </div>
+
+      <div class="search-bar">
+        <div class="segmented" id="searchModeToggle">
+          <button type="button" data-mode="filter" class="active">Filter Rulesets</button>
+          <button type="button" data-mode="lookup">Rule Lookup</button>
+        </div>
+        <div class="search-input-wrap">
+          <span class="search-icon">&#128269;</span>
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Filter by ruleset name, group, or description..."
+            autocomplete="off"
+          />
+          <span class="kbd-hint">/</span>
+        </div>
+        <label id="includeCnWrap" class="checkbox-inline" style="display:none;">
+          <input id="includeCnCheckbox" type="checkbox" />
+          Include cn_domain (100k+)
+        </label>
+        <button id="lookupBtn" class="btn btn-primary" type="button" style="display:none;">
+          Scan Rules
+        </button>
+        <button id="selectRecommendedBtn" class="btn" type="button">
+          Select Recommended
+        </button>
+      </div>
+
+      <div id="lookupBanner" class="lookup-banner">
+        <span id="lookupStatus"></span>
+        <button id="clearLookupBtn" class="btn btn-sm" type="button">Clear Lookup</button>
+      </div>
+
+      <div class="group-pills" id="groupPills"></div>
+    </section>
+
+    <main class="cards-grid" id="cardsGrid">
+      <div class="empty-state">Loading manifest.json...</div>
+    </main>
+  </div>
+
+  <!-- Sticky Batch Export Bar -->
+  <div id="batchBar" class="batch-bar">
+    <span class="batch-count" id="batchCountText">0 selected</span>
+    <button id="batchClearBtn" class="btn btn-sm" type="button">Clear</button>
+    <button id="batchExportBtn" class="btn btn-sm btn-primary" type="button">
+      Export Config
+    </button>
+  </div>
+
+  <!-- Preview Modal -->
+  <div id="previewModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="previewTitle">Preview</h2>
+        <button id="previewCloseBtn" class="btn btn-sm" type="button">Close (Esc)</button>
+      </div>
+      <div class="modal-toolbar">
+        <input
+          id="previewFilter"
+          type="search"
+          placeholder="Filter lines inside this file..."
+          style="flex: 1; min-width: 200px;"
+        />
+        <button id="previewCopyUrlBtn" class="btn btn-sm" type="button">Copy URL</button>
+        <button id="previewCopyTextBtn" class="btn btn-sm btn-primary" type="button">Copy Content</button>
+        <a id="previewDownloadLink" class="btn btn-sm" href="#" download>Download</a>
+      </div>
+      <div class="modal-body">
+        <pre id="previewCode" class="code-view">Loading...</pre>
+      </div>
+      <div class="modal-footer">
+        <span id="previewMeta">—</span>
+        <button id="previewMoreBtn" class="btn btn-sm" type="button" style="display:none;">
+          Show More Lines
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Batch Export Modal -->
+  <div id="exportModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="exportTitle">Export Configuration</h2>
+        <button id="exportCloseBtn" class="btn btn-sm" type="button">Close (Esc)</button>
+      </div>
+      <div id="policyGrid" class="policy-grid"></div>
+      <div class="modal-body">
+        <pre id="exportCode" class="code-view"></pre>
+      </div>
+      <div class="modal-footer">
+        <span id="exportMeta">Ordered by recommended priority</span>
+        <button id="exportCopyBtn" class="btn btn-sm btn-primary" type="button">
+          Copy Configuration
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    (() => {
+      const CLIENTS = [
+        { id: "mihomo", label: "Mihomo" },
+        { id: "singbox", label: "sing-box" },
+        { id: "surge", label: "Surge" },
+        { id: "loon", label: "Loon" },
+        { id: "egern", label: "Egern" },
+        { id: "qx", label: "Quantumult X" },
+        { id: "shadowrocket", label: "Shadowrocket" },
+      ];
+
+      const RECOMMENDED_SET = [
+        "direct", "ads", "httpdns", "proxy", "ai", "crypto",
+        "streaming", "social", "dev", "apple_cn", "lan", "cn_domain", "cn_ip",
+      ];
+
+      const state = {
+        manifest: null,
+        orderedNames: [],
+        client: localStorage.getItem("rh_client") || "mihomo",
+        mihomoMode: localStorage.getItem("rh_mihomo_mode") || "mrs", // mrs | list
+        singboxMode: localStorage.getItem("rh_singbox_mode") || "srs", // srs | json
+        mirror: localStorage.getItem("rh_mirror") || "raw",
+        customPrefix: localStorage.getItem("rh_custom_prefix") || "",
+        group: "All",
+        searchMode: "filter", // filter | lookup
+        query: "",
+        lookupMatches: null, // Map<name, string[]>
+        lookupQuery: "",
+        selected: new Set(),
+        policyOverrides: {},
+        textCache: new Map(), // relPath -> string
+        preview: {
+          relPath: "",
+          url: "",
+          allLines: [],
+          filteredLines: [],
+          limit: 500,
+        },
+      };
+
+      const $ = (id) => document.getElementById(id);
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function formatBytes(bytes) {
+        if (bytes == null) return "0 B";
+        if (bytes < 1024) return `${bytes} B`;
+        if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+        return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+      }
+
+      function formatNum(n) {
+        return Number(n || 0).toLocaleString("en-US");
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = $("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2000);
+      }
+
+      async function copyText(text, label) {
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast(label || "Copied to clipboard");
+        } catch {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          showToast(label || "Copied to clipboard");
+        }
+      }
+
+      function initTheme() {
+        const saved = localStorage.getItem("rh_theme");
+        const prefersLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+        const theme = saved || (prefersLight ? "light" : "dark");
+        applyTheme(theme);
+      }
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        localStorage.setItem("rh_theme", theme);
+        $("themeToggle").textContent = theme === "dark" ? "Light Mode" : "Dark Mode";
+      }
+
+      function getBaseUrl() {
+        const repo = state.manifest?.repo || "<USER>/<REPO>";
+        const branch = state.manifest?.branch || "ruleset";
+        if (state.mirror === "jsdelivr") {
+          return `https://cdn.jsdelivr.net/gh/${repo}@${branch}`;
+        }
+        if (state.mirror === "origin") {
+          return new URL("./", window.location.href).href.replace(/\/$/, "");
+        }
+        if (state.mirror === "custom") {
+          const p = (state.customPrefix || "").trim().replace(/\/+$/, "");
+          if (p) return p;
+        }
+        return `https://raw.githubusercontent.com/${repo}/${branch}`;
+      }
+
+      function buildUrl(relPath) {
+        return `${getBaseUrl()}/${relPath}`;
+      }
+
+      function defaultPolicyFor(name, group) {
+        if (state.policyOverrides[name]) return state.policyOverrides[name];
+        if (name === "direct" || name === "apple_cn" || group === "Direct & LAN") return "DIRECT";
+        if (group === "Reject") return "REJECT";
+        if (name === "proxy") return "PROXY";
+        if (group === "AI") return "AI";
+        if (group === "Crypto") return "Crypto";
+        if (group === "Streaming") return name === "bilibili" ? "DIRECT" : "Streaming";
+        if (group === "Social") return "Social";
+        if (group === "Dev") return "PROXY";
+        if (group === "Tech") return name === "apple" ? "DIRECT" : "PROXY";
+        return "PROXY";
+      }
+
+      function groupBadgeClass(group) {
+        if (group === "Reject") return "badge badge-reject";
+        if (group === "AI") return "badge badge-ai";
+        if (group === "Crypto") return "badge badge-crypto";
+        if (group === "Direct & LAN" || group === "Custom") return "badge badge-direct";
+        if (group === "Streaming") return "badge badge-stream";
+        return "badge badge-group";
+      }
+
+      function getClientFiles(name, rs) {
+        const allFiles = Object.entries(rs.files || {}).map(([path, info]) => ({
+          path,
+          ...info,
+        }));
+        const prefix = `${state.client}/`;
+        const matched = allFiles.filter((f) => f.path.startsWith(prefix));
+
+        if (state.client === "mihomo") {
+          if (state.mihomoMode === "list") {
+            return matched.filter((f) => f.path === `mihomo/${name}.list`);
+          }
+          const mrsAndExtra = matched.filter(
+            (f) => f.path.endsWith(".mrs") || f.path.endsWith("_extra.list")
+          );
+          return mrsAndExtra.length ? mrsAndExtra : matched;
+        }
+
+        if (state.client === "singbox") {
+          const ext = state.singboxMode === "srs" ? ".srs" : ".json";
+          const picked = matched.filter((f) => f.path.endsWith(ext));
+          return picked.length ? picked : matched;
+        }
+
+        return matched;
+      }
+
+      function getPreviewPath(name, rs) {
+        const files = rs.files || {};
+        if (state.client === "singbox" && files[`singbox/${name}.json`]) {
+          return `singbox/${name}.json`;
+        }
+        if (state.client === "mihomo" && files[`mihomo/${name}.list`]) {
+          return `mihomo/${name}.list`;
+        }
+        const direct = getClientFiles(name, rs).find(
+          (f) => !f.path.endsWith(".mrs") && !f.path.endsWith(".srs")
+        );
+        if (direct) return direct.path;
+        return files[`surge/${name}.list`]
+          ? `surge/${name}.list`
+          : Object.keys(files).find((p) => p.endsWith(".list") || p.endsWith(".yaml") || p.endsWith(".json")) || "";
+      }
+
+      function generateSnippet(names) {
+        const rsMap = state.manifest.rulesets;
+        if (state.client === "mihomo") {
+          const providers = [];
+          const rules = [];
+          for (const name of names) {
+            const rs = rsMap[name];
+            const policy = defaultPolicyFor(name, rs.group);
+            const files = getClientFiles(name, rs);
+            for (const f of files) {
+              const url = buildUrl(f.path);
+              let tag = name;
+              let behavior = "classical";
+              let format = "text";
+              if (f.path.endsWith("_domain.mrs")) {
+                tag = `${name}_domain`;
+                behavior = "domain";
+                format = "mrs";
+              } else if (f.path.endsWith("_ip.mrs")) {
+                tag = `${name}_ip`;
+                behavior = "ipcidr";
+                format = "mrs";
+              } else if (f.path.endsWith("_extra.list")) {
+                tag = `${name}_extra`;
+                behavior = "classical";
+                format = "text";
+              }
+              providers.push(
+                `  ${tag}:\n` +
+                `    type: http\n` +
+                `    behavior: ${behavior}\n` +
+                `    format: ${format}\n` +
+                `    interval: 86400\n` +
+                `    url: "${url}"`
+              );
+              rules.push(`  - RULE-SET,${tag},${policy}`);
+            }
+          }
+          return `rule-providers:\n${providers.join("\n")}\n\nrules:\n${rules.join("\n")}`;
+        }
+
+        if (state.client === "singbox") {
+          const ruleSets = [];
+          const rules = [];
+          for (const name of names) {
+            const rs = rsMap[name];
+            const policy = defaultPolicyFor(name, rs.group);
+            const f = getClientFiles(name, rs)[0];
+            if (!f) continue;
+            const format = f.path.endsWith(".srs") ? "binary" : "source";
+            ruleSets.push({
+              tag: name,
+              type: "remote",
+              format,
+              url: buildUrl(f.path),
+              download_detour: "Proxy",
+              update_interval: "1d",
+            });
+            rules.push(
+              policy === "REJECT"
+                ? { rule_set: name, action: "reject" }
+                : { rule_set: name, outbound: policy }
+            );
+          }
+          return JSON.stringify({ route: { rule_set: ruleSets, rules } }, null, 2);
+        }
+
+        if (state.client === "surge") {
+          const lines = names.map((name) => {
+            const rs = rsMap[name];
+            const f = getClientFiles(name, rs)[0];
+            if (!f) return null;
+            return `RULE-SET,${buildUrl(f.path)},${defaultPolicyFor(name, rs.group)}`;
+          }).filter(Boolean);
+          return `[Rule]\n${lines.join("\n")}`;
+        }
+
+        if (state.client === "shadowrocket") {
+          const lines = names.map((name) => {
+            const rs = rsMap[name];
+            const f = getClientFiles(name, rs)[0];
+            if (!f) return null;
+            return `RULE-SET,${buildUrl(f.path)},${defaultPolicyFor(name, rs.group)}`;
+          }).filter(Boolean);
+          return `[Rule]\n${lines.join("\n")}`;
+        }
+
+        if (state.client === "loon") {
+          const lines = names.map((name) => {
+            const rs = rsMap[name];
+            const f = getClientFiles(name, rs)[0];
+            if (!f) return null;
+            const policy = defaultPolicyFor(name, rs.group);
+            return `${buildUrl(f.path)}, policy=${policy}, tag=${name}, enabled=true`;
+          }).filter(Boolean);
+          return `[Remote Rule]\n${lines.join("\n")}`;
+        }
+
+        if (state.client === "egern") {
+          const blocks = names.map((name) => {
+            const rs = rsMap[name];
+            const f = getClientFiles(name, rs)[0];
+            if (!f) return null;
+            const policy = defaultPolicyFor(name, rs.group);
+            return `  - rule_set:\n      match: "${buildUrl(f.path)}"\n      policy: ${policy}`;
+          }).filter(Boolean);
+          return `rules:\n${blocks.join("\n")}`;
+        }
+
+        if (state.client === "qx") {
+          const lines = names.map((name) => {
+            const rs = rsMap[name];
+            const f = getClientFiles(name, rs)[0];
+            if (!f) return null;
+            const policy = defaultPolicyFor(name, rs.group);
+            return `${buildUrl(f.path)}, tag=${name}, force-policy=${policy}, update-interval=86400, opt-parser=false, enabled=true`;
+          }).filter(Boolean);
+          return `[filter_remote]\n${lines.join("\n")}`;
+        }
+
+        return "";
+      }
+
+      function renderClientControls() {
+        $("clientTabs").innerHTML = CLIENTS.map(
+          (c) =>
+            `<button type="button" class="tab-btn ${state.client === c.id ? "active" : ""}" data-client="${c.id}">${c.label}</button>`
+        ).join("");
+
+        const fmtWrap = $("formatToggleWrap");
+        if (state.client === "mihomo") {
+          fmtWrap.style.display = "inline-flex";
+          fmtWrap.innerHTML = `
+            <button type="button" data-fmt="mrs" class="${state.mihomoMode === "mrs" ? "active" : ""}">MRS Binary</button>
+            <button type="button" data-fmt="list" class="${state.mihomoMode === "list" ? "active" : ""}">Classical .list</button>
+          `;
+        } else if (state.client === "singbox") {
+          fmtWrap.style.display = "inline-flex";
+          fmtWrap.innerHTML = `
+            <button type="button" data-fmt="srs" class="${state.singboxMode === "srs" ? "active" : ""}">SRS Binary</button>
+            <button type="button" data-fmt="json" class="${state.singboxMode === "json" ? "active" : ""}">JSON Source</button>
+          `;
+        } else {
+          fmtWrap.style.display = "none";
+        }
+      }
+
+      function renderGroups() {
+        const rsMap = state.manifest.rulesets;
+        const counts = new Map();
+        counts.set("All", state.orderedNames.length);
+        for (const name of state.orderedNames) {
+          const g = rsMap[name].group || "General";
+          counts.set(g, (counts.get(g) || 0) + 1);
+        }
+        $("groupPills").innerHTML = Array.from(counts.entries())
+          .map(
+            ([g, cnt]) =>
+              `<button type="button" class="group-pill ${state.group === g ? "active" : ""}" data-group="${escapeHtml(g)}">${escapeHtml(g)} <span class="cnt">${cnt}</span></button>`
+          )
+          .join("");
+      }
+
+      function getVisibleNames() {
+        const rsMap = state.manifest.rulesets;
+        const q = state.query.trim().toLowerCase();
+        return state.orderedNames.filter((name) => {
+          const rs = rsMap[name];
+          if (state.group !== "All" && (rs.group || "General") !== state.group) {
+            return false;
+          }
+          if (state.lookupMatches !== null) {
+            return state.lookupMatches.has(name);
+          }
+          if (state.searchMode === "filter" && q) {
+            const hay = `${name} ${rs.group || ""} ${rs.description || ""}`.toLowerCase();
+            return hay.includes(q);
+          }
+          return true;
+        });
+      }
+
+      function domainStats(countsByType) {
+        const c = countsByType || {};
+        const domain =
+          (c["DOMAIN"] || 0) +
+          (c["DOMAIN-SUFFIX"] || 0) +
+          (c["DOMAIN-KEYWORD"] || 0) +
+          (c["DOMAIN-REGEX"] || 0);
+        const ip = (c["IP-CIDR"] || 0) + (c["IP-CIDR6"] || 0) + (c["IP-ASN"] || 0);
+        const other = Object.values(c).reduce((a, b) => a + b, 0) - domain - ip;
+        return { domain, ip, other };
+      }
+
+      function renderCards() {
+        const rsMap = state.manifest.rulesets;
+        const names = getVisibleNames();
+        const grid = $("cardsGrid");
+
+        if (!names.length) {
+          grid.innerHTML = `<div class="empty-state">No rulesets match the current filter.</div>`;
+          return;
+        }
+
+        grid.innerHTML = names
+          .map((name) => {
+            const rs = rsMap[name];
+            const priority = state.orderedNames.indexOf(name) + 1;
+            const files = getClientFiles(name, rs);
+            const totalSize = files.reduce((acc, f) => acc + (f.size || 0), 0);
+            const ds = domainStats(rs.counts_by_type);
+            const isSelected = state.selected.has(name);
+            const matches = state.lookupMatches ? state.lookupMatches.get(name) : null;
+
+            const fileChips = files
+              .map((f) => {
+                const shortName = f.path.split("/").pop();
+                return `<button type="button" class="file-chip" data-copy-file="${escapeHtml(f.path)}" title="Click to copy URL">${escapeHtml(shortName)} <span class="size">${formatBytes(f.size)}</span></button>`;
+              })
+              .join("");
+
+            const matchHtml = matches
+              ? `<div class="match-box">
+                  <div class="match-box-title">${matches.length} matching rule(s)</div>
+                  ${matches
+                    .slice(0, 4)
+                    .map((line) => `<div>${escapeHtml(line)}</div>`)
+                    .join("")}
+                  ${matches.length > 4 ? `<div style="color:var(--text-dim)">+ ${matches.length - 4} more (click Preview to see all)</div>` : ""}
+                </div>`
+              : "";
+
+            return `
+              <article class="card ${isSelected ? "selected" : ""}" data-ruleset="${escapeHtml(name)}">
+                <div class="card-head">
+                  <div class="card-title-wrap">
+                    <input type="checkbox" data-select="${escapeHtml(name)}" ${isSelected ? "checked" : ""} aria-label="Select ${escapeHtml(name)}" />
+                    <span class="card-name">${escapeHtml(name)}</span>
+                    <span class="priority-tag">#${priority}</span>
+                  </div>
+                  <span class="${groupBadgeClass(rs.group)}">${escapeHtml(rs.group || "General")}</span>
+                </div>
+                <p class="card-desc">${escapeHtml(rs.description || "")}</p>
+                <div class="meta-row">
+                  <span class="meta-chip">${formatNum(rs.total_rules)} rules</span>
+                  ${ds.domain ? `<span class="meta-chip">Domain ${formatNum(ds.domain)}</span>` : ""}
+                  ${ds.ip ? `<span class="meta-chip">IP ${formatNum(ds.ip)}</span>` : ""}
+                  ${ds.other ? `<span class="meta-chip">Other ${formatNum(ds.other)}</span>` : ""}
+                  <span class="meta-chip">${formatBytes(totalSize)}</span>
+                </div>
+                <div class="files-row">${fileChips || '<span class="meta-chip">No artifact for this target</span>'}</div>
+                ${matchHtml}
+                <div class="card-actions">
+                  <button type="button" class="btn btn-sm" data-action="copy-url" data-name="${escapeHtml(name)}">Copy URL</button>
+                  <button type="button" class="btn btn-sm btn-primary" data-action="copy-cfg" data-name="${escapeHtml(name)}">Copy Config</button>
+                  <button type="button" class="btn btn-sm" data-action="preview" data-name="${escapeHtml(name)}">Preview</button>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+      }
+
+      function updateSelectionUI() {
+        const count = state.selected.size;
+        $("statSelected").textContent = formatNum(count);
+        $("batchCountText").textContent = `${count} ruleset${count === 1 ? "" : "s"} selected`;
+        $("batchBar").classList.toggle("visible", count > 0);
+      }
+
+      async function fetchRuleFile(relPath) {
+        if (state.textCache.has(relPath)) return state.textCache.get(relPath);
+        const res = await fetch(`./${relPath}`);
+        if (!res.ok) throw new Error(`HTTP ${res.status} loading ${relPath}`);
+        const text = await res.text();
+        state.textCache.set(relPath, text);
+        return text;
+      }
+
+      function lineMatchesQuery(line, queryLower) {
+        const lower = line.toLowerCase();
+        if (lower.includes(queryLower)) return true;
+        // Domain-suffix reverse matching: query "api.claude.ai" matches "DOMAIN-SUFFIX,claude.ai"
+        if (lower.startsWith("domain-suffix,")) {
+          const suffix = lower.slice("domain-suffix,".length).split(",")[0].trim();
+          if (suffix && (queryLower === suffix || queryLower.endsWith("." + suffix))) {
+            return true;
+          }
+        }
+        return false;
+      }
+
+      async function runRuleLookup() {
+        const q = $("searchInput").value.trim().toLowerCase();
+        if (!q) {
+          showToast("Enter a domain, keyword, or IP to scan");
+          return;
+        }
+        const includeCn = $("includeCnCheckbox").checked;
+        const targets = state.orderedNames.filter((n) => includeCn || n !== "cn_domain");
+        const banner = $("lookupBanner");
+        const status = $("lookupStatus");
+        banner.classList.add("visible");
+        status.textContent = `Scanning 0 / ${targets.length} rulesets for "${q}"...`;
+
+        const matches = new Map();
+        let completed = 0;
+        const concurrency = 6;
+        let cursor = 0;
+
+        async function worker() {
+          while (cursor < targets.length) {
+            const name = targets[cursor++];
+            const rs = state.manifest.rulesets[name];
+            const path = rs.files[`surge/${name}.list`]
+              ? `surge/${name}.list`
+              : rs.files[`mihomo/${name}.list`]
+              ? `mihomo/${name}.list`
+              : null;
+            if (path) {
+              try {
+                const text = await fetchRuleFile(path);
+                const hits = [];
+                for (const line of text.split("\n")) {
+                  if (line && lineMatchesQuery(line, q)) {
+                    hits.push(line);
+                  }
+                }
+                if (hits.length) matches.set(name, hits);
+              } catch {
+                // Skip unreadable file
+              }
+            }
+            completed++;
+            status.textContent = `Scanning ${completed} / ${targets.length} rulesets for "${q}"...`;
+          }
+        }
+
+        await Promise.all(Array.from({ length: concurrency }, () => worker()));
+        state.lookupMatches = matches;
+        state.lookupQuery = q;
+        status.textContent = `Found ${matches.size} matching ruleset(s) for "${q}"${includeCn ? "" : " (cn_domain skipped)"}.`;
+        renderCards();
+      }
+
+      function clearLookup() {
+        state.lookupMatches = null;
+        state.lookupQuery = "";
+        $("lookupBanner").classList.remove("visible");
+        renderCards();
+      }
+
+      async function openPreview(name) {
+        const rs = state.manifest.rulesets[name];
+        const relPath = getPreviewPath(name, rs);
+        if (!relPath) {
+          showToast("No text preview available");
+          return;
+        }
+        const fileInfo = rs.files[relPath] || {};
+        $("previewTitle").textContent = relPath;
+        $("previewCode").textContent = "Loading...";
+        $("previewFilter").value = state.lookupQuery || "";
+        $("previewDownloadLink").href = `./${relPath}`;
+        $("previewDownloadLink").setAttribute("download", relPath.split("/").pop());
+        $("previewModal").classList.add("open");
+
+        state.preview = {
+          relPath,
+          url: buildUrl(relPath),
+          allLines: [],
+          filteredLines: [],
+          limit: 500,
+          sha256: fileInfo.sha256 || "",
+          size: fileInfo.size || 0,
+        };
+
+        try {
+          const text = await fetchRuleFile(relPath);
+          state.preview.allLines = text.split("\n").filter((l) => l.length > 0);
+          applyPreviewFilter();
+        } catch (err) {
+          $("previewCode").textContent = `Failed to load ${relPath}: ${err.message}`;
+        }
+      }
+
+      function applyPreviewFilter() {
+        const q = $("previewFilter").value.trim().toLowerCase();
+        const src = state.preview.allLines;
+        const filtered = q ? src.filter((l) => lineMatchesQuery(l, q)) : src;
+        state.preview.filteredLines = filtered;
+        const shown = filtered.slice(0, state.preview.limit);
+        $("previewCode").textContent = shown.length ? shown.join("\n") : "(No matching lines)";
+        const shaShort = state.preview.sha256 ? ` · sha256:${state.preview.sha256.slice(0, 12)}` : "";
+        $("previewMeta").textContent =
+          `Showing ${formatNum(shown.length)} of ${formatNum(filtered.length)} lines ` +
+          `(total ${formatNum(src.length)}, ${formatBytes(state.preview.size)})${shaShort}`;
+        $("previewMoreBtn").style.display = filtered.length > shown.length ? "inline-flex" : "none";
+      }
+
+      function openExportModal() {
+        const orderedSelected = state.orderedNames.filter((n) => state.selected.has(n));
+        if (!orderedSelected.length) return;
+        const clientLabel = CLIENTS.find((c) => c.id === state.client)?.label || state.client;
+        $("exportTitle").textContent = `${clientLabel} Configuration (${orderedSelected.length} rulesets)`;
+
+        $("policyGrid").innerHTML = orderedSelected
+          .map((name) => {
+            const rs = state.manifest.rulesets[name];
+            const val = defaultPolicyFor(name, rs.group);
+            return `<div class="policy-item">
+              <span>${escapeHtml(name)}</span>
+              <input type="text" data-policy-for="${escapeHtml(name)}" value="${escapeHtml(val)}" />
+            </div>`;
+          })
+          .join("");
+
+        $("exportCode").textContent = generateSnippet(orderedSelected);
+        $("exportModal").classList.add("open");
+      }
+
+      function bindEvents() {
+        $("themeToggle").addEventListener("click", () => {
+          const cur = document.documentElement.getAttribute("data-theme") || "dark";
+          applyTheme(cur === "dark" ? "light" : "dark");
+        });
+
+        $("clientTabs").addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-client]");
+          if (!btn) return;
+          state.client = btn.dataset.client;
+          localStorage.setItem("rh_client", state.client);
+          renderClientControls();
+          renderCards();
+        });
+
+        $("formatToggleWrap").addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-fmt]");
+          if (!btn) return;
+          if (state.client === "mihomo") {
+            state.mihomoMode = btn.dataset.fmt;
+            localStorage.setItem("rh_mihomo_mode", state.mihomoMode);
+          } else if (state.client === "singbox") {
+            state.singboxMode = btn.dataset.fmt;
+            localStorage.setItem("rh_singbox_mode", state.singboxMode);
+          }
+          renderClientControls();
+          renderCards();
+        });
+
+        $("mirrorSelect").value = state.mirror;
+        $("customPrefixInput").value = state.customPrefix;
+        $("customPrefixInput").style.display = state.mirror === "custom" ? "inline-block" : "none";
+
+        $("mirrorSelect").addEventListener("change", (e) => {
+          state.mirror = e.target.value;
+          localStorage.setItem("rh_mirror", state.mirror);
+          $("customPrefixInput").style.display = state.mirror === "custom" ? "inline-block" : "none";
+          renderCards();
+        });
+
+        $("customPrefixInput").addEventListener("input", (e) => {
+          state.customPrefix = e.target.value;
+          localStorage.setItem("rh_custom_prefix", state.customPrefix);
+        });
+
+        $("searchModeToggle").addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-mode]");
+          if (!btn) return;
+          state.searchMode = btn.dataset.mode;
+          for (const b of $("searchModeToggle").querySelectorAll("button")) {
+            b.classList.toggle("active", b.dataset.mode === state.searchMode);
+          }
+          const isLookup = state.searchMode === "lookup";
+          $("lookupBtn").style.display = isLookup ? "inline-flex" : "none";
+          $("includeCnWrap").style.display = isLookup ? "inline-flex" : "none";
+          $("searchInput").placeholder = isLookup
+            ? "Enter a domain, keyword, or IP (e.g. claude.ai, binance.com)..."
+            : "Filter by ruleset name, group, or description...";
+          if (!isLookup && state.lookupMatches !== null) {
+            clearLookup();
+          } else {
+            renderCards();
+          }
+        });
+
+        $("searchInput").addEventListener("input", (e) => {
+          state.query = e.target.value;
+          if (state.searchMode === "filter") renderCards();
+        });
+
+        $("searchInput").addEventListener("keydown", (e) => {
+          if (e.key === "Enter" && state.searchMode === "lookup") {
+            e.preventDefault();
+            runRuleLookup();
+          }
+        });
+
+        $("lookupBtn").addEventListener("click", runRuleLookup);
+        $("clearLookupBtn").addEventListener("click", clearLookup);
+
+        $("groupPills").addEventListener("click", (e) => {
+          const pill = e.target.closest("[data-group]");
+          if (!pill) return;
+          state.group = pill.dataset.group;
+          renderGroups();
+          renderCards();
+        });
+
+        $("selectRecommendedBtn").addEventListener("click", () => {
+          for (const name of RECOMMENDED_SET) {
+            if (state.manifest.rulesets[name]) state.selected.add(name);
+          }
+          updateSelectionUI();
+          renderCards();
+          showToast(`Selected ${state.selected.size} recommended rulesets`);
+        });
+
+        $("cardsGrid").addEventListener("click", (e) => {
+          const fileChip = e.target.closest("[data-copy-file]");
+          if (fileChip) {
+            const path = fileChip.dataset.copyFile;
+            copyText(buildUrl(path), `Copied ${path.split("/").pop()} URL`);
+            return;
+          }
+          const btn = e.target.closest("[data-action]");
+          if (!btn) return;
+          const name = btn.dataset.name;
+          const rs = state.manifest.rulesets[name];
+          if (btn.dataset.action === "copy-url") {
+            const files = getClientFiles(name, rs);
+            if (!files.length) return showToast("No files for this target");
+            const urls = files.map((f) => buildUrl(f.path)).join("\n");
+            copyText(urls, `Copied ${files.length} URL${files.length > 1 ? "s" : ""} for ${name}`);
+          } else if (btn.dataset.action === "copy-cfg") {
+            copyText(generateSnippet([name]), `Copied ${state.client} config for ${name}`);
+          } else if (btn.dataset.action === "preview") {
+            openPreview(name);
+          }
+        });
+
+        $("cardsGrid").addEventListener("change", (e) => {
+          const cb = e.target.closest("[data-select]");
+          if (!cb) return;
+          const name = cb.dataset.select;
+          if (cb.checked) state.selected.add(name);
+          else state.selected.delete(name);
+          cb.closest(".card").classList.toggle("selected", cb.checked);
+          updateSelectionUI();
+        });
+
+        $("batchClearBtn").addEventListener("click", () => {
+          state.selected.clear();
+          updateSelectionUI();
+          renderCards();
+        });
+
+        $("batchExportBtn").addEventListener("click", openExportModal);
+
+        // Preview modal events
+        $("previewCloseBtn").addEventListener("click", () => $("previewModal").classList.remove("open"));
+        $("previewModal").addEventListener("click", (e) => {
+          if (e.target === $("previewModal")) $("previewModal").classList.remove("open");
+        });
+        $("previewFilter").addEventListener("input", () => {
+          state.preview.limit = 500;
+          applyPreviewFilter();
+        });
+        $("previewMoreBtn").addEventListener("click", () => {
+          state.preview.limit += 500;
+          applyPreviewFilter();
+        });
+        $("previewCopyUrlBtn").addEventListener("click", () =>
+          copyText(state.preview.url, "Copied file URL")
+        );
+        $("previewCopyTextBtn").addEventListener("click", () =>
+          copyText(state.preview.filteredLines.join("\n"), "Copied rule content")
+        );
+
+        // Export modal events
+        $("exportCloseBtn").addEventListener("click", () => $("exportModal").classList.remove("open"));
+        $("exportModal").addEventListener("click", (e) => {
+          if (e.target === $("exportModal")) $("exportModal").classList.remove("open");
+        });
+        $("policyGrid").addEventListener("input", (e) => {
+          const inp = e.target.closest("[data-policy-for]");
+          if (!inp) return;
+          state.policyOverrides[inp.dataset.policyFor] = inp.value.trim() || "PROXY";
+          const orderedSelected = state.orderedNames.filter((n) => state.selected.has(n));
+          $("exportCode").textContent = generateSnippet(orderedSelected);
+        });
+        $("exportCopyBtn").addEventListener("click", () =>
+          copyText($("exportCode").textContent, "Copied combined configuration")
+        );
+
+        // Global shortcuts
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "/" && !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) {
+            e.preventDefault();
+            $("searchInput").focus();
+          } else if (e.key === "Escape") {
+            $("previewModal").classList.remove("open");
+            $("exportModal").classList.remove("open");
+          }
+        });
+      }
+
+      async function boot() {
+        initTheme();
+        bindEvents();
+        try {
+          const res = await fetch("./manifest.json");
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          state.manifest = data;
+          const allNames = Object.keys(data.rulesets || {});
+          const explicitOrder = Array.isArray(data.order)
+            ? data.order.filter((n) => data.rulesets[n])
+            : [];
+          const remaining = allNames.filter((n) => !explicitOrder.includes(n)).sort();
+          state.orderedNames = [...explicitOrder, ...remaining];
+
+          if (data.repo && !data.repo.includes("<USER>")) {
+            const link = $("repoLink");
+            link.href = `https://github.com/${data.repo}`;
+            link.textContent = data.repo;
+            link.style.display = "inline-flex";
+          }
+
+          const totalRules = state.orderedNames.reduce(
+            (sum, n) => sum + (data.rulesets[n].total_rules || 0),
+            0
+          );
+          $("statRulesets").textContent = formatNum(state.orderedNames.length);
+          $("statTotalRules").textContent = formatNum(totalRules);
+
+          renderClientControls();
+          renderGroups();
+          renderCards();
+          updateSelectionUI();
+        } catch (err) {
+          $("cardsGrid").innerHTML = `
+            <div class="empty-state">
+              <p><strong>Unable to load <code>manifest.json</code></strong> (${escapeHtml(err.message)}).</p>
+              <p style="font-size:13px;margin-top:8px;">
+                If previewing locally, serve the <code>dist/</code> folder over HTTP:<br/>
+                <code>python3 -m http.server -d dist 8080</code>
+              </p>
+            </div>
+          `;
+        }
+      }
+
+      boot();
+    })();
+  </script>
+</body>
+</html>

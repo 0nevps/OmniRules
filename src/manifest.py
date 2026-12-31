@@ -37,6 +37,9 @@ def _counts_by_type(rules: list[Rule]) -> dict[str, int]:
 def write_manifest(
     out_dir: Path,
     metas: list[RulesetArtifactMeta],
+    *,
+    repo: str = "<USER>/<REPO>",
+    branch: str = "ruleset",
 ) -> Path:
     """Write deterministic manifest.json (no timestamps to ensure zero-noise commits)."""
     rulesets_payload: dict[str, object] = {}
@@ -62,6 +65,9 @@ def write_manifest(
 
     manifest_data = {
         "schema_version": 1,
+        "repo": repo,
+        "branch": branch,
+        "order": [m.name for m in metas],
         "rulesets": rulesets_payload,
     }
 
@@ -142,4 +148,14 @@ def write_ruleset_readme(
 
     dest = out_dir / "README.md"
     dest.write_text("\n".join(lines), encoding="utf-8")
+    return dest
+
+
+def write_web_ui(out_dir: Path, base_dir: Path) -> Path | None:
+    """Copy static web/index.html explorer into out_dir/index.html if present."""
+    src_html = base_dir / "web" / "index.html"
+    if not src_html.is_file():
+        return None
+    dest = out_dir / "index.html"
+    dest.write_bytes(src_html.read_bytes())
     return dest
