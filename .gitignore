@@ -5,6 +5,7 @@ __pycache__/
 venv/
 dist/
 .cache/
+.wrangler/
 .pytest_cache/
 .DS_Store
 *.egg-info/
