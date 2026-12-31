@@ -1,0 +1,1753 @@
+{
+  "schema_version": 1,
+  "repo": "0nevps/OmniRules",
+  "branch": "ruleset",
+  "order": [
+    "ads",
+    "httpdns",
+    "openai",
+    "claude",
+    "gemini",
+    "copilot",
+    "ai",
+    "binance",
+    "okx",
+    "bybit",
+    "crypto",
+    "youtube",
+    "netflix",
+    "disney",
+    "tiktok",
+    "spotify",
+    "bilibili",
+    "streaming",
+    "telegram",
+    "twitter",
+    "discord",
+    "social",
+    "github",
+    "dev",
+    "apple_cn",
+    "apple",
+    "google",
+    "microsoft",
+    "gfw",
+    "proxy",
+    "lan",
+    "direct",
+    "cn_domain",
+    "cn_ip"
+  ],
+  "rulesets": {
+    "ads": {
+      "group": "Reject",
+      "description": "Ad blocking & privacy trackers",
+      "total_rules": 905,
+      "counts_by_type": {
+        "DOMAIN": 163,
+        "DOMAIN-SUFFIX": 742
+      },
+      "files": {
+        "egern/ads.yaml": {
+          "sha256": "1dba536e71657d19f73179db762b0e6d70ec5b2170421dd0040acb7c05f65c29",
+          "size": 17910
+        },
+        "loon/ads.list": {
+          "sha256": "80240330a654dc80a0011b645ba9350368f9b3c5b7d34dfadc1e301ab10a7d9d",
+          "size": 27581
+        },
+        "mihomo/ads.list": {
+          "sha256": "80240330a654dc80a0011b645ba9350368f9b3c5b7d34dfadc1e301ab10a7d9d",
+          "size": 27581
+        },
+        "mihomo/ads_domain.mrs": {
+          "sha256": "ec693c7f221c2264e8db67c38d695c7f7a540fc721ef2a68ae22eefd5adc3be1",
+          "size": 8296
+        },
+        "qx/ads.list": {
+          "sha256": "0849c4059b8f7ba06f223aa093e64ac5682bd0773b9813570e24d199a5a54567",
+          "size": 25771
+        },
+        "shadowrocket/ads.list": {
+          "sha256": "80240330a654dc80a0011b645ba9350368f9b3c5b7d34dfadc1e301ab10a7d9d",
+          "size": 27581
+        },
+        "singbox/ads.json": {
+          "sha256": "fbe2321d1e50ce43888671f044fbe7986bea5a02b8ee77b1307c46d06522e0c9",
+          "size": 26114
+        },
+        "singbox/ads.srs": {
+          "sha256": "a0f5932df7720a294964cf41174bc41e8fd398ec48f10efe1cf2e39f2ed7d036",
+          "size": 7379
+        },
+        "surge/ads.list": {
+          "sha256": "80240330a654dc80a0011b645ba9350368f9b3c5b7d34dfadc1e301ab10a7d9d",
+          "size": 27581
+        }
+      }
+    },
+    "ai": {
+      "group": "AI",
+      "description": "All non-CN AI services (aggregated: OpenAI + Claude + Gemini + AI Coding + others)",
+      "total_rules": 296,
+      "counts_by_type": {
+        "DOMAIN": 62,
+        "DOMAIN-SUFFIX": 225,
+        "DOMAIN-KEYWORD": 5,
+        "IP-CIDR": 2,
+        "IP-ASN": 2
+      },
+      "files": {
+        "egern/ai.yaml": {
+          "sha256": "cfbb7eecd5240f732f59b74373c66938868a01a4f52b733cb1bf1274abfaf867",
+          "size": 5914
+        },
+        "loon/ai.list": {
+          "sha256": "80479560d58037c904f7ab73cda5af593c8a9d771a4dc01c7797f1eb8cab9da4",
+          "size": 8961
+        },
+        "mihomo/ai.list": {
+          "sha256": "80479560d58037c904f7ab73cda5af593c8a9d771a4dc01c7797f1eb8cab9da4",
+          "size": 8961
+        },
+        "mihomo/ai_domain.mrs": {
+          "sha256": "467a0b2e68546bb72c18e352a87481d420ff1e164723d4d2181d15f81474da69",
+          "size": 2980
+        },
+        "mihomo/ai_extra.list": {
+          "sha256": "797b9cb7d5b9c917cd531f456d332a4af3bfaea9e92f7e0b134c40f4f8809ecb",
+          "size": 187
+        },
+        "mihomo/ai_ip.mrs": {
+          "sha256": "f395f8f030637bbc9fea291f99ab25d4249522ae2c744e976ac6bd65267c6564",
+          "size": 53
+        },
+        "qx/ai.list": {
+          "sha256": "d8a659ef89a00689c220174b3b52a4c77b55f717b0defec8d5e9b0cc6b9d04b1",
+          "size": 8333
+        },
+        "shadowrocket/ai.list": {
+          "sha256": "80479560d58037c904f7ab73cda5af593c8a9d771a4dc01c7797f1eb8cab9da4",
+          "size": 8961
+        },
+        "singbox/ai.json": {
+          "sha256": "48a2e47d4671a729cf90b31a4d921da0b0e69d011aa88c71b3ae7886c33f6595",
+          "size": 8630
+        },
+        "singbox/ai.srs": {
+          "sha256": "2136a7bf0bdca4df7c8f5691122b63cec204cf7f6c8befb3b32e94b6dab08574",
+          "size": 2760
+        },
+        "surge/ai.list": {
+          "sha256": "80479560d58037c904f7ab73cda5af593c8a9d771a4dc01c7797f1eb8cab9da4",
+          "size": 8961
+        }
+      }
+    },
+    "apple": {
+      "group": "Tech",
+      "description": "Apple global services",
+      "total_rules": 1426,
+      "counts_by_type": {
+        "DOMAIN": 11,
+        "DOMAIN-SUFFIX": 1415
+      },
+      "files": {
+        "egern/apple.yaml": {
+          "sha256": "d529434e2117442fe331b447a4fd5ea0bbde9c4f6fb4bd4b447bcfed053053ec",
+          "size": 28657
+        },
+        "loon/apple.list": {
+          "sha256": "263e357419bc8eadbdb6b8ac07bad430cc24b6d9c45d84acfacb7dd0b85ecca2",
+          "size": 45644
+        },
+        "mihomo/apple.list": {
+          "sha256": "263e357419bc8eadbdb6b8ac07bad430cc24b6d9c45d84acfacb7dd0b85ecca2",
+          "size": 45644
+        },
+        "mihomo/apple_domain.mrs": {
+          "sha256": "8d7239989c96bb614b27b57ddafb2df3239654f9fc68182f3a757314b324fbd8",
+          "size": 14929
+        },
+        "qx/apple.list": {
+          "sha256": "12ff48c3873255d2a8e49806f8b5e637d5fc32e215fdc6251e07e809f67e20e8",
+          "size": 42792
+        },
+        "shadowrocket/apple.list": {
+          "sha256": "263e357419bc8eadbdb6b8ac07bad430cc24b6d9c45d84acfacb7dd0b85ecca2",
+          "size": 45644
+        },
+        "singbox/apple.json": {
+          "sha256": "99293d192c41d00bd9c9bf0e6c0fc541feee74e274df94b03c5c44afa7a06e13",
+          "size": 41550
+        },
+        "singbox/apple.srs": {
+          "sha256": "f502e59d1b3d526987c9ab5f97ef4d5e678b173f10299b9abc99c14bf03038f1",
+          "size": 13130
+        },
+        "surge/apple.list": {
+          "sha256": "263e357419bc8eadbdb6b8ac07bad430cc24b6d9c45d84acfacb7dd0b85ecca2",
+          "size": 45644
+        }
+      }
+    },
+    "apple_cn": {
+      "group": "Tech",
+      "description": "Apple services with CN CDN acceleration (recommended DIRECT)",
+      "total_rules": 165,
+      "counts_by_type": {
+        "DOMAIN": 165
+      },
+      "files": {
+        "egern/apple_cn.yaml": {
+          "sha256": "c8ff6d643f0214d19e8b3bb935e672e167f10f87a2d4bef6ac7132db4ffaed64",
+          "size": 4454
+        },
+        "loon/apple_cn.list": {
+          "sha256": "634f7e38fa86732a49e20f51010adf0aa968a81ec6d2df3ebd9b3c974ea9552e",
+          "size": 5250
+        },
+        "mihomo/apple_cn.list": {
+          "sha256": "634f7e38fa86732a49e20f51010adf0aa968a81ec6d2df3ebd9b3c974ea9552e",
+          "size": 5250
+        },
+        "mihomo/apple_cn_domain.mrs": {
+          "sha256": "ec2428b5d5b56b235631305d605b4007bf7532d67fe264391587826b89f0de19",
+          "size": 1338
+        },
+        "qx/apple_cn.list": {
+          "sha256": "5a1c7c3c014754c9ac6d086bc9e2bd514c8981073bce85b504870304adedb842",
+          "size": 4920
+        },
+        "shadowrocket/apple_cn.list": {
+          "sha256": "634f7e38fa86732a49e20f51010adf0aa968a81ec6d2df3ebd9b3c974ea9552e",
+          "size": 5250
+        },
+        "singbox/apple_cn.json": {
+          "sha256": "156e731009e9cafd244962f7a96b9e3b975edeed3a51d0259dab72dd638959fe",
+          "size": 5984
+        },
+        "singbox/apple_cn.srs": {
+          "sha256": "7bcb786a9bd4b84f554d377b5bc768360ae2a069451daa944e25501fe21499c0",
+          "size": 1306
+        },
+        "surge/apple_cn.list": {
+          "sha256": "634f7e38fa86732a49e20f51010adf0aa968a81ec6d2df3ebd9b3c974ea9552e",
+          "size": 5250
+        }
+      }
+    },
+    "bilibili": {
+      "group": "Streaming",
+      "description": "BiliBili (for direct or HK/TW anime unlock)",
+      "total_rules": 53,
+      "counts_by_type": {
+        "DOMAIN": 1,
+        "DOMAIN-SUFFIX": 52
+      },
+      "files": {
+        "egern/bilibili.yaml": {
+          "sha256": "c6314b2ab72a9fb237ae80d0bad5711198600a911c7120a30b5050616dd52af6",
+          "size": 829
+        },
+        "loon/bilibili.list": {
+          "sha256": "703b52e5914806cc87359cdb6fa9a2d1b4c7d96173b794cdd907a986403107f3",
+          "size": 1410
+        },
+        "mihomo/bilibili.list": {
+          "sha256": "703b52e5914806cc87359cdb6fa9a2d1b4c7d96173b794cdd907a986403107f3",
+          "size": 1410
+        },
+        "mihomo/bilibili_domain.mrs": {
+          "sha256": "5f5329b62eb0f4f27d900f15b085e1d89dd01f21c2613835fbc76fcecf86e0b8",
+          "size": 523
+        },
+        "qx/bilibili.list": {
+          "sha256": "1645f7eabddfd6a6ce31f74e079d188db550d85285f1a2d697d186de7e255fff",
+          "size": 1304
+        },
+        "shadowrocket/bilibili.list": {
+          "sha256": "703b52e5914806cc87359cdb6fa9a2d1b4c7d96173b794cdd907a986403107f3",
+          "size": 1410
+        },
+        "singbox/bilibili.json": {
+          "sha256": "5acc6b0ca02b4b6c5f9f11d04a398222c7f2821cae29c639792f49da2716f401",
+          "size": 1365
+        },
+        "singbox/bilibili.srs": {
+          "sha256": "217555916f18df6f399b8e335465369678732a1efaf34e6c737430c54b39e028",
+          "size": 463
+        },
+        "surge/bilibili.list": {
+          "sha256": "703b52e5914806cc87359cdb6fa9a2d1b4c7d96173b794cdd907a986403107f3",
+          "size": 1410
+        }
+      }
+    },
+    "binance": {
+      "group": "Crypto",
+      "description": "Binance (recommended non-US compliant node, e.g. JP/TW)",
+      "total_rules": 49,
+      "counts_by_type": {
+        "DOMAIN": 2,
+        "DOMAIN-SUFFIX": 47
+      },
+      "files": {
+        "egern/binance.yaml": {
+          "sha256": "627b1c932f5b58eb4a27285a499a1f74225931e02249103c56e87ced29535525",
+          "size": 847
+        },
+        "loon/binance.list": {
+          "sha256": "5c1cddeab025a190abe122bfc3a1f335c64d653d79058060b2a2bfc709039abf",
+          "size": 1373
+        },
+        "mihomo/binance.list": {
+          "sha256": "5c1cddeab025a190abe122bfc3a1f335c64d653d79058060b2a2bfc709039abf",
+          "size": 1373
+        },
+        "mihomo/binance_domain.mrs": {
+          "sha256": "a8a2e8caa506598c41183de3011af43cf1d41fe0a9d8756651a99415e2560118",
+          "size": 589
+        },
+        "qx/binance.list": {
+          "sha256": "e8be0df309aa47724abcec90eac6e5ab35676a46ed09936678a3ab4b9dac6a4b",
+          "size": 1275
+        },
+        "shadowrocket/binance.list": {
+          "sha256": "5c1cddeab025a190abe122bfc3a1f335c64d653d79058060b2a2bfc709039abf",
+          "size": 1373
+        },
+        "singbox/binance.json": {
+          "sha256": "4f0983a97ae3cd3841398bc390096594eaec7991f3e7f620e34aebdfe4037181",
+          "size": 1347
+        },
+        "singbox/binance.srs": {
+          "sha256": "af32fdc9f92ed4144e8b28e037dffe0d6b92137cf8fb836b6eaf21a6a909dc7e",
+          "size": 524
+        },
+        "surge/binance.list": {
+          "sha256": "5c1cddeab025a190abe122bfc3a1f335c64d653d79058060b2a2bfc709039abf",
+          "size": 1373
+        }
+      }
+    },
+    "bybit": {
+      "group": "Crypto",
+      "description": "Bybit exchange",
+      "total_rules": 22,
+      "counts_by_type": {
+        "DOMAIN": 2,
+        "DOMAIN-SUFFIX": 20
+      },
+      "files": {
+        "egern/bybit.yaml": {
+          "sha256": "432bee4750130d0def57c46a19ee242c645ce9c8136fad28b8009f90495e284f",
+          "size": 409
+        },
+        "loon/bybit.list": {
+          "sha256": "d430c9859fc251e04b73e5024fbe400f49affbe4262c43216da2c84257f35b15",
+          "size": 611
+        },
+        "mihomo/bybit.list": {
+          "sha256": "d430c9859fc251e04b73e5024fbe400f49affbe4262c43216da2c84257f35b15",
+          "size": 611
+        },
+        "mihomo/bybit_domain.mrs": {
+          "sha256": "ea7de1ba1da4b755f1def8c2305d7f0361b825c0fd906b18eda33a9ef98f6dc5",
+          "size": 336
+        },
+        "qx/bybit.list": {
+          "sha256": "2f36d7dcd1d5d7fbfffbebd966ba58ef2594103a657bf3691d3b3b949d39165f",
+          "size": 567
+        },
+        "shadowrocket/bybit.list": {
+          "sha256": "d430c9859fc251e04b73e5024fbe400f49affbe4262c43216da2c84257f35b15",
+          "size": 611
+        },
+        "singbox/bybit.json": {
+          "sha256": "cf2684ac1b12a957fdf351847b5efe08cc3586febe988b1b15d512624f8a71ff",
+          "size": 666
+        },
+        "singbox/bybit.srs": {
+          "sha256": "603bbcb1164eb6a2cebff0a555fb5fd86a171bc0d7927f2124a28f7d1494b090",
+          "size": 298
+        },
+        "surge/bybit.list": {
+          "sha256": "d430c9859fc251e04b73e5024fbe400f49affbe4262c43216da2c84257f35b15",
+          "size": 611
+        }
+      }
+    },
+    "claude": {
+      "group": "AI",
+      "description": "Anthropic / Claude",
+      "total_rules": 22,
+      "counts_by_type": {
+        "DOMAIN": 4,
+        "DOMAIN-SUFFIX": 18
+      },
+      "files": {
+        "egern/claude.yaml": {
+          "sha256": "335d7125ad334b6d14e544d2ebd270df292efcb5476d7d7f591887301a71df9c",
+          "size": 464
+        },
+        "loon/claude.list": {
+          "sha256": "eef45e1322d9b22a59b3addd3040d65c31688c018d905b6c0921a5da6a4ade32",
+          "size": 652
+        },
+        "mihomo/claude.list": {
+          "sha256": "eef45e1322d9b22a59b3addd3040d65c31688c018d905b6c0921a5da6a4ade32",
+          "size": 652
+        },
+        "mihomo/claude_domain.mrs": {
+          "sha256": "29b0e17f76304f1503d82fe1a532409f381eb231df94af44f2e6982339bb54cc",
+          "size": 361
+        },
+        "qx/claude.list": {
+          "sha256": "55cae37d7cb9aa1cbac173dfb8b0e5c12bb8b40ca05913149a922ba76650c667",
+          "size": 608
+        },
+        "shadowrocket/claude.list": {
+          "sha256": "eef45e1322d9b22a59b3addd3040d65c31688c018d905b6c0921a5da6a4ade32",
+          "size": 652
+        },
+        "singbox/claude.json": {
+          "sha256": "14139fb7cb944e68f200c3d747689ce6fd39d5f951922f4b917b16c9a316f4e1",
+          "size": 721
+        },
+        "singbox/claude.srs": {
+          "sha256": "4bfe345fc387f0cb446f3db042e8319510b50df593c8614fa17a62c8db6b5b99",
+          "size": 334
+        },
+        "surge/claude.list": {
+          "sha256": "eef45e1322d9b22a59b3addd3040d65c31688c018d905b6c0921a5da6a4ade32",
+          "size": 652
+        }
+      }
+    },
+    "cn_domain": {
+      "group": "Direct & LAN",
+      "description": "Mainland China domains (pure geosite/cn, DIRECT)",
+      "total_rules": 108151,
+      "counts_by_type": {
+        "DOMAIN": 6,
+        "DOMAIN-SUFFIX": 108145
+      },
+      "files": {
+        "egern/cn_domain.yaml": {
+          "sha256": "66aa01547367cdb2b6f26a389b2660869eaaad6ac2d5beefb6e1a76f524d9a1c",
+          "size": 1576055
+        },
+        "loon/cn_domain.list": {
+          "sha256": "d744b14d0b077f680b9513b003d6712c208252b02fdd7cf56255a86c0250ca4d",
+          "size": 2873777
+        },
+        "mihomo/cn_domain.list": {
+          "sha256": "d744b14d0b077f680b9513b003d6712c208252b02fdd7cf56255a86c0250ca4d",
+          "size": 2873777
+        },
+        "mihomo/cn_domain_domain.mrs": {
+          "sha256": "e1dbd46ed890e6379b0aea4c8a63d81148c3dd146af770965124fd26d296955b",
+          "size": 517192
+        },
+        "qx/cn_domain.list": {
+          "sha256": "98df0ff93cc56948cbed5a923909937e3a4cc83f35f4ddf3a174481a41589330",
+          "size": 2657475
+        },
+        "shadowrocket/cn_domain.list": {
+          "sha256": "d744b14d0b077f680b9513b003d6712c208252b02fdd7cf56255a86c0250ca4d",
+          "size": 2873777
+        },
+        "singbox/cn_domain.json": {
+          "sha256": "e5282ce7df8f5fb15b5c017a38d34992a1a109905e28e7bc2b996cfd02f9528f",
+          "size": 2549473
+        },
+        "singbox/cn_domain.srs": {
+          "sha256": "5a1e6c90e7c5e9e1312a1043933a278da14f5542e33061680ee725e7c9e4e46f",
+          "size": 425048
+        },
+        "surge/cn_domain.list": {
+          "sha256": "d744b14d0b077f680b9513b003d6712c208252b02fdd7cf56255a86c0250ca4d",
+          "size": 2873777
+        }
+      }
+    },
+    "cn_ip": {
+      "group": "Direct & LAN",
+      "description": "Mainland China IPv4/IPv6 CIDRs (collapsed, DIRECT)",
+      "total_rules": 5407,
+      "counts_by_type": {
+        "IP-CIDR": 4102,
+        "IP-CIDR6": 1305
+      },
+      "files": {
+        "egern/cn_ip.yaml": {
+          "sha256": "d9b8b7d94e13c5315a2f8e754e96e9fe9152ae865105da2abb214ac3c7d8699a",
+          "size": 97791
+        },
+        "loon/cn_ip.list": {
+          "sha256": "0cc60a3c01c64fcc94aaf8ca397703d58ad709cc16e00fd0599c51a6c2054f02",
+          "size": 190971
+        },
+        "mihomo/cn_ip.list": {
+          "sha256": "0cc60a3c01c64fcc94aaf8ca397703d58ad709cc16e00fd0599c51a6c2054f02",
+          "size": 190971
+        },
+        "mihomo/cn_ip_ip.mrs": {
+          "sha256": "5ce7d47181bfa56c959efa500db0fb1ccf58bd45962a005e3fc2bbb5007d3373",
+          "size": 24594
+        },
+        "qx/cn_ip.list": {
+          "sha256": "161456655bd82adc1e054fd514b32ae98b3218314afcfcc5a148416389e23083",
+          "size": 131494
+        },
+        "shadowrocket/cn_ip.list": {
+          "sha256": "f8ef7c68494746e1c955e733f848bd58c1ff1607dcdabf057858d1912d177054",
+          "size": 189666
+        },
+        "singbox/cn_ip.json": {
+          "sha256": "cce286954a5d57aa33932cce8cd1c61263b0da5e607642a73cc62665032fee35",
+          "size": 146485
+        },
+        "singbox/cn_ip.srs": {
+          "sha256": "e6a85c0d42e51ecc3bdf297842b1641fab5c187a1c4ba9bb53ec905d4cc199a8",
+          "size": 20036
+        },
+        "surge/cn_ip.list": {
+          "sha256": "0cc60a3c01c64fcc94aaf8ca397703d58ad709cc16e00fd0599c51a6c2054f02",
+          "size": 190971
+        }
+      }
+    },
+    "copilot": {
+      "group": "AI",
+      "description": "AI Coding (GitHub Copilot, Cursor, Windsurf)",
+      "total_rules": 67,
+      "counts_by_type": {
+        "DOMAIN": 26,
+        "DOMAIN-SUFFIX": 36,
+        "DOMAIN-KEYWORD": 1,
+        "IP-CIDR": 2,
+        "IP-ASN": 2
+      },
+      "files": {
+        "egern/copilot.yaml": {
+          "sha256": "6c2a6399fe8729273d31064655b5e7e1ac8c8adcaad520047f6a7bc860f50dbb",
+          "size": 1631
+        },
+        "loon/copilot.list": {
+          "sha256": "ffde18f23f43911714f31cd8fc7e4d49c10087dd4edf923b0663c682460336cd",
+          "size": 2178
+        },
+        "mihomo/copilot.list": {
+          "sha256": "ffde18f23f43911714f31cd8fc7e4d49c10087dd4edf923b0663c682460336cd",
+          "size": 2178
+        },
+        "mihomo/copilot_domain.mrs": {
+          "sha256": "05a05f2186e41e88838b01a25cbc8b0fbb6c8346ed4783b02dc1307448e6f15e",
+          "size": 933
+        },
+        "mihomo/copilot_extra.list": {
+          "sha256": "cec57f5095a4f909ae168125c69a1fc5325a87c8078d4c9fc73d6ae94aed9e69",
+          "size": 77
+        },
+        "mihomo/copilot_ip.mrs": {
+          "sha256": "f395f8f030637bbc9fea291f99ab25d4249522ae2c744e976ac6bd65267c6564",
+          "size": 53
+        },
+        "qx/copilot.list": {
+          "sha256": "0fd6245a2bda847e53ffa69aceadd9364ae4373b2ebf35f6720d54cfc0015fc1",
+          "size": 2008
+        },
+        "shadowrocket/copilot.list": {
+          "sha256": "ffde18f23f43911714f31cd8fc7e4d49c10087dd4edf923b0663c682460336cd",
+          "size": 2178
+        },
+        "singbox/copilot.json": {
+          "sha256": "dcf652d632e1b4c18d43a716f43c51898ac028b08134ec1d26bfe737735de11e",
+          "size": 2286
+        },
+        "singbox/copilot.srs": {
+          "sha256": "0e91d684d4cd4db95c3fe01fa8ad7a6a51146ffc59daefe9617d966cb270e35f",
+          "size": 899
+        },
+        "surge/copilot.list": {
+          "sha256": "ffde18f23f43911714f31cd8fc7e4d49c10087dd4edf923b0663c682460336cd",
+          "size": 2178
+        }
+      }
+    },
+    "crypto": {
+      "group": "Crypto",
+      "description": "Cryptocurrency exchanges, wallets & Web3 services (aggregated)",
+      "total_rules": 394,
+      "counts_by_type": {
+        "DOMAIN": 9,
+        "DOMAIN-SUFFIX": 381,
+        "DOMAIN-KEYWORD": 4
+      },
+      "files": {
+        "egern/crypto.yaml": {
+          "sha256": "5220ac8f697133662dbf15f4267b2feee0e2475b260e7678111faf090e12c410",
+          "size": 6173
+        },
+        "loon/crypto.list": {
+          "sha256": "350adf2d59f4c7b0cacf108f31573f499b95fb97def6bcd58736413e998a6dc1",
+          "size": 10774
+        },
+        "mihomo/crypto.list": {
+          "sha256": "350adf2d59f4c7b0cacf108f31573f499b95fb97def6bcd58736413e998a6dc1",
+          "size": 10774
+        },
+        "mihomo/crypto_domain.mrs": {
+          "sha256": "d66dc4554ad5a7c64534de527444eeaa02c82a2224e2293d18706015d3e6eb2d",
+          "size": 3604
+        },
+        "mihomo/crypto_extra.list": {
+          "sha256": "e5a295895425187695324fc2dff9e0eb59413467e3dce7490b7aa21ee26353ab",
+          "size": 87
+        },
+        "qx/crypto.list": {
+          "sha256": "0ff2b6da097138d30752c83b96a69649669902074e69497c30f8764d17a15087",
+          "size": 9986
+        },
+        "shadowrocket/crypto.list": {
+          "sha256": "350adf2d59f4c7b0cacf108f31573f499b95fb97def6bcd58736413e998a6dc1",
+          "size": 10774
+        },
+        "singbox/crypto.json": {
+          "sha256": "ef72ea5b4cbbd205ff4653733b56c67b9c3ed6b3a16b11d77144fa0c668ae07c",
+          "size": 9792
+        },
+        "singbox/crypto.srs": {
+          "sha256": "d0c123400663f0cc671755a2df3010acb9c9d08518b911bb81188e3240e223f3",
+          "size": 3197
+        },
+        "surge/crypto.list": {
+          "sha256": "350adf2d59f4c7b0cacf108f31573f499b95fb97def6bcd58736413e998a6dc1",
+          "size": 10774
+        }
+      }
+    },
+    "dev": {
+      "group": "Dev",
+      "description": "Developer platforms & package registries (GitHub, Docker, npm, PyPI, etc.)",
+      "total_rules": 689,
+      "counts_by_type": {
+        "DOMAIN": 55,
+        "DOMAIN-SUFFIX": 634
+      },
+      "files": {
+        "egern/dev.yaml": {
+          "sha256": "2e3bb66d92f264915b9b9cace6060995ed96ae210ef81b69b53d83cefa1b427b",
+          "size": 12180
+        },
+        "loon/dev.list": {
+          "sha256": "4e6dc5db072e7270198922a2dca2aeff57b3123b68eea4b9814759177fbfcf55",
+          "size": 20015
+        },
+        "mihomo/dev.list": {
+          "sha256": "4e6dc5db072e7270198922a2dca2aeff57b3123b68eea4b9814759177fbfcf55",
+          "size": 20015
+        },
+        "mihomo/dev_domain.mrs": {
+          "sha256": "4298551b0a8ded6fb19232d7fffc076fdc3e5c524a0598011a65d1414641d1a8",
+          "size": 6704
+        },
+        "qx/dev.list": {
+          "sha256": "c299d41bf9d9197f4c7136b0188266c18ca5c9d23f469afe30a949d472c0f39d",
+          "size": 18637
+        },
+        "shadowrocket/dev.list": {
+          "sha256": "4e6dc5db072e7270198922a2dca2aeff57b3123b68eea4b9814759177fbfcf55",
+          "size": 20015
+        },
+        "singbox/dev.json": {
+          "sha256": "11f574b2b7238f2f58d335f40c4ff54faba43f37f581f5f873336f727f577243",
+          "size": 18440
+        },
+        "singbox/dev.srs": {
+          "sha256": "1e528d1895d324d2dd500afc66a0ecb77eecd2d487e46d698dfc77da0968f8bb",
+          "size": 5955
+        },
+        "surge/dev.list": {
+          "sha256": "4e6dc5db072e7270198922a2dca2aeff57b3123b68eea4b9814759177fbfcf55",
+          "size": 20015
+        }
+      }
+    },
+    "direct": {
+      "group": "Direct & LAN",
+      "description": "Comprehensive direct rules (Mainland China domains + upstream direct CDN/update fixes)",
+      "total_rules": 108389,
+      "counts_by_type": {
+        "DOMAIN": 45,
+        "DOMAIN-SUFFIX": 108272,
+        "DOMAIN-KEYWORD": 36,
+        "PROCESS-NAME": 36
+      },
+      "files": {
+        "egern/direct.yaml": {
+          "sha256": "58ae65083ae18c68e44abcdead7e59d46e1d0f31d8ebb21be06b4dc65b28ceb7",
+          "size": 1579387
+        },
+        "loon/direct.list": {
+          "sha256": "d741d4ace7846c62ad2cb6eb778dc4b95fc1d772f7ee3a14f14dd284a512f9e8",
+          "size": 2879276
+        },
+        "mihomo/direct.list": {
+          "sha256": "3524aa848e2a7f6a7c0c3006a677d4994b83729e84a326e175adf5c596738faa",
+          "size": 2880152
+        },
+        "mihomo/direct_domain.mrs": {
+          "sha256": "547230bc2363553f42730cb641fa082ace899073fd5e79bed0dc130bc2097611",
+          "size": 518085
+        },
+        "mihomo/direct_extra.list": {
+          "sha256": "2f17d0f535fe5d3d8808ba9d81df8c6d64dbe83a4501c67eab25320e0ad446b4",
+          "size": 1934
+        },
+        "qx/direct.list": {
+          "sha256": "ea7f3ae73955fb8cae4a6a08226b28cce27f0421c6d9b2a729a986b252d4d8c8",
+          "size": 2662570
+        },
+        "shadowrocket/direct.list": {
+          "sha256": "d741d4ace7846c62ad2cb6eb778dc4b95fc1d772f7ee3a14f14dd284a512f9e8",
+          "size": 2879276
+        },
+        "singbox/direct.json": {
+          "sha256": "48104e9827cddb2ceff33fb9ee4ede7be98c024f97af396738979f524edfed80",
+          "size": 2555485
+        },
+        "singbox/direct.srs": {
+          "sha256": "4fd17ef8918f248071f6d4bbcf9f1be3ac2b9ca64043d41b35ea98677eda3e91",
+          "size": 426712
+        },
+        "surge/direct.list": {
+          "sha256": "3524aa848e2a7f6a7c0c3006a677d4994b83729e84a326e175adf5c596738faa",
+          "size": 2880152
+        }
+      }
+    },
+    "discord": {
+      "group": "Social",
+      "description": "Discord",
+      "total_rules": 28,
+      "counts_by_type": {
+        "DOMAIN": 2,
+        "DOMAIN-SUFFIX": 26
+      },
+      "files": {
+        "egern/discord.yaml": {
+          "sha256": "dcd8703a9f5583b77e08077d4e23b1d19a3389e9e266e26cde2eb3eb7bde84af",
+          "size": 595
+        },
+        "loon/discord.list": {
+          "sha256": "e0cb050b8df52a5aa682cc39ac91d2b613c2975b77fdde7a1214820a7392ded4",
+          "size": 869
+        },
+        "mihomo/discord.list": {
+          "sha256": "e0cb050b8df52a5aa682cc39ac91d2b613c2975b77fdde7a1214820a7392ded4",
+          "size": 869
+        },
+        "mihomo/discord_domain.mrs": {
+          "sha256": "d7387b23e75ca9a93086ee7f9d398efb936c64bdbb85d97aa7dea99de2381891",
+          "size": 448
+        },
+        "qx/discord.list": {
+          "sha256": "9ea4bf3d283a7272e395b2988a3a407f52100c830275dadb4178afccfc3ca5e5",
+          "size": 813
+        },
+        "shadowrocket/discord.list": {
+          "sha256": "e0cb050b8df52a5aa682cc39ac91d2b613c2975b77fdde7a1214820a7392ded4",
+          "size": 869
+        },
+        "singbox/discord.json": {
+          "sha256": "d7f6531aef843b666a95ba19cab6c6d6666552ac3c17316b89748516006a1667",
+          "size": 906
+        },
+        "singbox/discord.srs": {
+          "sha256": "289c98b6887f4de780670618deed0613c2cd489818b2c8abd1ee9d12bb972734",
+          "size": 408
+        },
+        "surge/discord.list": {
+          "sha256": "e0cb050b8df52a5aa682cc39ac91d2b613c2975b77fdde7a1214820a7392ded4",
+          "size": 869
+        }
+      }
+    },
+    "disney": {
+      "group": "Streaming",
+      "description": "Disney+",
+      "total_rules": 222,
+      "counts_by_type": {
+        "DOMAIN": 4,
+        "DOMAIN-SUFFIX": 218
+      },
+      "files": {
+        "egern/disney.yaml": {
+          "sha256": "ca3e680532b669f442d3dc173317d98b66507d2aa2f26dea9fa2ab3d187bd090",
+          "size": 4122
+        },
+        "loon/disney.list": {
+          "sha256": "682620552b585c6a2848cd42900532280bf9933e791c5dc9f4c95578db356f37",
+          "size": 6710
+        },
+        "mihomo/disney.list": {
+          "sha256": "682620552b585c6a2848cd42900532280bf9933e791c5dc9f4c95578db356f37",
+          "size": 6710
+        },
+        "mihomo/disney_domain.mrs": {
+          "sha256": "ee5a7cc293510bc47b5ad131108f3108e299be7725a4aecbc38c6d9a8729feca",
+          "size": 2490
+        },
+        "qx/disney.list": {
+          "sha256": "cfc24912c143657546986b8f4c8823208817c32cbd134cb9413da253ab51a44d",
+          "size": 6266
+        },
+        "shadowrocket/disney.list": {
+          "sha256": "682620552b585c6a2848cd42900532280bf9933e791c5dc9f4c95578db356f37",
+          "size": 6710
+        },
+        "singbox/disney.json": {
+          "sha256": "09e6f931b6d68c9c40961518c1e72c9b16a65e5299e99be1ebe3e8fff1c834be",
+          "size": 6179
+        },
+        "singbox/disney.srs": {
+          "sha256": "7fd5d6f70baf5c86c66f2e338b31e53eb922be6a6c67d6db90cf11a9903d1653",
+          "size": 2216
+        },
+        "surge/disney.list": {
+          "sha256": "682620552b585c6a2848cd42900532280bf9933e791c5dc9f4c95578db356f37",
+          "size": 6710
+        }
+      }
+    },
+    "gemini": {
+      "group": "AI",
+      "description": "Google Gemini / AI Studio",
+      "total_rules": 68,
+      "counts_by_type": {
+        "DOMAIN": 31,
+        "DOMAIN-SUFFIX": 34,
+        "DOMAIN-KEYWORD": 3
+      },
+      "files": {
+        "egern/gemini.yaml": {
+          "sha256": "7afff8029f4d4b4697e129d85b780cd652070716b40066200741f616926145e3",
+          "size": 1833
+        },
+        "loon/gemini.list": {
+          "sha256": "17f0322d52f2c6bf807a37bd13e3328c11d6a67c76eacbd41f0736f3d9a94968",
+          "size": 2367
+        },
+        "mihomo/gemini.list": {
+          "sha256": "17f0322d52f2c6bf807a37bd13e3328c11d6a67c76eacbd41f0736f3d9a94968",
+          "size": 2367
+        },
+        "mihomo/gemini_domain.mrs": {
+          "sha256": "cfa53aedcafbe96a21524768bef4d514b306936cf34d3af8057653d3662adc11",
+          "size": 772
+        },
+        "mihomo/gemini_extra.list": {
+          "sha256": "5ebae9bd1e346010b37f0a49c65cfa493b230e06adcfb2e33c079da470e80dc6",
+          "size": 88
+        },
+        "qx/gemini.list": {
+          "sha256": "0cb0838e4c530e7d1d8b2a53ec94db1673c024c286ce152f92ffc637517d45a1",
+          "size": 2231
+        },
+        "shadowrocket/gemini.list": {
+          "sha256": "17f0322d52f2c6bf807a37bd13e3328c11d6a67c76eacbd41f0736f3d9a94968",
+          "size": 2367
+        },
+        "singbox/gemini.json": {
+          "sha256": "62ddb347997b760e5f4087bb313972f6c41fcb01b9e53a2f855f4132f3174843",
+          "size": 2518
+        },
+        "singbox/gemini.srs": {
+          "sha256": "9c9bfb36ff12b2b549497cc0b8dd5cbf361a8e0086b863c80c56c31fa0c1b09e",
+          "size": 722
+        },
+        "surge/gemini.list": {
+          "sha256": "17f0322d52f2c6bf807a37bd13e3328c11d6a67c76eacbd41f0736f3d9a94968",
+          "size": 2367
+        }
+      }
+    },
+    "gfw": {
+      "group": "Proxy",
+      "description": "Curated GFW-blocked domains (lightweight blacklist proxy)",
+      "total_rules": 4515,
+      "counts_by_type": {
+        "DOMAIN-SUFFIX": 4515
+      },
+      "files": {
+        "egern/gfw.yaml": {
+          "sha256": "5b9aec9d125e2364b3d022d5d5e2dd8ba08b715b66838a1295007e5e8c14de65",
+          "size": 69622
+        },
+        "loon/gfw.list": {
+          "sha256": "e3d63ee004243a544810f8a3112dc554ccf1b6fe50bc51a4db1f9bc6764ec45f",
+          "size": 123766
+        },
+        "mihomo/gfw.list": {
+          "sha256": "e3d63ee004243a544810f8a3112dc554ccf1b6fe50bc51a4db1f9bc6764ec45f",
+          "size": 123766
+        },
+        "mihomo/gfw_domain.mrs": {
+          "sha256": "a5043ad2798728119402b829c8cd3c7b4296a3b3bd8853eef9300e6bbbe48622",
+          "size": 35254
+        },
+        "qx/gfw.list": {
+          "sha256": "48dca2bdb01c49082fb85267aec74a306f290c912c099d0ccf918fc6a6fde1c6",
+          "size": 114736
+        },
+        "shadowrocket/gfw.list": {
+          "sha256": "e3d63ee004243a544810f8a3112dc554ccf1b6fe50bc51a4db1f9bc6764ec45f",
+          "size": 123766
+        },
+        "singbox/gfw.json": {
+          "sha256": "ae783fd1fa83387d7de562a171e181ccf8e3a27289e3cfa07918fe99bda8a31c",
+          "size": 110302
+        },
+        "singbox/gfw.srs": {
+          "sha256": "728d26fde759866d9d355e3b1b28997beb7f96c9bd277035f23f8cc158b39ad3",
+          "size": 29254
+        },
+        "surge/gfw.list": {
+          "sha256": "e3d63ee004243a544810f8a3112dc554ccf1b6fe50bc51a4db1f9bc6764ec45f",
+          "size": 123766
+        }
+      }
+    },
+    "github": {
+      "group": "Dev",
+      "description": "GitHub / GitHub Assets / Releases",
+      "total_rules": 40,
+      "counts_by_type": {
+        "DOMAIN": 9,
+        "DOMAIN-SUFFIX": 31
+      },
+      "files": {
+        "egern/github.yaml": {
+          "sha256": "7d8c678a8ece5263da06262f1d1104bcd36b6ffb7ff0d0bc80cdbc3806abd2e4",
+          "size": 992
+        },
+        "loon/github.list": {
+          "sha256": "c2aaeebfccd9903ff7f34487cde6c0fd7372dc930131539b2b30cbdd954b5ba4",
+          "size": 1361
+        },
+        "mihomo/github.list": {
+          "sha256": "c2aaeebfccd9903ff7f34487cde6c0fd7372dc930131539b2b30cbdd954b5ba4",
+          "size": 1361
+        },
+        "mihomo/github_domain.mrs": {
+          "sha256": "def5edd3568ec4f6ccb2cf32be0c010a5f967cd038ed1a814595018150453472",
+          "size": 681
+        },
+        "qx/github.list": {
+          "sha256": "570d16b9020c5b3f5736b8ecf56c13e2e781b7b834d10dfa08101e9c61495ff8",
+          "size": 1281
+        },
+        "shadowrocket/github.list": {
+          "sha256": "c2aaeebfccd9903ff7f34487cde6c0fd7372dc930131539b2b30cbdd954b5ba4",
+          "size": 1361
+        },
+        "singbox/github.json": {
+          "sha256": "21543aa44a19080a0e6ca7ffefb1a5e105d92b88629c4ec68e6f5a438f9a6f85",
+          "size": 1411
+        },
+        "singbox/github.srs": {
+          "sha256": "51f8087c1792016b7b8948b783cb817d2cc80f86430a1c374c109dde70c95b7b",
+          "size": 625
+        },
+        "surge/github.list": {
+          "sha256": "c2aaeebfccd9903ff7f34487cde6c0fd7372dc930131539b2b30cbdd954b5ba4",
+          "size": 1361
+        }
+      }
+    },
+    "google": {
+      "group": "Tech",
+      "description": "Google services (Search, Gmail, Drive, Cloud, etc.)",
+      "total_rules": 869,
+      "counts_by_type": {
+        "DOMAIN": 19,
+        "DOMAIN-SUFFIX": 850
+      },
+      "files": {
+        "egern/google.yaml": {
+          "sha256": "c15ecf26af0d6f83b3d1a00b35e37f5e6ce15ae94d782f4bfdfdeaf6b4f5fd5e",
+          "size": 13528
+        },
+        "loon/google.list": {
+          "sha256": "8890b30a1a16fec6ab0e424fe6c11024997a507e4d11e35a2c8239aa49a42427",
+          "size": 23775
+        },
+        "mihomo/google.list": {
+          "sha256": "8890b30a1a16fec6ab0e424fe6c11024997a507e4d11e35a2c8239aa49a42427",
+          "size": 23775
+        },
+        "mihomo/google_domain.mrs": {
+          "sha256": "b4237e1b39d687d8b78aa46bb0700e1774c4cd412a13e42219a26f87304c046a",
+          "size": 7391
+        },
+        "qx/google.list": {
+          "sha256": "e14bec1bcd41e5c54f4561d9f3030d4fb16b712c7c65e688293baa3ed501f00f",
+          "size": 22037
+        },
+        "shadowrocket/google.list": {
+          "sha256": "8890b30a1a16fec6ab0e424fe6c11024997a507e4d11e35a2c8239aa49a42427",
+          "size": 23775
+        },
+        "singbox/google.json": {
+          "sha256": "ff557f937b7bc7502847e8f7bf5f2f147f51c43a50d36486e78f5ce8923769f3",
+          "size": 21408
+        },
+        "singbox/google.srs": {
+          "sha256": "eb5f564d608abe72f2a8152c1621fa8c3603115b8038664f9641927211b6365a",
+          "size": 6349
+        },
+        "surge/google.list": {
+          "sha256": "8890b30a1a16fec6ab0e424fe6c11024997a507e4d11e35a2c8239aa49a42427",
+          "size": 23775
+        }
+      }
+    },
+    "httpdns": {
+      "group": "Reject",
+      "description": "HTTPDNS & DNS hijacking blocklist",
+      "total_rules": 277,
+      "counts_by_type": {
+        "DOMAIN": 1,
+        "DOMAIN-SUFFIX": 234,
+        "IP-CIDR": 42
+      },
+      "files": {
+        "egern/httpdns.yaml": {
+          "sha256": "01e6d44ab59d5fc29665188a35333bb00d5d85ce3818269555d960b44e22f4a1",
+          "size": 4853
+        },
+        "loon/httpdns.list": {
+          "sha256": "4518fe7bd18fb3285f45af12f991131aa9eb882da1d0ec1bfa11d47012e30395",
+          "size": 8319
+        },
+        "mihomo/httpdns.list": {
+          "sha256": "4518fe7bd18fb3285f45af12f991131aa9eb882da1d0ec1bfa11d47012e30395",
+          "size": 8319
+        },
+        "mihomo/httpdns_domain.mrs": {
+          "sha256": "c995f6067ffeb730528918b28efaf1054325d9c40ee813d44133b56c416bf28d",
+          "size": 2389
+        },
+        "mihomo/httpdns_ip.mrs": {
+          "sha256": "c24e251e08fcc073f9c9293b843ee19f0797d7f30aa532ce4502b75be89feceb",
+          "size": 224
+        },
+        "qx/httpdns.list": {
+          "sha256": "e3a667745c88e4aad1fca168e2393932095969d732cc4e04bd452ba496c97674",
+          "size": 7387
+        },
+        "shadowrocket/httpdns.list": {
+          "sha256": "4518fe7bd18fb3285f45af12f991131aa9eb882da1d0ec1bfa11d47012e30395",
+          "size": 8319
+        },
+        "singbox/httpdns.json": {
+          "sha256": "83eaa2107a340f354e4366379a5b01db4447c25c27d040185175867fbb0cc0ee",
+          "size": 7431
+        },
+        "singbox/httpdns.srs": {
+          "sha256": "ec5cdbd89d373419a8b6ba629537b3c8121b5c6c137363004f083b78e7213d25",
+          "size": 2370
+        },
+        "surge/httpdns.list": {
+          "sha256": "4518fe7bd18fb3285f45af12f991131aa9eb882da1d0ec1bfa11d47012e30395",
+          "size": 8319
+        }
+      }
+    },
+    "lan": {
+      "group": "Direct & LAN",
+      "description": "Private / LAN domains & RFC1918/RFC6598/ULA IP CIDRs",
+      "total_rules": 160,
+      "counts_by_type": {
+        "DOMAIN": 14,
+        "DOMAIN-SUFFIX": 118,
+        "IP-CIDR": 16,
+        "IP-CIDR6": 12
+      },
+      "files": {
+        "egern/lan.yaml": {
+          "sha256": "064bf79e770a0368992b85e28dcc2689621858ad41db9bcc1d2f6e8d79044d85",
+          "size": 3256
+        },
+        "loon/lan.list": {
+          "sha256": "c27bb55c6bca9c6bce2d16b70b9d7e9a7463a43c3579baedea00d7b1d8bd2cf2",
+          "size": 5155
+        },
+        "mihomo/lan.list": {
+          "sha256": "c27bb55c6bca9c6bce2d16b70b9d7e9a7463a43c3579baedea00d7b1d8bd2cf2",
+          "size": 5155
+        },
+        "mihomo/lan_domain.mrs": {
+          "sha256": "df452ab1bfb572f366f00001fa4525f16f137dc670aed2c60af0100dc397d3ec",
+          "size": 781
+        },
+        "mihomo/lan_ip.mrs": {
+          "sha256": "65027bee3076ec49024935c0eb9e4b85a447687db384d4b8d2763b6c2566ec1f",
+          "size": 236
+        },
+        "qx/lan.list": {
+          "sha256": "5724ae37d49862ea25d5da90bdc04718f85d09c21c75497f799b5f2e0eddab89",
+          "size": 4583
+        },
+        "shadowrocket/lan.list": {
+          "sha256": "e5bb728d6b63075428e08e50d35f300ac9f0d57ee01dc4e7bb02b16e6d220f95",
+          "size": 5143
+        },
+        "singbox/lan.json": {
+          "sha256": "dc48eb16367c3725aec86d4625988bd751bdfa0f47d5e4cdcfb3a5acea1aa85f",
+          "size": 4767
+        },
+        "singbox/lan.srs": {
+          "sha256": "241dd559d741f1eaf51a21840b103ca6f671bcd1157ddf030efac9e41e8e9ef4",
+          "size": 902
+        },
+        "surge/lan.list": {
+          "sha256": "c27bb55c6bca9c6bce2d16b70b9d7e9a7463a43c3579baedea00d7b1d8bd2cf2",
+          "size": 5155
+        }
+      }
+    },
+    "microsoft": {
+      "group": "Tech",
+      "description": "Microsoft services (Office 365, OneDrive, Bing, Azure, etc.)",
+      "total_rules": 644,
+      "counts_by_type": {
+        "DOMAIN": 17,
+        "DOMAIN-SUFFIX": 627
+      },
+      "files": {
+        "egern/microsoft.yaml": {
+          "sha256": "0899a5033711f468081ac605dbc778bdf037243a0c2130f4fc639a894204224d",
+          "size": 12019
+        },
+        "loon/microsoft.list": {
+          "sha256": "4eb4798bdfa1b7f2b262010aa7ed2462a10ebbe81c7448d1fd723829b7ce017c",
+          "size": 19580
+        },
+        "mihomo/microsoft.list": {
+          "sha256": "4eb4798bdfa1b7f2b262010aa7ed2462a10ebbe81c7448d1fd723829b7ce017c",
+          "size": 19580
+        },
+        "mihomo/microsoft_domain.mrs": {
+          "sha256": "eb1bdc1efb7beeafac7c33b2d0a4b79c7039ff18798d3c23a5bc3b16cf90224d",
+          "size": 6882
+        },
+        "qx/microsoft.list": {
+          "sha256": "d33aa8c6c972fc29348f1dc0f1ad771ae8ee96048f0c7ec937dc66ac57276955",
+          "size": 18292
+        },
+        "shadowrocket/microsoft.list": {
+          "sha256": "4eb4798bdfa1b7f2b262010aa7ed2462a10ebbe81c7448d1fd723829b7ce017c",
+          "size": 19580
+        },
+        "singbox/microsoft.json": {
+          "sha256": "f8e0e9be31d6637c20cb1de1d794e7b96bab507b10ac61821d8f7a40f7829e97",
+          "size": 17874
+        },
+        "singbox/microsoft.srs": {
+          "sha256": "caa97aeabd435a40e604b7d30bfe8f24ed63311ce49078494d3ccf6927249381",
+          "size": 6052
+        },
+        "surge/microsoft.list": {
+          "sha256": "4eb4798bdfa1b7f2b262010aa7ed2462a10ebbe81c7448d1fd723829b7ce017c",
+          "size": 19580
+        }
+      }
+    },
+    "netflix": {
+      "group": "Streaming",
+      "description": "Netflix (domains + IP CIDRs)",
+      "total_rules": 146,
+      "counts_by_type": {
+        "DOMAIN-SUFFIX": 24,
+        "IP-CIDR": 36,
+        "IP-CIDR6": 86
+      },
+      "files": {
+        "egern/netflix.yaml": {
+          "sha256": "e4bf6fb5834fc12b8c5f3ab9b0ba8baaa9e8c5f791b1bb1d442a40d510ac18bf",
+          "size": 3007
+        },
+        "loon/netflix.list": {
+          "sha256": "0cf769b9e4ec9026f7ee7a42d7ea2285c780ae41a158b0f0b65bbd167a3a0fd5",
+          "size": 5392
+        },
+        "mihomo/netflix.list": {
+          "sha256": "0cf769b9e4ec9026f7ee7a42d7ea2285c780ae41a158b0f0b65bbd167a3a0fd5",
+          "size": 5392
+        },
+        "mihomo/netflix_domain.mrs": {
+          "sha256": "daecea060b67af1c82fe9624e7a164f59d16be6ee4d61257526e0be0e9a5b57c",
+          "size": 295
+        },
+        "mihomo/netflix_ip.mrs": {
+          "sha256": "3fba174fdae1efe489d9b489126fa48e8a340f6d1f96b1478afad0c43781c14a",
+          "size": 364
+        },
+        "qx/netflix.list": {
+          "sha256": "5f2e9bcad9cd3162663be2c7ff8eeace9b55a31fd43328e9b5e0040351c39e4c",
+          "size": 4002
+        },
+        "shadowrocket/netflix.list": {
+          "sha256": "fd0129c95ae724a72dba5d0e05b0a47b1668e61f3e0149c5f4873064e9e1909f",
+          "size": 5306
+        },
+        "singbox/netflix.json": {
+          "sha256": "1b2803ad98735e9ba05448c5349d0076c5d276b98c1c36cee355895e808d0c80",
+          "size": 4378
+        },
+        "singbox/netflix.srs": {
+          "sha256": "a4b8d4146f9a2d0f8c02d34c20a1ac2d0b87366c4bb0f5cbfcdae0f93cf0d4e1",
+          "size": 610
+        },
+        "surge/netflix.list": {
+          "sha256": "0cf769b9e4ec9026f7ee7a42d7ea2285c780ae41a158b0f0b65bbd167a3a0fd5",
+          "size": 5392
+        }
+      }
+    },
+    "okx": {
+      "group": "Crypto",
+      "description": "OKX exchange",
+      "total_rules": 10,
+      "counts_by_type": {
+        "DOMAIN-SUFFIX": 10
+      },
+      "files": {
+        "egern/okx.yaml": {
+          "sha256": "4790f9d8c5872366bc4e4b756184155503919cfd6c9a6510451a040f009647f3",
+          "size": 176
+        },
+        "loon/okx.list": {
+          "sha256": "2e29cf5747960457dd461f1e93c75d7fddecaf781fd78a302696697a8daa6bcd",
+          "size": 260
+        },
+        "mihomo/okx.list": {
+          "sha256": "2e29cf5747960457dd461f1e93c75d7fddecaf781fd78a302696697a8daa6bcd",
+          "size": 260
+        },
+        "mihomo/okx_domain.mrs": {
+          "sha256": "5c11f4e6eda0a93d7c400ccd851541541d12d45565e4ebce5a618fe2556864a4",
+          "size": 176
+        },
+        "qx/okx.list": {
+          "sha256": "f71b7177e7be30bda347e35b825466d66bffdd343c92f566a0fa5c7bc755c1cf",
+          "size": 240
+        },
+        "shadowrocket/okx.list": {
+          "sha256": "2e29cf5747960457dd461f1e93c75d7fddecaf781fd78a302696697a8daa6bcd",
+          "size": 260
+        },
+        "singbox/okx.json": {
+          "sha256": "8266692e42d83b18ea9c57f2e907756b2c3d8289779a8b9bae482b269436d378",
+          "size": 311
+        },
+        "singbox/okx.srs": {
+          "sha256": "2a533aa9d30e4439af4fb5cbc34d3f9a2eb8e5a954e63351db8886c110d26700",
+          "size": 148
+        },
+        "surge/okx.list": {
+          "sha256": "2e29cf5747960457dd461f1e93c75d7fddecaf781fd78a302696697a8daa6bcd",
+          "size": 260
+        }
+      }
+    },
+    "openai": {
+      "group": "AI",
+      "description": "OpenAI / ChatGPT / Sora",
+      "total_rules": 46,
+      "counts_by_type": {
+        "DOMAIN": 8,
+        "DOMAIN-SUFFIX": 34,
+        "DOMAIN-KEYWORD": 1,
+        "IP-CIDR": 2,
+        "IP-ASN": 1
+      },
+      "files": {
+        "egern/openai.yaml": {
+          "sha256": "86cc4a72b49309bd47990fe0ea0b442c300b5d0035afa6f6520bf9e2818d3bab",
+          "size": 1037
+        },
+        "loon/openai.list": {
+          "sha256": "d6364595cfbc228e2c2b0660cdb653371db84a53abefa2f83b80873b300f4858",
+          "size": 1456
+        },
+        "mihomo/openai.list": {
+          "sha256": "d6364595cfbc228e2c2b0660cdb653371db84a53abefa2f83b80873b300f4858",
+          "size": 1456
+        },
+        "mihomo/openai_domain.mrs": {
+          "sha256": "3982a5e4601352978f38aaee67886936b3cb78bed6724c122696cbb6dbee28cb",
+          "size": 618
+        },
+        "mihomo/openai_extra.list": {
+          "sha256": "d844f02a0239105d221c8bdf97f121866b438f84e84d4916ab9ae7e5a702151d",
+          "size": 46
+        },
+        "mihomo/openai_ip.mrs": {
+          "sha256": "f395f8f030637bbc9fea291f99ab25d4249522ae2c744e976ac6bd65267c6564",
+          "size": 53
+        },
+        "qx/openai.list": {
+          "sha256": "12bfa104d944ad5effef26808c5f910b42aec9ed0b885f7b3df060c5ca774fb4",
+          "size": 1337
+        },
+        "shadowrocket/openai.list": {
+          "sha256": "d6364595cfbc228e2c2b0660cdb653371db84a53abefa2f83b80873b300f4858",
+          "size": 1456
+        },
+        "singbox/openai.json": {
+          "sha256": "a6fb70bec9798f868b9ada1647f9edc87235e2aaad37fd43947d3b337b6d6de5",
+          "size": 1522
+        },
+        "singbox/openai.srs": {
+          "sha256": "b979a754c449e7d6a88a6089b093b04bef197940689871f089ea996a402dae0a",
+          "size": 606
+        },
+        "surge/openai.list": {
+          "sha256": "d6364595cfbc228e2c2b0660cdb653371db84a53abefa2f83b80873b300f4858",
+          "size": 1456
+        }
+      }
+    },
+    "proxy": {
+      "group": "Proxy",
+      "description": "Comprehensive non-CN proxy rules (geolocation-!cn + GFW + Proxy_All)",
+      "total_rules": 29406,
+      "counts_by_type": {
+        "DOMAIN": 100,
+        "DOMAIN-SUFFIX": 29180,
+        "DOMAIN-KEYWORD": 26,
+        "IP-CIDR": 96,
+        "IP-CIDR6": 4
+      },
+      "files": {
+        "egern/proxy.yaml": {
+          "sha256": "e6f160e6dd2e4651af77506d29b1492db8927487bdbecb544ce08fd8d362a22f",
+          "size": 481970
+        },
+        "loon/proxy.list": {
+          "sha256": "314fa6d0c7f04a96dd1eab0d56869b9da3657d1648eca1bd9317f6f1bf78de8e",
+          "size": 834577
+        },
+        "mihomo/proxy.list": {
+          "sha256": "314fa6d0c7f04a96dd1eab0d56869b9da3657d1648eca1bd9317f6f1bf78de8e",
+          "size": 834577
+        },
+        "mihomo/proxy_domain.mrs": {
+          "sha256": "32953ef7067f8de7ea6cbaafdc8327241a231ea4401837847ae6e78673c24aa9",
+          "size": 208287
+        },
+        "mihomo/proxy_extra.list": {
+          "sha256": "d7a7acfd4477b307b76a4e6ee115977365a7bd4fb7eb2cd471fe4ef362b90505",
+          "size": 590
+        },
+        "mihomo/proxy_ip.mrs": {
+          "sha256": "b8313f74d8e13d7563b639515ab7195b66d90874c28c88f99b9e20bca4c7d400",
+          "size": 707
+        },
+        "qx/proxy.list": {
+          "sha256": "3f1f9fc079855f9ab773244375bc312e289ad9fba934517571f5ceda55127a30",
+          "size": 774865
+        },
+        "shadowrocket/proxy.list": {
+          "sha256": "215dfe01e2a5d6cdb5df2afc5f3fcc2a15d9fb024b41affa943701a389389ca3",
+          "size": 834573
+        },
+        "singbox/proxy.json": {
+          "sha256": "a36c4c8d3cdef47760781890876de14ff37ab024df3193f12e1b1f6055f1019b",
+          "size": 746709
+        },
+        "singbox/proxy.srs": {
+          "sha256": "32e13fb0280c1fe032e59d5a5ecf7bc63834213f873717abb0c363af14e1bb42",
+          "size": 172896
+        },
+        "surge/proxy.list": {
+          "sha256": "314fa6d0c7f04a96dd1eab0d56869b9da3657d1648eca1bd9317f6f1bf78de8e",
+          "size": 834577
+        }
+      }
+    },
+    "social": {
+      "group": "Social",
+      "description": "Global social platforms (aggregated: Telegram + X/Twitter + Discord + Instagram + Reddit + WhatsApp)",
+      "total_rules": 203,
+      "counts_by_type": {
+        "DOMAIN": 3,
+        "DOMAIN-SUFFIX": 168,
+        "IP-CIDR": 25,
+        "IP-CIDR6": 7
+      },
+      "files": {
+        "egern/social.yaml": {
+          "sha256": "d198807dd64d704ee9087aad1edce2672ee9838d7c128f2a8ee0c50f1dca6ae6",
+          "size": 3704
+        },
+        "loon/social.list": {
+          "sha256": "063a295126208a7a3f0f7dc6560988c78b5b2190663b05a36abca73de70c0d97",
+          "size": 6211
+        },
+        "mihomo/social.list": {
+          "sha256": "063a295126208a7a3f0f7dc6560988c78b5b2190663b05a36abca73de70c0d97",
+          "size": 6211
+        },
+        "mihomo/social_domain.mrs": {
+          "sha256": "23b33999877c7c23babc841fc7ad56aa4154431c2014dc95c1d310d4566df7be",
+          "size": 1821
+        },
+        "mihomo/social_ip.mrs": {
+          "sha256": "384dc18b985a60938e91148ff1be1d41548937bd052b312c9f71f2ada0f3fff2",
+          "size": 272
+        },
+        "qx/social.list": {
+          "sha256": "6fca304ce0c9850af1af693fdef58d8a88cbe0d1bc7e0b3ebb650061dce7ed3a",
+          "size": 5517
+        },
+        "shadowrocket/social.list": {
+          "sha256": "797c6d91f198172032cfe9930172471b061faa2fc52680ddbc99b3706e93d5e4",
+          "size": 6204
+        },
+        "singbox/social.json": {
+          "sha256": "3ca8f6074bd986f6517f34418e5fbcba9b46a9041a136c0b4ebeccf3bc6ce8b8",
+          "size": 5602
+        },
+        "singbox/social.srs": {
+          "sha256": "df42a8229db2fb34b00896a4a2366d93471161da83fcac3d07f5b1c9e8882d5c",
+          "size": 1927
+        },
+        "surge/social.list": {
+          "sha256": "063a295126208a7a3f0f7dc6560988c78b5b2190663b05a36abca73de70c0d97",
+          "size": 6211
+        }
+      }
+    },
+    "spotify": {
+      "group": "Streaming",
+      "description": "Spotify",
+      "total_rules": 25,
+      "counts_by_type": {
+        "DOMAIN": 7,
+        "DOMAIN-SUFFIX": 18
+      },
+      "files": {
+        "egern/spotify.yaml": {
+          "sha256": "ee2567221050e951ed1212c07662c885a5e3cea852932094c1c5b41ad612e725",
+          "size": 613
+        },
+        "loon/spotify.list": {
+          "sha256": "b1b483f4c5ea3c109f55401956d8e486392e422a51d356b08557a81f2b24192a",
+          "size": 816
+        },
+        "mihomo/spotify.list": {
+          "sha256": "b1b483f4c5ea3c109f55401956d8e486392e422a51d356b08557a81f2b24192a",
+          "size": 816
+        },
+        "mihomo/spotify_domain.mrs": {
+          "sha256": "7daebb3aabaaec58b9676703f084abe7189a8ea49aaea84b3b9d9608c9ac5fa3",
+          "size": 397
+        },
+        "qx/spotify.list": {
+          "sha256": "779bba1a75ab49bacc6437f27f2337b0444cd41b5a74dd8bb28ad91c69f53d99",
+          "size": 766
+        },
+        "shadowrocket/spotify.list": {
+          "sha256": "b1b483f4c5ea3c109f55401956d8e486392e422a51d356b08557a81f2b24192a",
+          "size": 816
+        },
+        "singbox/spotify.json": {
+          "sha256": "464a06b8baf55c8abe129de9696d7f09cc8aac062cd4caa9fe7f4f200599d03e",
+          "size": 897
+        },
+        "singbox/spotify.srs": {
+          "sha256": "fcb8b834c10d830fc86423d6771370d7304396580db276635632f30504ac14f9",
+          "size": 361
+        },
+        "surge/spotify.list": {
+          "sha256": "b1b483f4c5ea3c109f55401956d8e486392e422a51d356b08557a81f2b24192a",
+          "size": 816
+        }
+      }
+    },
+    "streaming": {
+      "group": "Streaming",
+      "description": "Global streaming media (aggregated: YouTube + Netflix + Disney+ + HBO + PrimeVideo + Hulu + Spotify + TikTok)",
+      "total_rules": 722,
+      "counts_by_type": {
+        "DOMAIN": 30,
+        "DOMAIN-SUFFIX": 566,
+        "DOMAIN-KEYWORD": 1,
+        "IP-CIDR": 38,
+        "IP-CIDR6": 87
+      },
+      "files": {
+        "egern/streaming.yaml": {
+          "sha256": "722e32a335abb5d797f6dbebe7d382bbe7e72cabb1cf1fcf57f1747f1d266b6c",
+          "size": 13173
+        },
+        "loon/streaming.list": {
+          "sha256": "74eb15dffce88e020e2d081df9d6a7c10ebded088731bde73f1517746934736b",
+          "size": 22245
+        },
+        "mihomo/streaming.list": {
+          "sha256": "74eb15dffce88e020e2d081df9d6a7c10ebded088731bde73f1517746934736b",
+          "size": 22245
+        },
+        "mihomo/streaming_domain.mrs": {
+          "sha256": "e31549c5a1d22b45f8665b14fb6cb6e46f2fb62524cc92d1c6a9c602e6675de4",
+          "size": 5921
+        },
+        "mihomo/streaming_extra.list": {
+          "sha256": "eaf06b6a4b3a409243800d8056c62cee0465a7d5d770cdb596807376d4da331f",
+          "size": 23
+        },
+        "mihomo/streaming_ip.mrs": {
+          "sha256": "383725b2e473463f7ef4a05e3f0df66ecfea3588c528a0fcf7736a2f404fdc0e",
+          "size": 385
+        },
+        "qx/streaming.list": {
+          "sha256": "c313be9a85a211aeb3a0f2474d6d919270b87539d4070c031d56de85d58c5437",
+          "size": 19676
+        },
+        "shadowrocket/streaming.list": {
+          "sha256": "6d972256c0aa966f483c59cf1156e787edf3cd4373c3f04bc623785112427409",
+          "size": 22158
+        },
+        "singbox/streaming.json": {
+          "sha256": "33e6ad88f5c9f327237bad4382bbef444c354eb6517b5c596e30a76d6c475ba7",
+          "size": 19756
+        },
+        "singbox/streaming.srs": {
+          "sha256": "a22b3ebbaa4e9cbd0988d1c5626df566bf20a9c47fbd1ae6496b9c2dfd9d53da",
+          "size": 5657
+        },
+        "surge/streaming.list": {
+          "sha256": "74eb15dffce88e020e2d081df9d6a7c10ebded088731bde73f1517746934736b",
+          "size": 22245
+        }
+      }
+    },
+    "telegram": {
+      "group": "Social",
+      "description": "Telegram (domains + official IP CIDRs)",
+      "total_rules": 34,
+      "counts_by_type": {
+        "DOMAIN-SUFFIX": 22,
+        "IP-CIDR": 8,
+        "IP-CIDR6": 4
+      },
+      "files": {
+        "egern/telegram.yaml": {
+          "sha256": "0f505755544bfa8acc186d14461ca26bcf78e7c7babaad0251ca22dd6296df8d",
+          "size": 585
+        },
+        "loon/telegram.list": {
+          "sha256": "4a49b0c6c2d077532569a19230ee7a9870fda1af8e2361e2b67d33f7cb0046ae",
+          "size": 994
+        },
+        "mihomo/telegram.list": {
+          "sha256": "4a49b0c6c2d077532569a19230ee7a9870fda1af8e2361e2b67d33f7cb0046ae",
+          "size": 994
+        },
+        "mihomo/telegram_domain.mrs": {
+          "sha256": "194293424fccfc1a7db4498e769a61ace256a8bf328b02bdd3ac6b30b643659c",
+          "size": 289
+        },
+        "mihomo/telegram_ip.mrs": {
+          "sha256": "d121af95b9aeca3d8c29b2112d5e6685b2a6716383df8ae31b5fbb3408c527b3",
+          "size": 145
+        },
+        "qx/telegram.list": {
+          "sha256": "de507fb9948d8119f2356b0698ba7c4b9b58730879255eae96fe0c33fa8c7804",
+          "size": 818
+        },
+        "shadowrocket/telegram.list": {
+          "sha256": "8aa73cb2da4d0937a5a1a7484327ee3683e06d929ab6cf9c9346dae9ddc178a1",
+          "size": 990
+        },
+        "singbox/telegram.json": {
+          "sha256": "170c2db849f64f97b0a7bbdfa2256a95b8de775513051e086f3515a7acf624ef",
+          "size": 948
+        },
+        "singbox/telegram.srs": {
+          "sha256": "3864efe49e595fac1b40a48efc81322fd3e31f418a2a2bdebb3d29608c769cf2",
+          "size": 371
+        },
+        "surge/telegram.list": {
+          "sha256": "4a49b0c6c2d077532569a19230ee7a9870fda1af8e2361e2b67d33f7cb0046ae",
+          "size": 994
+        }
+      }
+    },
+    "tiktok": {
+      "group": "Streaming",
+      "description": "TikTok (International)",
+      "total_rules": 39,
+      "counts_by_type": {
+        "DOMAIN": 6,
+        "DOMAIN-SUFFIX": 33
+      },
+      "files": {
+        "egern/tiktok.yaml": {
+          "sha256": "fd7fb6322197db45264b2ce7264337b4c98d81b4bb73b287b0eebe419f6fc138",
+          "size": 865
+        },
+        "loon/tiktok.list": {
+          "sha256": "789bfd33cc4cdd347194792628248940a2ddd7a439ef03e86999880614bc59df",
+          "size": 1243
+        },
+        "mihomo/tiktok.list": {
+          "sha256": "789bfd33cc4cdd347194792628248940a2ddd7a439ef03e86999880614bc59df",
+          "size": 1243
+        },
+        "mihomo/tiktok_domain.mrs": {
+          "sha256": "06b5dcc4a7f5aa8bc73ca4ae425952e09266caa1a5ed027b6137c3a4df36c2d8",
+          "size": 541
+        },
+        "qx/tiktok.list": {
+          "sha256": "fee29f7fc1f54b8f01bba98c69d2d628601e9ffea368d934d20123304377f8c9",
+          "size": 1165
+        },
+        "shadowrocket/tiktok.list": {
+          "sha256": "789bfd33cc4cdd347194792628248940a2ddd7a439ef03e86999880614bc59df",
+          "size": 1243
+        },
+        "singbox/tiktok.json": {
+          "sha256": "02a6af6fe3294554cd8c631595bb4b13e20983680b16257726779780563f80f1",
+          "size": 1275
+        },
+        "singbox/tiktok.srs": {
+          "sha256": "03a1f2d572f146c70dadaf5721b792843f8f5acaa7d5670015ec0364796c9ea6",
+          "size": 482
+        },
+        "surge/tiktok.list": {
+          "sha256": "789bfd33cc4cdd347194792628248940a2ddd7a439ef03e86999880614bc59df",
+          "size": 1243
+        }
+      }
+    },
+    "twitter": {
+      "group": "Social",
+      "description": "X / Twitter (domains + IP CIDRs)",
+      "total_rules": 45,
+      "counts_by_type": {
+        "DOMAIN": 1,
+        "DOMAIN-SUFFIX": 24,
+        "IP-CIDR": 17,
+        "IP-CIDR6": 3
+      },
+      "files": {
+        "egern/twitter.yaml": {
+          "sha256": "056823d2029b2f3647b563a2e02739d786091c7c98cb5141af02ab883c066fcb",
+          "size": 837
+        },
+        "loon/twitter.list": {
+          "sha256": "57f3c3e5d641d5c2ba1251359e21d05b61eddd550117d04fd5d45a0a194e5ecb",
+          "size": 1398
+        },
+        "mihomo/twitter.list": {
+          "sha256": "57f3c3e5d641d5c2ba1251359e21d05b61eddd550117d04fd5d45a0a194e5ecb",
+          "size": 1398
+        },
+        "mihomo/twitter_domain.mrs": {
+          "sha256": "2218c26ec6501ca4002ce70ba2137d87f8bd308b92da3b3bf85150cfbb2765e7",
+          "size": 351
+        },
+        "mihomo/twitter_ip.mrs": {
+          "sha256": "16727d291489484dc0044f0b3b1e4195f82b9d529580b94d7ec1ed3354008bb4",
+          "size": 198
+        },
+        "qx/twitter.list": {
+          "sha256": "a5e811a3ed7a036e7133a1881eab4778a9dbfd6b95d954d857b032044ef86b3a",
+          "size": 1128
+        },
+        "shadowrocket/twitter.list": {
+          "sha256": "3d9b7e13aa3a954e44c0b006709fddd206785202dbb6339e97c544a9255a31c8",
+          "size": 1395
+        },
+        "singbox/twitter.json": {
+          "sha256": "b85f85934af98fb2647b3397792e519d9bec8e35d8f412235f8c2545a41096ae",
+          "size": 1313
+        },
+        "singbox/twitter.srs": {
+          "sha256": "7cc475ad93262da79409165116f8221d7b1a437fb815b89d744b8b32f34bd587",
+          "size": 504
+        },
+        "surge/twitter.list": {
+          "sha256": "57f3c3e5d641d5c2ba1251359e21d05b61eddd550117d04fd5d45a0a194e5ecb",
+          "size": 1398
+        }
+      }
+    },
+    "youtube": {
+      "group": "Streaming",
+      "description": "YouTube / YouTube Music",
+      "total_rules": 200,
+      "counts_by_type": {
+        "DOMAIN": 2,
+        "DOMAIN-SUFFIX": 194,
+        "DOMAIN-KEYWORD": 1,
+        "IP-CIDR": 2,
+        "IP-CIDR6": 1
+      },
+      "files": {
+        "egern/youtube.yaml": {
+          "sha256": "5b7a3ed54f1a6ad33b29a2f168da643808962d0811cae90620b87649173f890d",
+          "size": 3202
+        },
+        "loon/youtube.list": {
+          "sha256": "17ff15bdd1311755108661b55efc0a3ceef32ffa272372e6522ac0ff8c3ca9a4",
+          "size": 5510
+        },
+        "mihomo/youtube.list": {
+          "sha256": "17ff15bdd1311755108661b55efc0a3ceef32ffa272372e6522ac0ff8c3ca9a4",
+          "size": 5510
+        },
+        "mihomo/youtube_domain.mrs": {
+          "sha256": "2e6ed72f1efd4748041decd86ca953222fb29c1e2981f54b18f407beefd03a83",
+          "size": 1508
+        },
+        "mihomo/youtube_extra.list": {
+          "sha256": "eaf06b6a4b3a409243800d8056c62cee0465a7d5d770cdb596807376d4da331f",
+          "size": 23
+        },
+        "mihomo/youtube_ip.mrs": {
+          "sha256": "cae1e3dce31a1e3ed69c5533b091d4b37b064d17bfdaf71439c21e42b6bc7749",
+          "size": 77
+        },
+        "qx/youtube.list": {
+          "sha256": "adf06a0c289c47d697231fa74e14ec60129876c639aca94e040978c5d69bb420",
+          "size": 5083
+        },
+        "shadowrocket/youtube.list": {
+          "sha256": "5519cea8a6535970f49dd6b03253a4c76d35a1aaf5b83cc941eeb00ae85a3896",
+          "size": 5509
+        },
+        "singbox/youtube.json": {
+          "sha256": "0ca114152961be93bdf6209c3d875f2de1b2b27ff3c188fad937f34fd79c8c20",
+          "size": 5087
+        },
+        "singbox/youtube.srs": {
+          "sha256": "74f705f4bab50645c161537e2311bfdb8203084d41a9d8e97c27cdde169c1f19",
+          "size": 1319
+        },
+        "surge/youtube.list": {
+          "sha256": "17ff15bdd1311755108661b55efc0a3ceef32ffa272372e6522ac0ff8c3ca9a4",
+          "size": 5510
+        }
+      }
+    }
+  }
+}
