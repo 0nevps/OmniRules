@@ -62,7 +62,7 @@ jobs:
               headers={
                   "Accept": "application/vnd.github+json",
                   "Authorization": f"Bearer {os.environ['GH_TOKEN']}",
-                  "User-Agent": "RulesetHub-CI",
+                  "User-Agent": "OmniRules-CI",
               },
           )
           with urllib.request.urlopen(req, timeout=30) as resp:
@@ -106,7 +106,7 @@ jobs:
               headers={
                   "Accept": "application/vnd.github+json",
                   "Authorization": f"Bearer {os.environ['GH_TOKEN']}",
-                  "User-Agent": "RulesetHub-CI",
+                  "User-Agent": "OmniRules-CI",
               },
           )
           with urllib.request.urlopen(req, timeout=30) as resp:
@@ -197,5 +197,5 @@ jobs:
           fi
           npx --yes wrangler deploy \
             --assets dist \
-            --name "${{ vars.CF_WORKER_NAME || 'myruleset' }}" \
+            --name "${{ vars.CF_WORKER_NAME || 'omnirules' }}" \
             --compatibility-date 2026-12-31

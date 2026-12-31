@@ -1,4 +1,4 @@
-# Ruleset Hub (`MyRuleset`)
+# OmniRules
 
 A declarative multi-client proxy ruleset builder synced 100% from trusted upstream community sources on `main`. It fetches, merges, deduplicates, collapses domains & CIDRs, runs circuit-breaker checks, and automatically publishes compiled artifacts via GitHub Actions to an isolated `ruleset` branch for **7 proxy clients**:
 

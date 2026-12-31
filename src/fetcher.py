@@ -55,7 +55,7 @@ class Fetcher:
         backoff: float = 1.5,
         cache_dir: Path | None = None,
         cache_ttl: int = 3600,
-        user_agent: str = "RulesetHub/1.0 (+https://github.com)",
+        user_agent: str = "OmniRules/1.0 (+https://github.com/0nevps/OmniRules)",
     ) -> None:
         self.timeout = timeout
         self.retries = max(1, retries)

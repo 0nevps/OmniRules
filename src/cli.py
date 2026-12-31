@@ -1,4 +1,4 @@
-"""CLI entry point for Ruleset Hub (build / validate / diff)."""
+"""CLI entry point for OmniRules (build / validate / diff)."""
 
 from __future__ import annotations
 
@@ -388,7 +388,7 @@ def cmd_diff(args: argparse.Namespace) -> int:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="python -m src.cli",
-        description="Ruleset Hub — Multi-client proxy ruleset builder",
+        description="OmniRules — Multi-client proxy ruleset builder",
     )
     parser.add_argument("-v", "--verbose", action="store_true", help="Enable verbose logging")
     subparsers = parser.add_subparsers(dest="command", required=True)
