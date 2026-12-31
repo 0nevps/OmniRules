@@ -789,9 +789,6 @@
         </div>
       </div>
       <div class="topbar-actions">
-        <a id="repoLink" class="pill-link" href="#" target="_blank" rel="noopener" style="display:none;">
-          GitHub Repo
-        </a>
         <a class="pill-link" href="./manifest.json" target="_blank" rel="noopener">
           manifest.json
         </a>
@@ -1754,13 +1751,6 @@
             : [];
           const remaining = allNames.filter((n) => !explicitOrder.includes(n)).sort();
           state.orderedNames = [...explicitOrder, ...remaining];
-
-          if (data.repo && !data.repo.includes("<USER>")) {
-            const link = $("repoLink");
-            link.href = `https://github.com/${data.repo}`;
-            link.textContent = data.repo;
-            link.style.display = "inline-flex";
-          }
 
           const totalRules = state.orderedNames.reduce(
             (sum, n) => sum + (data.rulesets[n].total_rules || 0),
