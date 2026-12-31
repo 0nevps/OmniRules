@@ -30,6 +30,7 @@
         "labstailwind.pa.googleapis.com",
         "notebooklm-pa.googleapis.com",
         "notebooklm.googleapis.com",
+        "proactivebackend-pa.googleapis.com",
         "robinfrontend-pa.googleapis.com",
         "stitch.googleapis.com",
         "webchannel-alkalimakersuite-pa.clients.google.com",
@@ -43,7 +44,6 @@
         "antigravity-unleash.goog",
         "antigravity.google",
         "antigravity.google.com",
-        "apis.google.com",
         "bard.google.com",
         "deepmind.com",
         "deepmind.google",
@@ -67,14 +67,8 @@
         "notebooklm.google.com",
         "opal.google",
         "opal.google.com",
-        "proactivebackend-pa.googleapis.com",
         "stitch.google.com",
         "stitch.withgoogle.com"
-      ],
-      "domain_keyword": [
-        "colab",
-        "developerprofiles",
-        "generativelanguage"
       ]
     }
   ]

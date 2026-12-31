@@ -405,6 +405,7 @@ DOMAIN-SUFFIX,applw.com
 DOMAIN-SUFFIX,appmediagroup.com
 DOMAIN-SUFFIX,appsto.re
 DOMAIN-SUFFIX,appstore.co.id
+DOMAIN-SUFFIX,appstore.com
 DOMAIN-SUFFIX,appstore.hk
 DOMAIN-SUFFIX,appstore.my
 DOMAIN-SUFFIX,appstore.ph
@@ -1323,6 +1324,7 @@ DOMAIN-SUFFIX,onlineapplestore.com
 DOMAIN-SUFFIX,onlinemonsterbeatsonsale.com
 DOMAIN-SUFFIX,onlyiphone5case.com
 DOMAIN-SUFFIX,onsalekey.com
+DOMAIN-SUFFIX,organicfruitapps.com
 DOMAIN-SUFFIX,origin-apple.com.akadns.net
 DOMAIN-SUFFIX,outletbeatsshop.com
 DOMAIN-SUFFIX,overapple.com
@@ -1424,3 +1426,4 @@ DOMAIN-SUFFIX,xn--kput3imi374g.xn--hxt814e
 DOMAIN-SUFFIX,xn--ohq11k7pl25iyo8a.cn
 DOMAIN-SUFFIX,xn--ruq8a011kt6y.xn--hxt814e
 DOMAIN-SUFFIX,yourmonsterbeats.com
+IP-CIDR,17.0.0.0/8,no-resolve

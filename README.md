@@ -6,40 +6,41 @@
 
 | Group | Ruleset | Description | Total | Domain | IP | Other |
 | :--- | :--- | :--- | ---: | ---: | ---: | ---: |
-| Reject | `ads` | Ad blocking & privacy trackers | 905 | 905 | 0 | 0 |
-| Reject | `httpdns` | HTTPDNS & DNS hijacking blocklist | 277 | 235 | 42 | 0 |
-| AI | `openai` | OpenAI / ChatGPT / Sora | 46 | 43 | 3 | 0 |
-| AI | `claude` | Anthropic / Claude | 22 | 22 | 0 | 0 |
-| AI | `gemini` | Google Gemini / AI Studio | 68 | 68 | 0 | 0 |
-| AI | `copilot` | AI Coding (GitHub Copilot, Cursor, Windsurf) | 67 | 63 | 4 | 0 |
-| AI | `ai` | All non-CN AI services (aggregated: OpenAI + Claude + Gemini + AI Coding + others) | 296 | 292 | 4 | 0 |
-| Crypto | `binance` | Binance (recommended non-US compliant node, e.g. JP/TW) | 49 | 49 | 0 | 0 |
+| Reject | `ads` | Comprehensive ad blocking & privacy trackers (anti-AD + MetaCubeX + SukkaW) | 107527 | 107476 | 51 | 0 |
+| Reject | `ads_lite` | Lightweight ad & tracker blocklist (MetaCubeX + SukkaW, mobile-friendly) | 1263 | 1212 | 51 | 0 |
+| Reject | `httpdns` | HTTPDNS & DNS hijacking drop list (MetaCubeX + SukkaW) | 79 | 79 | 0 | 0 |
+| AI | `openai` | OpenAI / ChatGPT / Sora | 29 | 29 | 0 | 0 |
+| AI | `claude` | Anthropic / Claude | 21 | 21 | 0 | 0 |
+| AI | `gemini` | Google Gemini / AI Studio | 64 | 64 | 0 | 0 |
+| AI | `copilot` | AI Coding (GitHub Copilot, Cursor, Windsurf) | 16 | 16 | 0 | 0 |
+| AI | `ai` | All non-CN AI services (MetaCubeX + SukkaW + DustinWin) | 263 | 263 | 0 | 0 |
+| Crypto | `binance` | Binance (recommended non-US compliant node, e.g. JP/TW) | 46 | 46 | 0 | 0 |
 | Crypto | `okx` | OKX exchange | 10 | 10 | 0 | 0 |
 | Crypto | `bybit` | Bybit exchange | 22 | 22 | 0 | 0 |
-| Crypto | `crypto` | Cryptocurrency exchanges, wallets & Web3 services (aggregated) | 394 | 394 | 0 | 0 |
-| Streaming | `youtube` | YouTube / YouTube Music | 200 | 197 | 3 | 0 |
-| Streaming | `netflix` | Netflix (domains + IP CIDRs) | 146 | 24 | 122 | 0 |
-| Streaming | `disney` | Disney+ | 222 | 222 | 0 | 0 |
-| Streaming | `tiktok` | TikTok (International) | 39 | 39 | 0 | 0 |
-| Streaming | `spotify` | Spotify | 25 | 25 | 0 | 0 |
-| Streaming | `bilibili` | BiliBili (for direct or HK/TW anime unlock) | 53 | 53 | 0 | 0 |
-| Streaming | `streaming` | Global streaming media (aggregated: YouTube + Netflix + Disney+ + HBO + PrimeVideo + Hulu + Spotify + TikTok) | 722 | 597 | 125 | 0 |
-| Social | `telegram` | Telegram (domains + official IP CIDRs) | 34 | 22 | 12 | 0 |
+| Crypto | `crypto` | Cryptocurrency exchanges, wallets & Web3 services (aggregated) | 249 | 249 | 0 | 0 |
+| Streaming | `youtube` | YouTube / YouTube Music (MetaCubeX + DustinWin) | 193 | 193 | 0 | 0 |
+| Streaming | `netflix` | Netflix (domains + IP CIDRs, MetaCubeX + DustinWin) | 146 | 24 | 122 | 0 |
+| Streaming | `disney` | Disney+ (MetaCubeX + DustinWin) | 222 | 222 | 0 | 0 |
+| Streaming | `tiktok` | TikTok International (MetaCubeX + DustinWin) | 39 | 39 | 0 | 0 |
+| Streaming | `spotify` | Spotify (MetaCubeX + DustinWin) | 25 | 25 | 0 | 0 |
+| Streaming | `bilibili` | BiliBili (MetaCubeX + DustinWin, for direct or HK/TW unlock) | 53 | 53 | 0 | 0 |
+| Streaming | `streaming` | Global streaming media (MetaCubeX + DustinWin + SukkaW) | 1397 | 1361 | 22 | 14 |
+| Social | `telegram` | Telegram (domains + official IP CIDRs + ASNs, MetaCubeX + SukkaW + Loyalsoldier + DustinWin) | 41 | 23 | 18 | 0 |
 | Social | `twitter` | X / Twitter (domains + IP CIDRs) | 45 | 25 | 20 | 0 |
 | Social | `discord` | Discord | 28 | 28 | 0 | 0 |
-| Social | `social` | Global social platforms (aggregated: Telegram + X/Twitter + Discord + Instagram + Reddit + WhatsApp) | 203 | 171 | 32 | 0 |
+| Social | `social` | Global social platforms (Telegram + X/Twitter + Discord + Instagram + Reddit + WhatsApp) | 210 | 172 | 38 | 0 |
 | Dev | `github` | GitHub / GitHub Assets / Releases | 40 | 40 | 0 | 0 |
 | Dev | `dev` | Developer platforms & package registries (GitHub, Docker, npm, PyPI, etc.) | 689 | 689 | 0 | 0 |
-| Tech | `apple_cn` | Apple services with CN CDN acceleration (recommended DIRECT) | 165 | 165 | 0 | 0 |
-| Tech | `apple` | Apple global services | 1426 | 1426 | 0 | 0 |
+| Tech | `apple_cn` | Apple CN CDN acceleration (MetaCubeX + DustinWin + SukkaW, recommended DIRECT) | 250 | 250 | 0 | 0 |
+| Tech | `apple` | Apple global services (MetaCubeX + SukkaW) | 1437 | 1428 | 1 | 8 |
 | Tech | `google` | Google services (Search, Gmail, Drive, Cloud, etc.) | 869 | 869 | 0 | 0 |
-| Tech | `microsoft` | Microsoft services (Office 365, OneDrive, Bing, Azure, etc.) | 644 | 644 | 0 | 0 |
-| Proxy | `gfw` | Curated GFW-blocked domains (lightweight blacklist proxy) | 4515 | 4515 | 0 | 0 |
-| Proxy | `proxy` | Comprehensive non-CN proxy rules (geolocation-!cn + GFW + Proxy_All) | 29406 | 29306 | 100 | 0 |
-| Direct & LAN | `lan` | Private / LAN domains & RFC1918/RFC6598/ULA IP CIDRs | 160 | 132 | 28 | 0 |
-| Direct & LAN | `direct` | Comprehensive direct rules (Mainland China domains + upstream direct CDN/update fixes) | 108389 | 108353 | 0 | 36 |
-| Direct & LAN | `cn_domain` | Mainland China domains (pure geosite/cn, DIRECT) | 108151 | 108151 | 0 | 0 |
-| Direct & LAN | `cn_ip` | Mainland China IPv4/IPv6 CIDRs (collapsed, DIRECT) | 5407 | 0 | 5407 | 0 |
+| Tech | `microsoft` | Microsoft services (Office 365, OneDrive, Bing, Azure, MetaCubeX + SukkaW) | 668 | 668 | 0 | 0 |
+| Proxy | `gfw` | Curated GFW-blocked domains (MetaCubeX + Loyalsoldier + DustinWin) | 4515 | 4515 | 0 | 0 |
+| Proxy | `proxy` | Comprehensive non-CN proxy rules (MetaCubeX + Loyalsoldier + DustinWin + SukkaW) | 21774 | 21774 | 0 | 0 |
+| Direct & LAN | `lan` | Private / LAN domains & RFC1918/RFC6598/ULA IP CIDRs (MetaCubeX + Loyalsoldier + SukkaW) | 173 | 145 | 28 | 0 |
+| Direct & LAN | `direct` | Comprehensive direct rules (Mainland China + Loyalsoldier + SukkaW direct/domestic) | 108381 | 108345 | 0 | 36 |
+| Direct & LAN | `cn_domain` | Mainland China domains (MetaCubeX + DustinWin, DIRECT) | 108527 | 108527 | 0 | 0 |
+| Direct & LAN | `cn_ip` | Mainland China IPv4/IPv6 CIDRs (collapsed, MetaCubeX + Loyalsoldier + DustinWin) | 9547 | 0 | 9547 | 0 |
 
 ## Direct Subscription Links
 
@@ -47,7 +48,7 @@
 
 #### `ads`
 
-Ad blocking & privacy trackers
+Comprehensive ad blocking & privacy trackers (anti-AD + MetaCubeX + SukkaW)
 
 | Client / Artifact | File | Raw URL |
 | :--- | :--- | :--- |
@@ -55,15 +56,35 @@ Ad blocking & privacy trackers
 | `loon` | `loon/ads.list` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/loon/ads.list` |
 | `mihomo` | `mihomo/ads.list` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/mihomo/ads.list` |
 | `mihomo` | `mihomo/ads_domain.mrs` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/mihomo/ads_domain.mrs` |
+| `mihomo` | `mihomo/ads_extra.list` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/mihomo/ads_extra.list` |
+| `mihomo` | `mihomo/ads_ip.mrs` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/mihomo/ads_ip.mrs` |
 | `qx` | `qx/ads.list` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/qx/ads.list` |
 | `shadowrocket` | `shadowrocket/ads.list` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/shadowrocket/ads.list` |
 | `singbox` | `singbox/ads.json` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/singbox/ads.json` |
 | `singbox` | `singbox/ads.srs` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/singbox/ads.srs` |
 | `surge` | `surge/ads.list` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/surge/ads.list` |
 
+#### `ads_lite`
+
+Lightweight ad & tracker blocklist (MetaCubeX + SukkaW, mobile-friendly)
+
+| Client / Artifact | File | Raw URL |
+| :--- | :--- | :--- |
+| `egern` | `egern/ads_lite.yaml` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/egern/ads_lite.yaml` |
+| `loon` | `loon/ads_lite.list` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/loon/ads_lite.list` |
+| `mihomo` | `mihomo/ads_lite.list` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/mihomo/ads_lite.list` |
+| `mihomo` | `mihomo/ads_lite_domain.mrs` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/mihomo/ads_lite_domain.mrs` |
+| `mihomo` | `mihomo/ads_lite_extra.list` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/mihomo/ads_lite_extra.list` |
+| `mihomo` | `mihomo/ads_lite_ip.mrs` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/mihomo/ads_lite_ip.mrs` |
+| `qx` | `qx/ads_lite.list` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/qx/ads_lite.list` |
+| `shadowrocket` | `shadowrocket/ads_lite.list` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/shadowrocket/ads_lite.list` |
+| `singbox` | `singbox/ads_lite.json` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/singbox/ads_lite.json` |
+| `singbox` | `singbox/ads_lite.srs` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/singbox/ads_lite.srs` |
+| `surge` | `surge/ads_lite.list` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/surge/ads_lite.list` |
+
 #### `httpdns`
 
-HTTPDNS & DNS hijacking blocklist
+HTTPDNS & DNS hijacking drop list (MetaCubeX + SukkaW)
 
 | Client / Artifact | File | Raw URL |
 | :--- | :--- | :--- |
@@ -71,7 +92,6 @@ HTTPDNS & DNS hijacking blocklist
 | `loon` | `loon/httpdns.list` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/loon/httpdns.list` |
 | `mihomo` | `mihomo/httpdns.list` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/mihomo/httpdns.list` |
 | `mihomo` | `mihomo/httpdns_domain.mrs` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/mihomo/httpdns_domain.mrs` |
-| `mihomo` | `mihomo/httpdns_ip.mrs` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/mihomo/httpdns_ip.mrs` |
 | `qx` | `qx/httpdns.list` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/qx/httpdns.list` |
 | `shadowrocket` | `shadowrocket/httpdns.list` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/shadowrocket/httpdns.list` |
 | `singbox` | `singbox/httpdns.json` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/singbox/httpdns.json` |
@@ -90,8 +110,6 @@ OpenAI / ChatGPT / Sora
 | `loon` | `loon/openai.list` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/loon/openai.list` |
 | `mihomo` | `mihomo/openai.list` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/mihomo/openai.list` |
 | `mihomo` | `mihomo/openai_domain.mrs` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/mihomo/openai_domain.mrs` |
-| `mihomo` | `mihomo/openai_extra.list` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/mihomo/openai_extra.list` |
-| `mihomo` | `mihomo/openai_ip.mrs` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/mihomo/openai_ip.mrs` |
 | `qx` | `qx/openai.list` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/qx/openai.list` |
 | `shadowrocket` | `shadowrocket/openai.list` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/shadowrocket/openai.list` |
 | `singbox` | `singbox/openai.json` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/singbox/openai.json` |
@@ -124,7 +142,6 @@ Google Gemini / AI Studio
 | `loon` | `loon/gemini.list` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/loon/gemini.list` |
 | `mihomo` | `mihomo/gemini.list` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/mihomo/gemini.list` |
 | `mihomo` | `mihomo/gemini_domain.mrs` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/mihomo/gemini_domain.mrs` |
-| `mihomo` | `mihomo/gemini_extra.list` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/mihomo/gemini_extra.list` |
 | `qx` | `qx/gemini.list` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/qx/gemini.list` |
 | `shadowrocket` | `shadowrocket/gemini.list` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/shadowrocket/gemini.list` |
 | `singbox` | `singbox/gemini.json` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/singbox/gemini.json` |
@@ -141,8 +158,6 @@ AI Coding (GitHub Copilot, Cursor, Windsurf)
 | `loon` | `loon/copilot.list` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/loon/copilot.list` |
 | `mihomo` | `mihomo/copilot.list` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/mihomo/copilot.list` |
 | `mihomo` | `mihomo/copilot_domain.mrs` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/mihomo/copilot_domain.mrs` |
-| `mihomo` | `mihomo/copilot_extra.list` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/mihomo/copilot_extra.list` |
-| `mihomo` | `mihomo/copilot_ip.mrs` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/mihomo/copilot_ip.mrs` |
 | `qx` | `qx/copilot.list` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/qx/copilot.list` |
 | `shadowrocket` | `shadowrocket/copilot.list` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/shadowrocket/copilot.list` |
 | `singbox` | `singbox/copilot.json` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/singbox/copilot.json` |
@@ -151,7 +166,7 @@ AI Coding (GitHub Copilot, Cursor, Windsurf)
 
 #### `ai`
 
-All non-CN AI services (aggregated: OpenAI + Claude + Gemini + AI Coding + others)
+All non-CN AI services (MetaCubeX + SukkaW + DustinWin)
 
 | Client / Artifact | File | Raw URL |
 | :--- | :--- | :--- |
@@ -160,7 +175,6 @@ All non-CN AI services (aggregated: OpenAI + Claude + Gemini + AI Coding + other
 | `mihomo` | `mihomo/ai.list` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/mihomo/ai.list` |
 | `mihomo` | `mihomo/ai_domain.mrs` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/mihomo/ai_domain.mrs` |
 | `mihomo` | `mihomo/ai_extra.list` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/mihomo/ai_extra.list` |
-| `mihomo` | `mihomo/ai_ip.mrs` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/mihomo/ai_ip.mrs` |
 | `qx` | `qx/ai.list` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/qx/ai.list` |
 | `shadowrocket` | `shadowrocket/ai.list` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/shadowrocket/ai.list` |
 | `singbox` | `singbox/ai.json` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/singbox/ai.json` |
@@ -227,7 +241,6 @@ Cryptocurrency exchanges, wallets & Web3 services (aggregated)
 | `loon` | `loon/crypto.list` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/loon/crypto.list` |
 | `mihomo` | `mihomo/crypto.list` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/mihomo/crypto.list` |
 | `mihomo` | `mihomo/crypto_domain.mrs` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/mihomo/crypto_domain.mrs` |
-| `mihomo` | `mihomo/crypto_extra.list` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/mihomo/crypto_extra.list` |
 | `qx` | `qx/crypto.list` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/qx/crypto.list` |
 | `shadowrocket` | `shadowrocket/crypto.list` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/shadowrocket/crypto.list` |
 | `singbox` | `singbox/crypto.json` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/singbox/crypto.json` |
@@ -238,7 +251,7 @@ Cryptocurrency exchanges, wallets & Web3 services (aggregated)
 
 #### `youtube`
 
-YouTube / YouTube Music
+YouTube / YouTube Music (MetaCubeX + DustinWin)
 
 | Client / Artifact | File | Raw URL |
 | :--- | :--- | :--- |
@@ -246,8 +259,6 @@ YouTube / YouTube Music
 | `loon` | `loon/youtube.list` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/loon/youtube.list` |
 | `mihomo` | `mihomo/youtube.list` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/mihomo/youtube.list` |
 | `mihomo` | `mihomo/youtube_domain.mrs` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/mihomo/youtube_domain.mrs` |
-| `mihomo` | `mihomo/youtube_extra.list` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/mihomo/youtube_extra.list` |
-| `mihomo` | `mihomo/youtube_ip.mrs` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/mihomo/youtube_ip.mrs` |
 | `qx` | `qx/youtube.list` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/qx/youtube.list` |
 | `shadowrocket` | `shadowrocket/youtube.list` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/shadowrocket/youtube.list` |
 | `singbox` | `singbox/youtube.json` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/singbox/youtube.json` |
@@ -256,7 +267,7 @@ YouTube / YouTube Music
 
 #### `netflix`
 
-Netflix (domains + IP CIDRs)
+Netflix (domains + IP CIDRs, MetaCubeX + DustinWin)
 
 | Client / Artifact | File | Raw URL |
 | :--- | :--- | :--- |
@@ -273,7 +284,7 @@ Netflix (domains + IP CIDRs)
 
 #### `disney`
 
-Disney+
+Disney+ (MetaCubeX + DustinWin)
 
 | Client / Artifact | File | Raw URL |
 | :--- | :--- | :--- |
@@ -289,7 +300,7 @@ Disney+
 
 #### `tiktok`
 
-TikTok (International)
+TikTok International (MetaCubeX + DustinWin)
 
 | Client / Artifact | File | Raw URL |
 | :--- | :--- | :--- |
@@ -305,7 +316,7 @@ TikTok (International)
 
 #### `spotify`
 
-Spotify
+Spotify (MetaCubeX + DustinWin)
 
 | Client / Artifact | File | Raw URL |
 | :--- | :--- | :--- |
@@ -321,7 +332,7 @@ Spotify
 
 #### `bilibili`
 
-BiliBili (for direct or HK/TW anime unlock)
+BiliBili (MetaCubeX + DustinWin, for direct or HK/TW unlock)
 
 | Client / Artifact | File | Raw URL |
 | :--- | :--- | :--- |
@@ -337,7 +348,7 @@ BiliBili (for direct or HK/TW anime unlock)
 
 #### `streaming`
 
-Global streaming media (aggregated: YouTube + Netflix + Disney+ + HBO + PrimeVideo + Hulu + Spotify + TikTok)
+Global streaming media (MetaCubeX + DustinWin + SukkaW)
 
 | Client / Artifact | File | Raw URL |
 | :--- | :--- | :--- |
@@ -357,7 +368,7 @@ Global streaming media (aggregated: YouTube + Netflix + Disney+ + HBO + PrimeVid
 
 #### `telegram`
 
-Telegram (domains + official IP CIDRs)
+Telegram (domains + official IP CIDRs + ASNs, MetaCubeX + SukkaW + Loyalsoldier + DustinWin)
 
 | Client / Artifact | File | Raw URL |
 | :--- | :--- | :--- |
@@ -365,6 +376,7 @@ Telegram (domains + official IP CIDRs)
 | `loon` | `loon/telegram.list` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/loon/telegram.list` |
 | `mihomo` | `mihomo/telegram.list` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/mihomo/telegram.list` |
 | `mihomo` | `mihomo/telegram_domain.mrs` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/mihomo/telegram_domain.mrs` |
+| `mihomo` | `mihomo/telegram_extra.list` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/mihomo/telegram_extra.list` |
 | `mihomo` | `mihomo/telegram_ip.mrs` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/mihomo/telegram_ip.mrs` |
 | `qx` | `qx/telegram.list` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/qx/telegram.list` |
 | `shadowrocket` | `shadowrocket/telegram.list` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/shadowrocket/telegram.list` |
@@ -407,7 +419,7 @@ Discord
 
 #### `social`
 
-Global social platforms (aggregated: Telegram + X/Twitter + Discord + Instagram + Reddit + WhatsApp)
+Global social platforms (Telegram + X/Twitter + Discord + Instagram + Reddit + WhatsApp)
 
 | Client / Artifact | File | Raw URL |
 | :--- | :--- | :--- |
@@ -415,6 +427,7 @@ Global social platforms (aggregated: Telegram + X/Twitter + Discord + Instagram 
 | `loon` | `loon/social.list` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/loon/social.list` |
 | `mihomo` | `mihomo/social.list` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/mihomo/social.list` |
 | `mihomo` | `mihomo/social_domain.mrs` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/mihomo/social_domain.mrs` |
+| `mihomo` | `mihomo/social_extra.list` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/mihomo/social_extra.list` |
 | `mihomo` | `mihomo/social_ip.mrs` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/mihomo/social_ip.mrs` |
 | `qx` | `qx/social.list` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/qx/social.list` |
 | `shadowrocket` | `shadowrocket/social.list` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/shadowrocket/social.list` |
@@ -460,7 +473,7 @@ Developer platforms & package registries (GitHub, Docker, npm, PyPI, etc.)
 
 #### `apple_cn`
 
-Apple services with CN CDN acceleration (recommended DIRECT)
+Apple CN CDN acceleration (MetaCubeX + DustinWin + SukkaW, recommended DIRECT)
 
 | Client / Artifact | File | Raw URL |
 | :--- | :--- | :--- |
@@ -476,7 +489,7 @@ Apple services with CN CDN acceleration (recommended DIRECT)
 
 #### `apple`
 
-Apple global services
+Apple global services (MetaCubeX + SukkaW)
 
 | Client / Artifact | File | Raw URL |
 | :--- | :--- | :--- |
@@ -484,6 +497,8 @@ Apple global services
 | `loon` | `loon/apple.list` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/loon/apple.list` |
 | `mihomo` | `mihomo/apple.list` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/mihomo/apple.list` |
 | `mihomo` | `mihomo/apple_domain.mrs` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/mihomo/apple_domain.mrs` |
+| `mihomo` | `mihomo/apple_extra.list` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/mihomo/apple_extra.list` |
+| `mihomo` | `mihomo/apple_ip.mrs` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/mihomo/apple_ip.mrs` |
 | `qx` | `qx/apple.list` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/qx/apple.list` |
 | `shadowrocket` | `shadowrocket/apple.list` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/shadowrocket/apple.list` |
 | `singbox` | `singbox/apple.json` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/singbox/apple.json` |
@@ -508,7 +523,7 @@ Google services (Search, Gmail, Drive, Cloud, etc.)
 
 #### `microsoft`
 
-Microsoft services (Office 365, OneDrive, Bing, Azure, etc.)
+Microsoft services (Office 365, OneDrive, Bing, Azure, MetaCubeX + SukkaW)
 
 | Client / Artifact | File | Raw URL |
 | :--- | :--- | :--- |
@@ -516,6 +531,7 @@ Microsoft services (Office 365, OneDrive, Bing, Azure, etc.)
 | `loon` | `loon/microsoft.list` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/loon/microsoft.list` |
 | `mihomo` | `mihomo/microsoft.list` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/mihomo/microsoft.list` |
 | `mihomo` | `mihomo/microsoft_domain.mrs` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/mihomo/microsoft_domain.mrs` |
+| `mihomo` | `mihomo/microsoft_extra.list` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/mihomo/microsoft_extra.list` |
 | `qx` | `qx/microsoft.list` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/qx/microsoft.list` |
 | `shadowrocket` | `shadowrocket/microsoft.list` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/shadowrocket/microsoft.list` |
 | `singbox` | `singbox/microsoft.json` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/singbox/microsoft.json` |
@@ -526,7 +542,7 @@ Microsoft services (Office 365, OneDrive, Bing, Azure, etc.)
 
 #### `gfw`
 
-Curated GFW-blocked domains (lightweight blacklist proxy)
+Curated GFW-blocked domains (MetaCubeX + Loyalsoldier + DustinWin)
 
 | Client / Artifact | File | Raw URL |
 | :--- | :--- | :--- |
@@ -542,7 +558,7 @@ Curated GFW-blocked domains (lightweight blacklist proxy)
 
 #### `proxy`
 
-Comprehensive non-CN proxy rules (geolocation-!cn + GFW + Proxy_All)
+Comprehensive non-CN proxy rules (MetaCubeX + Loyalsoldier + DustinWin + SukkaW)
 
 | Client / Artifact | File | Raw URL |
 | :--- | :--- | :--- |
@@ -551,7 +567,6 @@ Comprehensive non-CN proxy rules (geolocation-!cn + GFW + Proxy_All)
 | `mihomo` | `mihomo/proxy.list` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/mihomo/proxy.list` |
 | `mihomo` | `mihomo/proxy_domain.mrs` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/mihomo/proxy_domain.mrs` |
 | `mihomo` | `mihomo/proxy_extra.list` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/mihomo/proxy_extra.list` |
-| `mihomo` | `mihomo/proxy_ip.mrs` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/mihomo/proxy_ip.mrs` |
 | `qx` | `qx/proxy.list` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/qx/proxy.list` |
 | `shadowrocket` | `shadowrocket/proxy.list` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/shadowrocket/proxy.list` |
 | `singbox` | `singbox/proxy.json` | `https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/singbox/proxy.json` |
@@ -562,7 +577,7 @@ Comprehensive non-CN proxy rules (geolocation-!cn + GFW + Proxy_All)
 
 #### `lan`
 
-Private / LAN domains & RFC1918/RFC6598/ULA IP CIDRs
+Private / LAN domains & RFC1918/RFC6598/ULA IP CIDRs (MetaCubeX + Loyalsoldier + SukkaW)
 
 | Client / Artifact | File | Raw URL |
 | :--- | :--- | :--- |
@@ -579,7 +594,7 @@ Private / LAN domains & RFC1918/RFC6598/ULA IP CIDRs
 
 #### `direct`
 
-Comprehensive direct rules (Mainland China domains + upstream direct CDN/update fixes)
+Comprehensive direct rules (Mainland China + Loyalsoldier + SukkaW direct/domestic)
 
 | Client / Artifact | File | Raw URL |
 | :--- | :--- | :--- |
@@ -596,7 +611,7 @@ Comprehensive direct rules (Mainland China domains + upstream direct CDN/update 
 
 #### `cn_domain`
 
-Mainland China domains (pure geosite/cn, DIRECT)
+Mainland China domains (MetaCubeX + DustinWin, DIRECT)
 
 | Client / Artifact | File | Raw URL |
 | :--- | :--- | :--- |
@@ -612,7 +627,7 @@ Mainland China domains (pure geosite/cn, DIRECT)
 
 #### `cn_ip`
 
-Mainland China IPv4/IPv6 CIDRs (collapsed, DIRECT)
+Mainland China IPv4/IPv6 CIDRs (collapsed, MetaCubeX + Loyalsoldier + DustinWin)
 
 | Client / Artifact | File | Raw URL |
 | :--- | :--- | :--- |

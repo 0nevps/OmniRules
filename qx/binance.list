@@ -1,6 +1,5 @@
 HOST,zftksc.cdn-settings.appsflyersdk.com
 HOST,zftksc.launches.appsflyersdk.com
-HOST-SUFFIX,appsflayer.com
 HOST-SUFFIX,binance.cc
 HOST-SUFFIX,binance.charity
 HOST-SUFFIX,binance.cloud
@@ -33,10 +32,8 @@ HOST-SUFFIX,binancezh.sh
 HOST-SUFFIX,binancezh.top
 HOST-SUFFIX,bmwweb.solutions
 HOST-SUFFIX,bnappweb.black
-HOST-SUFFIX,bnappzh.co
 HOST-SUFFIX,bnbchain.org
 HOST-SUFFIX,bnbstatic.com
-HOST-SUFFIX,bnbzh.ac
 HOST-SUFFIX,bntrace.com
 HOST-SUFFIX,bsappapi.cc
 HOST-SUFFIX,bsappapi.com

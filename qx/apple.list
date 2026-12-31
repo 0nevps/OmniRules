@@ -405,6 +405,7 @@ HOST-SUFFIX,applw.com
 HOST-SUFFIX,appmediagroup.com
 HOST-SUFFIX,appsto.re
 HOST-SUFFIX,appstore.co.id
+HOST-SUFFIX,appstore.com
 HOST-SUFFIX,appstore.hk
 HOST-SUFFIX,appstore.my
 HOST-SUFFIX,appstore.ph
@@ -1323,6 +1324,7 @@ HOST-SUFFIX,onlineapplestore.com
 HOST-SUFFIX,onlinemonsterbeatsonsale.com
 HOST-SUFFIX,onlyiphone5case.com
 HOST-SUFFIX,onsalekey.com
+HOST-SUFFIX,organicfruitapps.com
 HOST-SUFFIX,origin-apple.com.akadns.net
 HOST-SUFFIX,outletbeatsshop.com
 HOST-SUFFIX,overapple.com
@@ -1424,3 +1426,4 @@ HOST-SUFFIX,xn--kput3imi374g.xn--hxt814e
 HOST-SUFFIX,xn--ohq11k7pl25iyo8a.cn
 HOST-SUFFIX,xn--ruq8a011kt6y.xn--hxt814e
 HOST-SUFFIX,yourmonsterbeats.com
+IP-CIDR,17.0.0.0/8

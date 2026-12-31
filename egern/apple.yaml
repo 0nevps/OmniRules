@@ -408,6 +408,7 @@ domain_suffix_set:
 - appmediagroup.com
 - appsto.re
 - appstore.co.id
+- appstore.com
 - appstore.hk
 - appstore.my
 - appstore.ph
@@ -1326,6 +1327,7 @@ domain_suffix_set:
 - onlinemonsterbeatsonsale.com
 - onlyiphone5case.com
 - onsalekey.com
+- organicfruitapps.com
 - origin-apple.com.akadns.net
 - outletbeatsshop.com
 - overapple.com
@@ -1427,3 +1429,5 @@ domain_suffix_set:
 - xn--ohq11k7pl25iyo8a.cn
 - xn--ruq8a011kt6y.xn--hxt814e
 - yourmonsterbeats.com
+ip_cidr_set:
+- 17.0.0.0/8

@@ -26,6 +26,8 @@ domain_suffix_set:
 - a-msedge.net
 - aadrm.cn
 - aadrm.com
+- acompli.com
+- acompli.net
 - adaptivecards.io
 - aggresmart.com
 - aka.ms
@@ -40,6 +42,7 @@ domain_suffix_set:
 - aria.ms
 - asp.net
 - aspnetcdn.com
+- assets-yammer.com
 - atom.io
 - azchcdna.com
 - azchcdnb.com
@@ -129,6 +132,7 @@ domain_suffix_set:
 - azureplanetscale.net
 - azureprivatedns.cn
 - azurerms.cn
+- azurerms.com
 - azuresandbox.cn
 - azureserviceprofiler.com
 - azuresmartspaces.net
@@ -197,6 +201,7 @@ domain_suffix_set:
 - dot.net
 - dynamics.cn
 - dynamics.com
+- edgesuite.net
 - efproject.net
 - elderscrolls.com
 - engkoo.com
@@ -274,6 +279,7 @@ domain_suffix_set:
 - livefilestore.com
 - livingyourambition.com
 - lync.cn
+- lync.com
 - m12.vc
 - makecode.org
 - managedmeetingrooms.com
@@ -424,9 +430,11 @@ domain_suffix_set:
 - ms365surfaceoffer.com
 - msads.net
 - msappproxy.cn
+- msappproxy.net
 - msauth.cn
 - msauth.net
 - msauthimages.cn
+- msauthimages.net
 - mschallenge2018.com
 - mschcdn.com
 - msdn.com
@@ -441,6 +449,7 @@ domain_suffix_set:
 - msftcloudes.cn
 - msftconnecttest.com
 - msfteducation.ca
+- msftidentity.com
 - msftncsi.com
 - msftnet.org
 - msftstatic.com
@@ -464,6 +473,7 @@ domain_suffix_set:
 - mspil.cn
 - msra.cn
 - msropendata.com
+- mstea.ms
 - msturing.org
 - msudalosti.com
 - msunlimitedcloudsummit.com
@@ -482,6 +492,7 @@ domain_suffix_set:
 - o365weve-dev.com
 - o365weve-ppe.com
 - o365weve.com
+- oaspapps.com
 - octocaptcha.com
 - office
 - office.com
@@ -492,7 +503,9 @@ domain_suffix_set:
 - office365love.com
 - office365tw.com
 - officeplus.cn
+- officeppe.net
 - officewebapps.cn
+- omniroot.com
 - onedrive.co
 - onedrive.co.uk
 - onedrive.com
@@ -510,8 +523,10 @@ domain_suffix_set:
 - outingsapp.com
 - outlook.cn
 - outlook.com
+- outlookmobile.com
 - passport.net
 - pbiwebcontent.cn
+- phonefactor.net
 - pixapp.net
 - playfab.com
 - playfabapi.com
@@ -526,6 +541,7 @@ domain_suffix_set:
 - powershellgallery.com
 - projectmurphy.net
 - projectsangam.com
+- public-trust.com
 - pwabuilder.com
 - pxt.io
 - reactorms.com.cn
@@ -553,6 +569,7 @@ domain_suffix_set:
 - skypeassets.com
 - skypeassets.net
 - skypedata.akadns.net
+- skypeforbusiness.com
 - sovcloud-mx.cn
 - sovcloud-static.cn
 - sovcloud-usercontent.cn
@@ -566,6 +583,7 @@ domain_suffix_set:
 - surface.com
 - svc.ms
 - sway-cdn.com
+- sway-extensions.com
 - sway.com
 - sysinternals.com
 - t-msedge.net
@@ -582,6 +600,7 @@ domain_suffix_set:
 - tryfunctions.com
 - unlocklimitlesslearning.com
 - userpxt.io
+- uservoice.com
 - uwpcommunitytoolkit.com
 - vfsforgit.com
 - vfsforgit.org
@@ -622,6 +641,7 @@ domain_suffix_set:
 - windowsupdate.com
 - winhec.com
 - winhec.net
+- wunderlist.com
 - xamarin.com
 - xbox
 - xbox.co
@@ -645,3 +665,8 @@ domain_suffix_set:
 - xboxstudios.com
 - xbx.lv
 - yammer.com
+- yammerusercontent.com
+domain_keyword_set:
+- 1drv
+- hotmail
+- microsoft

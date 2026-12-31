@@ -1,21 +1,21 @@
 no_resolve: true
 domain_set:
 - jnn-pa.googleapis.com
+- wide-youtube.l.google.com
+- youtube-ui.l.google.com
+- youtube.googleapis.com
+- youtubeembeddedplayer.googleapis.com
+- youtubei.googleapis.com
 - yt3.googleusercontent.com
 domain_suffix_set:
 - ggpht.cn
 - ggpht.com
 - googlevideo.com
-- gvt1.com
-- gvt2.com
-- video.google.com
-- wide-youtube.l.google.com
 - withyoutube.com
 - youtu.be
 - youtube
 - youtube-3rd-party.com
 - youtube-nocookie.com
-- youtube-ui.l.google.com
 - youtube.ae
 - youtube.al
 - youtube.am
@@ -119,7 +119,6 @@ domain_suffix_set:
 - youtube.fi
 - youtube.fr
 - youtube.ge
-- youtube.googleapis.com
 - youtube.gr
 - youtube.gt
 - youtube.hk
@@ -181,7 +180,6 @@ domain_suffix_set:
 - youtube.vn
 - youtubebrandcast.com
 - youtubeeducation.com
-- youtubeembeddedplayer.googleapis.com
 - youtubefanfest.com
 - youtubegaming.com
 - youtubego.co.id
@@ -190,17 +188,9 @@ domain_suffix_set:
 - youtubego.com.br
 - youtubego.id
 - youtubego.in
-- youtubei.googleapis.com
 - youtubekids.com
 - youtubemobilesupport.com
 - youtubemusic.com
 - youtubetv.com
 - yt.be
 - ytimg.com
-domain_keyword_set:
-- youtube
-ip_cidr_set:
-- 172.110.32.0/21
-- 216.73.80.0/20
-ip_cidr6_set:
-- 2620:120:e000::/40

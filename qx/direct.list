@@ -1,47 +1,30 @@
-HOST,ain.bgm.tv
-HOST,alt1-mtalk.google.com
-HOST,alt2-mtalk.google.com
-HOST,alt3-mtalk.google.com
-HOST,alt4-mtalk.google.com
-HOST,alt5-mtalk.google.com
-HOST,alt6-mtalk.google.com
-HOST,alt7-mtalk.google.com
-HOST,alt8-mtalk.google.com
-HOST,analytics.strava.com
+HOST,127.skk.moe
 HOST,api.blipsandchitz.me
-HOST,app.adjust.com
-HOST,app.appsflyer.com
-HOST,cdn.jsdelivr.net
-HOST,clientservices.googleapis.com
-HOST,deo.shopeemobile.com
-HOST,dl.google.com
-HOST,dl.l.google.com
+HOST,aterm.me
+HOST,captive.apple.com
+HOST,cn.download.nvidia.com
+HOST,config.ubnt.com
+HOST,console.gl-inet.com
+HOST,dl.ubnt.com
 HOST,end-api.shallow.ink
 HOST,end.shallow.ink
-HOST,image.maimn.com
-HOST,img.bfzypic.com
-HOST,img.ffzypic.com
-HOST,img.kuaikanzy.net
-HOST,img.liangzipic.com
-HOST,init.ess.apple.com
-HOST,itunes.apple.com
+HOST,homerouter.cpe
+HOST,hotspot.cslwifi.com
+HOST,i.dell.com
+HOST,injections.adguard.org
+HOST,instant.arubanetworks.com
 HOST,izattime.qcomgeo2.com
-HOST,lain.bgm.tv
-HOST,m3u8.255tv.tk
-HOST,m3u8.mstopq.com
-HOST,mtalk.google.com
-HOST,ok.zuidapic.com
-HOST,origin-a.akamaihd.net
-HOST,rewards.hypixel.net
-HOST,sdk.alibaba.com.ailbaba.me
-HOST,smp-device-content.apple.com
-HOST,static.jssp.tv
-HOST,tiao.cjkypo.com
-HOST,time.apple.com
+HOST,local.adguard.org
+HOST,mirrorlist.cdn.skk.moe
+HOST,mobile.hotspot
+HOST,ntt.setup
+HOST,pi.hole
+HOST,public.localsend.org
+HOST,repeater.asus.com
+HOST,router.asus.com
+HOST,setmeup.arubanetworks.com
 HOST,time.xtracloud.net
-HOST,update.googleapis.com
-HOST,vip.ffzyread.com
-HOST,vip.imgffzy.com
+HOST,unifi
 HOST,xtratime.qcomgeo2.com
 HOST-SUFFIX,0.zone
 HOST-SUFFIX,00.net
@@ -992,6 +975,7 @@ HOST-SUFFIX,1-luxury.com
 HOST-SUFFIX,1-sakuracat.com
 HOST-SUFFIX,1.biz
 HOST-SUFFIX,1.cc
+HOST-SUFFIX,10.in-addr.arpa
 HOST-SUFFIX,100-tong.com
 HOST-SUFFIX,100.com
 HOST-SUFFIX,100.me
@@ -1696,6 +1680,7 @@ HOST-SUFFIX,15wkd6i45lq3.com
 HOST-SUFFIX,15xdd.com
 HOST-SUFFIX,15yl.com
 HOST-SUFFIX,15yunmall.com
+HOST-SUFFIX,16.172.in-addr.arpa
 HOST-SUFFIX,160.com
 HOST-SUFFIX,160dyf.com
 HOST-SUFFIX,160job.com
@@ -1775,6 +1760,7 @@ HOST-SUFFIX,166cdn.com
 HOST-SUFFIX,166dns.com
 HOST-SUFFIX,16757.com
 HOST-SUFFIX,16768.com
+HOST-SUFFIX,168.192.in-addr.arpa
 HOST-SUFFIX,168.com
 HOST-SUFFIX,16816.com
 HOST-SUFFIX,168267xz.com
@@ -1843,6 +1829,7 @@ HOST-SUFFIX,16sucai.com
 HOST-SUFFIX,16type.com
 HOST-SUFFIX,16tz.com
 HOST-SUFFIX,16xx8.com
+HOST-SUFFIX,17.172.in-addr.arpa
 HOST-SUFFIX,170.com
 HOST-SUFFIX,17025.org
 HOST-SUFFIX,170601.xyz
@@ -2127,6 +2114,7 @@ HOST-SUFFIX,17zuqiu.com
 HOST-SUFFIX,17zwd.com
 HOST-SUFFIX,17zyxy.com
 HOST-SUFFIX,17zyxy.net
+HOST-SUFFIX,18.172.in-addr.arpa
 HOST-SUFFIX,18.cm
 HOST-SUFFIX,18023.com
 HOST-SUFFIX,18095.com
@@ -2218,6 +2206,7 @@ HOST-SUFFIX,18zhongyao.com
 HOST-SUFFIX,18zhuanqian.com
 HOST-SUFFIX,18zp.com
 HOST-SUFFIX,18zw.com
+HOST-SUFFIX,19.172.in-addr.arpa
 HOST-SUFFIX,19.com
 HOST-SUFFIX,190.vip
 HOST-SUFFIX,1900.live
@@ -2471,6 +2460,7 @@ HOST-SUFFIX,1zu.com
 HOST-SUFFIX,2-class.com
 HOST-SUFFIX,2-mm.net
 HOST-SUFFIX,2.biz
+HOST-SUFFIX,20.172.in-addr.arpa
 HOST-SUFFIX,20001104.com
 HOST-SUFFIX,2000200.com
 HOST-SUFFIX,200022.xyz
@@ -2538,6 +2528,7 @@ HOST-SUFFIX,20xue.com
 HOST-SUFFIX,20xy.cc
 HOST-SUFFIX,20z.com
 HOST-SUFFIX,21-sun.com
+HOST-SUFFIX,21.172.in-addr.arpa
 HOST-SUFFIX,210189.com
 HOST-SUFFIX,210997.com
 HOST-SUFFIX,210z.com
@@ -2664,6 +2655,7 @@ HOST-SUFFIX,21yangjie.com
 HOST-SUFFIX,21yq.com
 HOST-SUFFIX,21ytv.com
 HOST-SUFFIX,21zbs.com
+HOST-SUFFIX,22.172.in-addr.arpa
 HOST-SUFFIX,22.com
 HOST-SUFFIX,220840.com
 HOST-SUFFIX,220c.com
@@ -2718,6 +2710,7 @@ HOST-SUFFIX,22tianbo.com
 HOST-SUFFIX,22tj.com
 HOST-SUFFIX,22vape.com
 HOST-SUFFIX,22vd.com
+HOST-SUFFIX,23.172.in-addr.arpa
 HOST-SUFFIX,230890.com
 HOST-SUFFIX,231083.com
 HOST-SUFFIX,231122.com
@@ -2796,6 +2789,7 @@ HOST-SUFFIX,23xsw.cc
 HOST-SUFFIX,23ye.com
 HOST-SUFFIX,23yy.com
 HOST-SUFFIX,23zw.com
+HOST-SUFFIX,24.172.in-addr.arpa
 HOST-SUFFIX,2424ph.com
 HOST-SUFFIX,246546.com
 HOST-SUFFIX,246ys.com
@@ -2818,6 +2812,7 @@ HOST-SUFFIX,24pay.sbs
 HOST-SUFFIX,24th.com
 HOST-SUFFIX,24timemap.com
 HOST-SUFFIX,24u7tos.com
+HOST-SUFFIX,25.172.in-addr.arpa
 HOST-SUFFIX,250.cc
 HOST-SUFFIX,2500.tv
 HOST-SUFFIX,2500city.com
@@ -2832,6 +2827,7 @@ HOST-SUFFIX,253.com
 HOST-SUFFIX,25395.vip
 HOST-SUFFIX,253952.com
 HOST-SUFFIX,253u.com
+HOST-SUFFIX,254.169.in-addr.arpa
 HOST-SUFFIX,254game.com
 HOST-SUFFIX,255616.com
 HOST-SUFFIX,25565.net
@@ -2866,6 +2862,7 @@ HOST-SUFFIX,25xm.com
 HOST-SUFFIX,25xz.com
 HOST-SUFFIX,25yi.com
 HOST-SUFFIX,25yz.com
+HOST-SUFFIX,26.172.in-addr.arpa
 HOST-SUFFIX,260.net
 HOST-SUFFIX,260068.com
 HOST-SUFFIX,263-mail.net
@@ -2905,6 +2902,7 @@ HOST-SUFFIX,26host.com
 HOST-SUFFIX,26joy.com
 HOST-SUFFIX,26ks.cc
 HOST-SUFFIX,26s.com
+HOST-SUFFIX,27.172.in-addr.arpa
 HOST-SUFFIX,270top.com
 HOST-SUFFIX,27195.vip
 HOST-SUFFIX,272500.com
@@ -2923,6 +2921,7 @@ HOST-SUFFIX,27daili.com
 HOST-SUFFIX,27l.com
 HOST-SUFFIX,27tj.com
 HOST-SUFFIX,27ws.com
+HOST-SUFFIX,28.172.in-addr.arpa
 HOST-SUFFIX,28.bet
 HOST-SUFFIX,281010.com
 HOST-SUFFIX,28126.cc
@@ -2949,6 +2948,7 @@ HOST-SUFFIX,28tui.com
 HOST-SUFFIX,28yt.com
 HOST-SUFFIX,28z9.com
 HOST-SUFFIX,28zhe.com
+HOST-SUFFIX,29.172.in-addr.arpa
 HOST-SUFFIX,29029.com
 HOST-SUFFIX,2903866.net
 HOST-SUFFIX,291315.com
@@ -3079,6 +3079,7 @@ HOST-SUFFIX,2zzt.com
 HOST-SUFFIX,3-3.me
 HOST-SUFFIX,3-hospital-cqmu.com
 HOST-SUFFIX,3.biz
+HOST-SUFFIX,30.172.in-addr.arpa
 HOST-SUFFIX,30.net
 HOST-SUFFIX,3000.com
 HOST-SUFFIX,300033.info
@@ -3118,6 +3119,7 @@ HOST-SUFFIX,30sche.com
 HOST-SUFFIX,30th-feb.com
 HOST-SUFFIX,30vps.com
 HOST-SUFFIX,30w.co
+HOST-SUFFIX,31.172.in-addr.arpa
 HOST-SUFFIX,310game.com
 HOST-SUFFIX,310s-2520.com
 HOST-SUFFIX,310tv.com
@@ -4120,6 +4122,7 @@ HOST-SUFFIX,4008338788.com
 HOST-SUFFIX,4008618618.com
 HOST-SUFFIX,4008787706.com
 HOST-SUFFIX,4008800016.com
+HOST-SUFFIX,4008823823.com
 HOST-SUFFIX,4008863456.com
 HOST-SUFFIX,4008880999.com
 HOST-SUFFIX,4008880999.net
@@ -6604,6 +6607,7 @@ HOST-SUFFIX,70ppt.com
 HOST-SUFFIX,70ym.com
 HOST-SUFFIX,70yx.com
 HOST-SUFFIX,71.am
+HOST-SUFFIX,71.am.com
 HOST-SUFFIX,71.net
 HOST-SUFFIX,710hf.com
 HOST-SUFFIX,7114.com
@@ -8788,7 +8792,6 @@ HOST-SUFFIX,acfun.net
 HOST-SUFFIX,acfunchina.com
 HOST-SUFFIX,acfunchina.net
 HOST-SUFFIX,acg.gd
-HOST-SUFFIX,acg.rip
 HOST-SUFFIX,acg.tv
 HOST-SUFFIX,acg.xin
 HOST-SUFFIX,acg169.com
@@ -8914,6 +8917,7 @@ HOST-SUFFIX,adbnjg.com
 HOST-SUFFIX,adbrkwai.com
 HOST-SUFFIX,adbxb.com
 HOST-SUFFIX,adcdn.com
+HOST-SUFFIX,adcdownload.apple.com
 HOST-SUFFIX,adcomeon.com
 HOST-SUFFIX,adcotechina.com
 HOST-SUFFIX,addaad.com
@@ -11144,6 +11148,7 @@ HOST-SUFFIX,aoch.com
 HOST-SUFFIX,aochengcdn.com
 HOST-SUFFIX,aocslb.com
 HOST-SUFFIX,aocter.net
+HOST-SUFFIX,aod.itunes.apple.com
 HOST-SUFFIX,aodabo.tech
 HOST-SUFFIX,aodaliyaqianzheng.com
 HOST-SUFFIX,aodbw.com
@@ -11394,6 +11399,8 @@ HOST-SUFFIX,appjiagu.com
 HOST-SUFFIX,appkaifa.com
 HOST-SUFFIX,appkefu.com
 HOST-SUFFIX,applausefz.com
+HOST-SUFFIX,appldnld.apple.com
+HOST-SUFFIX,appldnld.g.aaplimg.com
 HOST-SUFFIX,apple-corer.com
 HOST-SUFFIX,apple110.com
 HOST-SUFFIX,apple114.com
@@ -11838,6 +11845,7 @@ HOST-SUFFIX,astropulsion.com
 HOST-SUFFIX,astrostanleystudio.com
 HOST-SUFFIX,asujp.com
 HOST-SUFFIX,asusgo.com
+HOST-SUFFIX,asusrouter.com
 HOST-SUFFIX,asussmart.com
 HOST-SUFFIX,asusw.net
 HOST-SUFFIX,asvm.net
@@ -12423,10 +12431,6 @@ HOST-SUFFIX,azure-wave.com
 HOST-SUFFIX,azure.cc
 HOST-SUFFIX,azureflame.cloud
 HOST-SUFFIX,azureflying.com
-HOST-SUFFIX,azuremigrate.download.prss.microsoft.com
-HOST-SUFFIX,azuremigratetest.download.prss.microsoft.com
-HOST-SUFFIX,azurestackhub.download.prss.microsoft.com
-HOST-SUFFIX,azurestackhubuat.download.prss.microsoft.com
 HOST-SUFFIX,azuretouch.net
 HOST-SUFFIX,azureyun.com
 HOST-SUFFIX,azurpromilia.com
@@ -13307,6 +13311,7 @@ HOST-SUFFIX,battery8.com
 HOST-SUFFIX,batterydir.com
 HOST-SUFFIX,batterykey.com
 HOST-SUFFIX,battle-fsd.com
+HOST-SUFFIX,battle.net
 HOST-SUFFIX,battlecare.net
 HOST-SUFFIX,battleofballs.com
 HOST-SUFFIX,batupian.net
@@ -15479,6 +15484,7 @@ HOST-SUFFIX,blingabc.com
 HOST-SUFFIX,blinghour.com
 HOST-SUFFIX,blingoffice.com
 HOST-SUFFIX,blissmall.net
+HOST-SUFFIX,blizzard.com
 HOST-SUFFIX,blizzardcn.com
 HOST-SUFFIX,blju.com
 HOST-SUFFIX,blksails.net
@@ -15490,7 +15496,6 @@ HOST-SUFFIX,blockchainlabs.org
 HOST-SUFFIX,blockmeta.com
 HOST-SUFFIX,blockob.com
 HOST-SUFFIX,blocrepresents.com
-HOST-SUFFIX,blog.google
 HOST-SUFFIX,blog.htcvive.com
 HOST-SUFFIX,blog.vive.com
 HOST-SUFFIX,blogcdn-dns.net
@@ -15765,6 +15770,7 @@ HOST-SUFFIX,bofangw.com
 HOST-SUFFIX,bog.ac
 HOST-SUFFIX,bogaochem.com
 HOST-SUFFIX,bogokj.com
+HOST-SUFFIX,bogon
 HOST-SUFFIX,boguanpaimai.com
 HOST-SUFFIX,bogute.com
 HOST-SUFFIX,bohaiadx.com
@@ -16433,6 +16439,7 @@ HOST-SUFFIX,bulaisi.com
 HOST-SUFFIX,bulaoge.net
 HOST-SUFFIX,bulbsquare.com
 HOST-SUFFIX,bulejie.com
+HOST-SUFFIX,bulicdn2.com
 HOST-SUFFIX,bullcome.com
 HOST-SUFFIX,bullmachinery.com
 HOST-SUFFIX,bullvet.net
@@ -17554,7 +17561,6 @@ HOST-SUFFIX,cbd-china.com
 HOST-SUFFIX,cbd0512.com
 HOST-SUFFIX,cbd263.com
 HOST-SUFFIX,cbdio.com
-HOST-SUFFIX,cbdstest.download.prss.microsoft.com
 HOST-SUFFIX,cbdz13.com
 HOST-SUFFIX,cbe21.com
 HOST-SUFFIX,cbea.com
@@ -18314,7 +18320,10 @@ HOST-SUFFIX,cdrqxh.com
 HOST-SUFFIX,cdrsigc.com
 HOST-SUFFIX,cdrtvu.com
 HOST-SUFFIX,cdruzhu.com
+HOST-SUFFIX,cds-cdn.v.aaplimg.com
 HOST-SUFFIX,cds-seal.com
+HOST-SUFFIX,cds.apple.com
+HOST-SUFFIX,cdsassets.apple.com
 HOST-SUFFIX,cdsb.com
 HOST-SUFFIX,cdsb.mobi
 HOST-SUFFIX,cdscdscdn.com
@@ -19152,6 +19161,7 @@ HOST-SUFFIX,chcompass.com
 HOST-SUFFIX,chcontrol.com
 HOST-SUFFIX,chcpay.com
 HOST-SUFFIX,chda.net
+HOST-SUFFIX,chdbits.co
 HOST-SUFFIX,chdelphin.com
 HOST-SUFFIX,chdies.com
 HOST-SUFFIX,chdmc.com
@@ -21691,6 +21701,7 @@ HOST-SUFFIX,cloudganzhou.com
 HOST-SUFFIX,cloudgap.net
 HOST-SUFFIX,cloudgfw.com
 HOST-SUFFIX,cloudgfw.net
+HOST-SUFFIX,cloudglab.com
 HOST-SUFFIX,cloudgoing.com
 HOST-SUFFIX,cloudguangzhou.com
 HOST-SUFFIX,cloudguarding.com
@@ -21846,6 +21857,7 @@ HOST-SUFFIX,clzyqche.com
 HOST-SUFFIX,cm-inv.com
 HOST-SUFFIX,cm-iov.com
 HOST-SUFFIX,cm-worklink.com
+HOST-SUFFIX,cm.steampowered.com
 HOST-SUFFIX,cm1.hk
 HOST-SUFFIX,cm2.hk
 HOST-SUFFIX,cm233.com
@@ -23124,10 +23136,10 @@ HOST-SUFFIX,coli688.com
 HOST-SUFFIX,colineapp.com
 HOST-SUFFIX,colinker.com
 HOST-SUFFIX,colipu.com
-HOST-SUFFIX,collaborate.download.prss.microsoft.com
 HOST-SUFFIX,collect-med.com
 HOST-SUFFIX,college-ing.com
 HOST-SUFFIX,college.globalsign.com
+HOST-SUFFIX,collegeboard.org
 HOST-SUFFIX,collt.org
 HOST-SUFFIX,colobu.com
 HOST-SUFFIX,colocess.com
@@ -26772,6 +26784,7 @@ HOST-SUFFIX,devotiongroup.com
 HOST-SUFFIX,devourad.com
 HOST-SUFFIX,devsapp.net
 HOST-SUFFIX,devskyr.com
+HOST-SUFFIX,devstreaming-cdn.apple.com
 HOST-SUFFIX,devui.design
 HOST-SUFFIX,devweixin.com
 HOST-SUFFIX,devzeng.com
@@ -27513,7 +27526,6 @@ HOST-SUFFIX,dishu3.com
 HOST-SUFFIX,dishuge.com
 HOST-SUFFIX,dishuizhijia.com
 HOST-SUFFIX,disimy.com
-HOST-SUFFIX,diskstation.me
 HOST-SUFFIX,dislux.com
 HOST-SUFFIX,dislytegame.com
 HOST-SUFFIX,dismall.com
@@ -27700,6 +27712,7 @@ HOST-SUFFIX,dl-kg.com
 HOST-SUFFIX,dl-meitu.com
 HOST-SUFFIX,dl-rc.com
 HOST-SUFFIX,dl.delivery.mp.microsoft.com
+HOST-SUFFIX,dl.pinyuncloud.com
 HOST-SUFFIX,dl.razerzone.com
 HOST-SUFFIX,dl0728.com
 HOST-SUFFIX,dl23zx.com
@@ -28494,9 +28507,12 @@ HOST-SUFFIX,downjoy.com
 HOST-SUFFIX,downke.com
 HOST-SUFFIX,downkr.com
 HOST-SUFFIX,downkuai.com
+HOST-SUFFIX,download.developer.apple.com
+HOST-SUFFIX,download.prss.microsoft.com
 HOST-SUFFIX,download.visualstudio.microsoft.com
 HOST-SUFFIX,download.windowsupdate.com
 HOST-SUFFIX,downloads.ltd
+HOST-SUFFIX,downloads.prss.microsoft.com
 HOST-SUFFIX,downok.com
 HOST-SUFFIX,downos.com
 HOST-SUFFIX,downpp.com
@@ -28637,8 +28653,6 @@ HOST-SUFFIX,dreamo100.com
 HOST-SUFFIX,dreampiggy.com
 HOST-SUFFIX,dreams-travel.com
 HOST-SUFFIX,dreamshell.cc
-HOST-SUFFIX,dreamspark.download.prss.microsoft.com
-HOST-SUFFIX,dreamsparkuat.download.prss.microsoft.com
 HOST-SUFFIX,drearry.com
 HOST-SUFFIX,dreawer.com
 HOST-SUFFIX,drebella.com
@@ -28698,9 +28712,6 @@ HOST-SUFFIX,dsary.com
 HOST-SUFFIX,dsb.ink
 HOST-SUFFIX,dsblog.net
 HOST-SUFFIX,dscbs.com
-HOST-SUFFIX,dscloud.biz
-HOST-SUFFIX,dscloud.me
-HOST-SUFFIX,dscloud.mobi
 HOST-SUFFIX,dscq.com
 HOST-SUFFIX,dsdbxg.com
 HOST-SUFFIX,dsdod.com
@@ -28732,9 +28743,6 @@ HOST-SUFFIX,dslyy.com
 HOST-SUFFIX,dsm888.com
 HOST-SUFFIX,dsmxp.com
 HOST-SUFFIX,dsmyiyuan.com
-HOST-SUFFIX,dsmynas.com
-HOST-SUFFIX,dsmynas.net
-HOST-SUFFIX,dsmynas.org
 HOST-SUFFIX,dsmzyy.com
 HOST-SUFFIX,dsnpz.com
 HOST-SUFFIX,dsnzyy120.com
@@ -31710,9 +31718,6 @@ HOST-SUFFIX,famen163.com
 HOST-SUFFIX,famens.com
 HOST-SUFFIX,famensi.com
 HOST-SUFFIX,family-marathon.com
-HOST-SUFFIX,familyds.com
-HOST-SUFFIX,familyds.net
-HOST-SUFFIX,familyds.org
 HOST-SUFFIX,familyincloud.com
 HOST-SUFFIX,familykoloro.com
 HOST-SUFFIX,familyzuji.com
@@ -36883,7 +36888,6 @@ HOST-SUFFIX,google-hub.com
 HOST-SUFFIX,googlebbs.net
 HOST-SUFFIX,googlenav.com
 HOST-SUFFIX,googleppy.com
-HOST-SUFFIX,googletraveladservices.com
 HOST-SUFFIX,googlevoice.org
 HOST-SUFFIX,googleyixia.com
 HOST-SUFFIX,googoc.com
@@ -44155,6 +44159,8 @@ HOST-SUFFIX,holteksupport.com
 HOST-SUFFIX,holy58.com
 HOST-SUFFIX,holymalls.com
 HOST-SUFFIX,holyxiongan.com
+HOST-SUFFIX,home
+HOST-SUFFIX,home.arpa
 HOST-SUFFIX,home0311.com
 HOST-SUFFIX,home0538.com
 HOST-SUFFIX,home0668.com
@@ -45535,6 +45541,7 @@ HOST-SUFFIX,huaweiita.com
 HOST-SUFFIX,huaweils.com
 HOST-SUFFIX,huaweimarine.com
 HOST-SUFFIX,huaweimarketplace.com
+HOST-SUFFIX,huaweimobilewifi.com
 HOST-SUFFIX,huaweimossel.com
 HOST-SUFFIX,huaweioneaccess.com
 HOST-SUFFIX,huaweirtc.com
@@ -47242,7 +47249,6 @@ HOST-SUFFIX,i1758.com
 HOST-SUFFIX,i1766.com
 HOST-SUFFIX,i178.info
 HOST-SUFFIX,i1r.cc
-HOST-SUFFIX,i234.me
 HOST-SUFFIX,i2863.com
 HOST-SUFFIX,i2abc.com
 HOST-SUFFIX,i2eas.com
@@ -47731,6 +47737,7 @@ HOST-SUFFIX,iczhiku.com
 HOST-SUFFIX,iczoom.com
 HOST-SUFFIX,id-bear.com
 HOST-SUFFIX,id57.com
+HOST-SUFFIX,id6.com
 HOST-SUFFIX,id6.me
 HOST-SUFFIX,ida-a.org
 HOST-SUFFIX,idachu.com
@@ -48991,6 +48998,7 @@ HOST-SUFFIX,interactivebrokers.hk
 HOST-SUFFIX,interchinawater.com
 HOST-SUFFIX,interface003.com
 HOST-SUFFIX,interiorous.com
+HOST-SUFFIX,internal
 HOST-SUFFIX,internbird.com
 HOST-SUFFIX,internetke.com
 HOST-SUFFIX,internettrademark.com
@@ -49080,6 +49088,8 @@ HOST-SUFFIX,ios114.com
 HOST-SUFFIX,ios222.com
 HOST-SUFFIX,ios28.com
 HOST-SUFFIX,ios98.com
+HOST-SUFFIX,iosapps.itunes.apple.com
+HOST-SUFFIX,iosapps.itunes.g.aaplimg.com
 HOST-SUFFIX,iosask.com
 HOST-SUFFIX,ioser.fun
 HOST-SUFFIX,iosfengwo.com
@@ -49557,8 +49567,6 @@ HOST-SUFFIX,it918.com
 HOST-SUFFIX,it985.com
 HOST-SUFFIX,it9g.com
 HOST-SUFFIX,itab.link
-HOST-SUFFIX,itacademy.download.prss.microsoft.com
-HOST-SUFFIX,itacademyuat.download.prss.microsoft.com
 HOST-SUFFIX,itaconicacid.com
 HOST-SUFFIX,itaic.org
 HOST-SUFFIX,itailai.com
@@ -53470,6 +53478,7 @@ HOST-SUFFIX,jssuwei.com
 HOST-SUFFIX,jssyj.com
 HOST-SUFFIX,jssytc.com
 HOST-SUFFIX,jssyyy.net
+HOST-SUFFIX,jstarkan.com
 HOST-SUFFIX,jstcm.com
 HOST-SUFFIX,jstedu.com
 HOST-SUFFIX,jstex.com
@@ -55831,6 +55840,7 @@ HOST-SUFFIX,klmy118114.com
 HOST-SUFFIX,klmymarathon.com
 HOST-SUFFIX,klmyssn.com
 HOST-SUFFIX,klner.com
+HOST-SUFFIX,klook.com
 HOST-SUFFIX,klpbbs.com
 HOST-SUFFIX,klqcb.com
 HOST-SUFFIX,klqy.com
@@ -56026,8 +56036,6 @@ HOST-SUFFIX,kooaoo.com
 HOST-SUFFIX,koobone.com
 HOST-SUFFIX,koocdn.com
 HOST-SUFFIX,kooci.net
-HOST-SUFFIX,koodomobile.ca
-HOST-SUFFIX,koodomobile.com
 HOST-SUFFIX,koofang.com
 HOST-SUFFIX,koofun.com
 HOST-SUFFIX,koogua.com
@@ -57005,6 +57013,7 @@ HOST-SUFFIX,lamoton.com
 HOST-SUFFIX,lampbi.com
 HOST-SUFFIX,lampouomo.com
 HOST-SUFFIX,lamyu.com
+HOST-SUFFIX,lan
 HOST-SUFFIX,lan-bridge.com
 HOST-SUFFIX,lan-lin.com
 HOST-SUFFIX,lan-ning.com
@@ -57528,6 +57537,7 @@ HOST-SUFFIX,lccyy.com
 HOST-SUFFIX,lccz.com
 HOST-SUFFIX,lcdfans.com
 HOST-SUFFIX,lcdhome.net
+HOST-SUFFIX,lcdn-locator.apple.com
 HOST-SUFFIX,lcdtz.com
 HOST-SUFFIX,lcdwiki.com
 HOST-SUFFIX,lcdzsww.com
@@ -58086,7 +58096,6 @@ HOST-SUFFIX,lewenss.com
 HOST-SUFFIX,lewenxsw.com
 HOST-SUFFIX,lewifi.com
 HOST-SUFFIX,lewl88.com
-HOST-SUFFIX,lex.download.prss.microsoft.com
 HOST-SUFFIX,lexar.com
 HOST-SUFFIX,lexed.org
 HOST-SUFFIX,lexiaigame.com
@@ -58101,7 +58110,6 @@ HOST-SUFFIX,lexin.com
 HOST-SUFFIX,lexin001.com
 HOST-SUFFIX,lexinchina.com
 HOST-SUFFIX,lexoncloud.net
-HOST-SUFFIX,lexuat.download.prss.microsoft.com
 HOST-SUFFIX,lexue-cloud.com
 HOST-SUFFIX,lexue.com
 HOST-SUFFIX,lexueying.com
@@ -59566,8 +59574,10 @@ HOST-SUFFIX,lo97.com
 HOST-SUFFIX,loac.cc
 HOST-SUFFIX,loadingbay.com
 HOST-SUFFIX,loansliml.com
+HOST-SUFFIX,local
 HOST-SUFFIX,local-ip.online
 HOST-SUFFIX,local.hk
+HOST-SUFFIX,localdomain
 HOST-SUFFIX,localxcafe.com
 HOST-SUFFIX,locatran.com
 HOST-SUFFIX,locimg.com
@@ -61092,6 +61102,7 @@ HOST-SUFFIX,m1page.com
 HOST-SUFFIX,m1world.com
 HOST-SUFFIX,m1xia.com
 HOST-SUFFIX,m2ez.com
+HOST-SUFFIX,m2m
 HOST-SUFFIX,m2mlib.com
 HOST-SUFFIX,m2mzy.com
 HOST-SUFFIX,m2time.net
@@ -61607,6 +61618,7 @@ HOST-SUFFIX,maoyingaipu.com
 HOST-SUFFIX,maoyouxi.com
 HOST-SUFFIX,maoyt.com
 HOST-SUFFIX,maoyun.com
+HOST-SUFFIX,maoyun.tv
 HOST-SUFFIX,maoyuncloud.com
 HOST-SUFFIX,maozhishi.com
 HOST-SUFFIX,maozhuashow.com
@@ -61895,7 +61907,6 @@ HOST-SUFFIX,mblu.com
 HOST-SUFFIX,mblyun.com
 HOST-SUFFIX,mbo-china.com
 HOST-SUFFIX,mbokee.com
-HOST-SUFFIX,mbs.download.prss.microsoft.com
 HOST-SUFFIX,mbsifu.com
 HOST-SUFFIX,mbti16cc.com
 HOST-SUFFIX,mbtics.com
@@ -62562,6 +62573,7 @@ HOST-SUFFIX,mesonart.com
 HOST-SUFFIX,mesowe.com
 HOST-SUFFIX,mesresearch.com
 HOST-SUFFIX,messecloud.com
+HOST-SUFFIX,mesu.apple.com
 HOST-SUFFIX,meta-stone.com
 HOST-SUFFIX,meta-verse.co
 HOST-SUFFIX,meta-xuantan.com
@@ -64127,9 +64139,6 @@ HOST-SUFFIX,mpdsj.com
 HOST-SUFFIX,mphdx.com
 HOST-SUFFIX,mpiano.com
 HOST-SUFFIX,mpmc-china.com
-HOST-SUFFIX,mpnbenefits.download.prss.microsoft.com
-HOST-SUFFIX,mpnbenefitsrtl.download.prss.microsoft.com
-HOST-SUFFIX,mpnbenefitsrtluat.download.prss.microsoft.com
 HOST-SUFFIX,mpoa.vip
 HOST-SUFFIX,mpopkart.com
 HOST-SUFFIX,mps.live
@@ -64187,6 +64196,7 @@ HOST-SUFFIX,mrts.com
 HOST-SUFFIX,mru-taste.com
 HOST-SUFFIX,mrutaste.com
 HOST-SUFFIX,mrvcdn.com
+HOST-SUFFIX,mrw.so
 HOST-SUFFIX,mrwish.net
 HOST-SUFFIX,mrxiao.net
 HOST-SUFFIX,mrxwlb.com
@@ -64210,7 +64220,6 @@ HOST-SUFFIX,msdnwogaosuni.com
 HOST-SUFFIX,msdnxitong.com
 HOST-SUFFIX,msdpmarathon.com
 HOST-SUFFIX,msdprc.com
-HOST-SUFFIX,msdprod-ad.download.prss.microsoft.com
 HOST-SUFFIX,msfpay.com
 HOST-SUFFIX,msftonlinelab.com
 HOST-SUFFIX,msg.vg
@@ -64242,7 +64251,6 @@ HOST-SUFFIX,msny.cc
 HOST-SUFFIX,msolok.com
 HOST-SUFFIX,mspace.cc
 HOST-SUFFIX,mspharm.com
-HOST-SUFFIX,msproduct.download.prss.microsoft.com
 HOST-SUFFIX,msstatic.com
 HOST-SUFFIX,mssxapp.com
 HOST-SUFFIX,mst-jc.com
@@ -64490,6 +64498,7 @@ HOST-SUFFIX,mv8.net
 HOST-SUFFIX,mvad.com
 HOST-SUFFIX,mvashanghai.org
 HOST-SUFFIX,mvhere.com
+HOST-SUFFIX,mvod.itunes.apple.com
 HOST-SUFFIX,mvorgexv.com
 HOST-SUFFIX,mvote.net
 HOST-SUFFIX,mvpdj.com
@@ -64696,7 +64705,6 @@ HOST-SUFFIX,mydoc.io
 HOST-SUFFIX,mydoc123.com
 HOST-SUFFIX,mydown.com
 HOST-SUFFIX,mydrivers.com
-HOST-SUFFIX,myds.me
 HOST-SUFFIX,mydyt.com
 HOST-SUFFIX,myecer.com
 HOST-SUFFIX,myechannel.com
@@ -64921,7 +64929,6 @@ HOST-SUFFIX,myunke.com
 HOST-SUFFIX,myusmile.online
 HOST-SUFFIX,myviewcloud.com
 HOST-SUFFIX,myvipsalon.com
-HOST-SUFFIX,myvs.download.prss.microsoft.com
 HOST-SUFFIX,myvsoncloud.com
 HOST-SUFFIX,mywakao.com
 HOST-SUFFIX,mywaymeta.com
@@ -67869,8 +67876,6 @@ HOST-SUFFIX,oemhouse.com
 HOST-SUFFIX,oemnew.com
 HOST-SUFFIX,oempromo.com
 HOST-SUFFIX,oemresource.com
-HOST-SUFFIX,oemsoc.download.prss.microsoft.com
-HOST-SUFFIX,oemsocuat.download.prss.microsoft.com
 HOST-SUFFIX,oemxitong.com
 HOST-SUFFIX,oend.net
 HOST-SUFFIX,oeob.net
@@ -67896,9 +67901,8 @@ HOST-SUFFIX,officeaid02.com
 HOST-SUFFIX,officebai.com
 HOST-SUFFIX,officebay.net
 HOST-SUFFIX,officecdn.microsoft.com
+HOST-SUFFIX,officecdnmac.microsoft.com
 HOST-SUFFIX,officectrl.com
-HOST-SUFFIX,officemkt.download.prss.microsoft.com
-HOST-SUFFIX,officemktuat.download.prss.microsoft.com
 HOST-SUFFIX,offices163.com
 HOST-SUFFIX,officese.com
 HOST-SUFFIX,officesoftcn.com
@@ -68042,7 +68046,6 @@ HOST-SUFFIX,okxr.com
 HOST-SUFFIX,okyueche.com
 HOST-SUFFIX,ol-cdn.com
 HOST-SUFFIX,ol-img.com
-HOST-SUFFIX,ol.epicgames.com
 HOST-SUFFIX,olabo.net
 HOST-SUFFIX,olacio.com
 HOST-SUFFIX,olakeji.com
@@ -68213,6 +68216,7 @@ HOST-SUFFIX,online-cmcc.net
 HOST-SUFFIX,online-edu.org
 HOST-SUFFIX,onlinecn.com
 HOST-SUFFIX,onlineding.com
+HOST-SUFFIX,onlinedown.com
 HOST-SUFFIX,onlinedown.net
 HOST-SUFFIX,onlinekr.com
 HOST-SUFFIX,onlinenic.net
@@ -68553,6 +68557,7 @@ HOST-SUFFIX,osbzr.com
 HOST-SUFFIX,osc.cool
 HOST-SUFFIX,oscaches.com
 HOST-SUFFIX,oscarzhoud.com
+HOST-SUFFIX,oscdn.apple.com
 HOST-SUFFIX,oschina.com
 HOST-SUFFIX,oschina.io
 HOST-SUFFIX,oschina.net
@@ -68590,7 +68595,6 @@ HOST-SUFFIX,osportsmedia.com
 HOST-SUFFIX,ospp.com
 HOST-SUFFIX,osr-tech.com
 HOST-SUFFIX,osredm.com
-HOST-SUFFIX,osrelease.download.prss.microsoft.com
 HOST-SUFFIX,oss-cn-beijing-aliyuncs.com
 HOST-SUFFIX,oss.link
 HOST-SUFFIX,osslan.com
@@ -68599,6 +68603,8 @@ HOST-SUFFIX,osvlabs.com
 HOST-SUFFIX,osw3c.com
 HOST-SUFFIX,oswhy.com
 HOST-SUFFIX,osx.cx
+HOST-SUFFIX,osxapps.itunes.apple.com
+HOST-SUFFIX,osxapps.itunes.g.aaplimg.com
 HOST-SUFFIX,osxxy.com
 HOST-SUFFIX,osyunwei.com
 HOST-SUFFIX,otakirispring.org
@@ -70149,6 +70155,7 @@ HOST-SUFFIX,plcloud.com
 HOST-SUFFIX,plctlab.com
 HOST-SUFFIX,plentypolymer.com
 HOST-SUFFIX,plesk-cn.com
+HOST-SUFFIX,plex.direct
 HOST-SUFFIX,plexpt.com
 HOST-SUFFIX,plfrog.com
 HOST-SUFFIX,pljzy.top
@@ -74814,8 +74821,11 @@ HOST-SUFFIX,rouruan.com
 HOST-SUFFIX,roushidongwu.com
 HOST-SUFFIX,rousin.com
 HOST-SUFFIX,route78asia.com
+HOST-SUFFIX,router
 HOST-SUFFIX,router.tw
 HOST-SUFFIX,routerclub.com
+HOST-SUFFIX,routerlogin.com
+HOST-SUFFIX,routerlogin.net
 HOST-SUFFIX,routeryun.com
 HOST-SUFFIX,routewize.com
 HOST-SUFFIX,routuan.com
@@ -74905,7 +74915,6 @@ HOST-SUFFIX,rsjytx.com
 HOST-SUFFIX,rskjx.com
 HOST-SUFFIX,rsl.cc
 HOST-SUFFIX,rslg-china.com
-HOST-SUFFIX,rsm.download.prss.microsoft.com
 HOST-SUFFIX,rsmods.cc
 HOST-SUFFIX,rsmods.net
 HOST-SUFFIX,rsnschina.com
@@ -76091,6 +76100,7 @@ HOST-SUFFIX,scichina.com
 HOST-SUFFIX,scicn.net
 HOST-SUFFIX,sciecure.com
 HOST-SUFFIX,sciedu.org
+HOST-SUFFIX,science.org
 HOST-SUFFIX,sciencecity.net
 HOST-SUFFIX,sciencehr.net
 HOST-SUFFIX,sciencemag.org
@@ -77124,6 +77134,7 @@ HOST-SUFFIX,seuic.com
 HOST-SUFFIX,sevb.com
 HOST-SUFFIX,seven-meters.com
 HOST-SUFFIX,seven7777.eu
+HOST-SUFFIX,sevencdn.com
 HOST-SUFFIX,sevendatas.com
 HOST-SUFFIX,sevenhei.com
 HOST-SUFFIX,sevenseas-china.com
@@ -77624,6 +77635,7 @@ HOST-SUFFIX,shangpuzhan.com
 HOST-SUFFIX,shangquanquan.com
 HOST-SUFFIX,shangque.com
 HOST-SUFFIX,shangrao-marathon.com
+HOST-SUFFIX,shangri-la.com
 HOST-SUFFIX,shangshaban.com
 HOST-SUFFIX,shangshancm.com
 HOST-SUFFIX,shangshang.com
@@ -80781,7 +80793,6 @@ HOST-SUFFIX,softrobottech.com
 HOST-SUFFIX,softscdn.com
 HOST-SUFFIX,softsz.com
 HOST-SUFFIX,softtest.com
-HOST-SUFFIX,software.download.prss.microsoft.com
 HOST-SUFFIX,softwarechn.com
 HOST-SUFFIX,softwarecn.com
 HOST-SUFFIX,softweek.net
@@ -81739,6 +81750,7 @@ HOST-SUFFIX,steampp.net
 HOST-SUFFIX,steamproxy.net
 HOST-SUFFIX,steampy.com
 HOST-SUFFIX,steamrepcn.com
+HOST-SUFFIX,steamserver.net
 HOST-SUFFIX,stec.net
 HOST-SUFFIX,stecn.org
 HOST-SUFFIX,stedu.net
@@ -81809,7 +81821,6 @@ HOST-SUFFIX,stor-helper.com
 HOST-SUFFIX,storcezon.com
 HOST-SUFFIX,store12.com
 HOST-SUFFIX,storeapi.net
-HOST-SUFFIX,storecorefulfillment.download.prss.microsoft.com
 HOST-SUFFIX,storeedge.microsoft.com
 HOST-SUFFIX,storkapp.me
 HOST-SUFFIX,stormorai.com
@@ -81828,6 +81839,7 @@ HOST-SUFFIX,stray-soul.com
 HOST-SUFFIX,streamax.com
 HOST-SUFFIX,streamaxtech.com
 HOST-SUFFIX,streamcomputing.com
+HOST-SUFFIX,streamingaudio.itunes.apple.com
 HOST-SUFFIX,streamlake.com
 HOST-SUFFIX,streamlakeapi.com
 HOST-SUFFIX,streammetal.com
@@ -82393,7 +82405,6 @@ HOST-SUFFIX,suredeliverses.com
 HOST-SUFFIX,surely.cool
 HOST-SUFFIX,surerp.com
 HOST-SUFFIX,surface-microsoftstore.com
-HOST-SUFFIX,surface.downloads.prss.microsoft.com
 HOST-SUFFIX,surfacetreatmentgroup.com
 HOST-SUFFIX,surfcg.com
 HOST-SUFFIX,surge.run
@@ -82526,10 +82537,13 @@ HOST-SUFFIX,swat-js.com
 HOST-SUFFIX,swatou.com
 HOST-SUFFIX,swaywm.com
 HOST-SUFFIX,swbbsc.com
+HOST-SUFFIX,swcdn.apple.com
+HOST-SUFFIX,swcdn.g.aaplimg.com
 HOST-SUFFIX,swceb.com
 HOST-SUFFIX,swchina.org
 HOST-SUFFIX,swckc.com
 HOST-SUFFIX,swdcmg.com
+HOST-SUFFIX,swdist.apple.com
 HOST-SUFFIX,swdyz.com
 HOST-SUFFIX,sweet-data.com
 HOST-SUFFIX,sweetalkos.com
@@ -82948,7 +82962,6 @@ HOST-SUFFIX,synjones.net
 HOST-SUFFIX,synochip.com
 HOST-SUFFIX,synodc.com
 HOST-SUFFIX,synology-cn.com
-HOST-SUFFIX,synology.me
 HOST-SUFFIX,synologyssb.com
 HOST-SUFFIX,syntao.com
 HOST-SUFFIX,synyan.net
@@ -86526,6 +86539,7 @@ HOST-SUFFIX,tnedu.com
 HOST-SUFFIX,tnettms.com
 HOST-SUFFIX,tngcjx.com
 HOST-SUFFIX,tngdigital.com.my
+HOST-SUFFIX,tnkjmec.com
 HOST-SUFFIX,tnodenow.com
 HOST-SUFFIX,tnong.com
 HOST-SUFFIX,tnsou.com
@@ -87058,6 +87072,11 @@ HOST-SUFFIX,tpjwww.com
 HOST-SUFFIX,tpkey.com
 HOST-SUFFIX,tplcd100.com
 HOST-SUFFIX,tplife.com
+HOST-SUFFIX,tplinkap.net
+HOST-SUFFIX,tplinkmodem.net
+HOST-SUFFIX,tplinkplclogin.net
+HOST-SUFFIX,tplinkrepeater.net
+HOST-SUFFIX,tplinkwifi.net
 HOST-SUFFIX,tplogincn.com
 HOST-SUFFIX,tpooo.com
 HOST-SUFFIX,tpoxiaozhan.com
@@ -87121,7 +87140,6 @@ HOST-SUFFIX,traceint.com
 HOST-SUFFIX,tracestour.com
 HOST-SUFFIX,tracevision.tv
 HOST-SUFFIX,tracker.ink
-HOST-SUFFIX,tracking-protection.cdn.mozilla.net
 HOST-SUFFIX,trackingio.com
 HOST-SUFFIX,trackingmore.com
 HOST-SUFFIX,tracup.com
@@ -88290,6 +88308,7 @@ HOST-SUFFIX,u14.com
 HOST-SUFFIX,u17.com
 HOST-SUFFIX,u17i.com
 HOST-SUFFIX,u17t.com
+HOST-SUFFIX,u2.dmhy.org
 HOST-SUFFIX,u21a.com
 HOST-SUFFIX,u22e.com
 HOST-SUFFIX,u2j2ha.com
@@ -88472,6 +88491,7 @@ HOST-SUFFIX,udid.vin
 HOST-SUFFIX,udns.dev
 HOST-SUFFIX,udonmai.com
 HOST-SUFFIX,udows.com
+HOST-SUFFIX,udqqimg.com
 HOST-SUFFIX,udream.com
 HOST-SUFFIX,udrig.com
 HOST-SUFFIX,udsdown.xyz
@@ -88571,6 +88591,7 @@ HOST-SUFFIX,uhuocn.com
 HOST-SUFFIX,uhut.com
 HOST-SUFFIX,uhzcdn.com
 HOST-SUFFIX,ui-lab.com
+HOST-SUFFIX,ui.direct
 HOST-SUFFIX,ui100day.com
 HOST-SUFFIX,ui63.com
 HOST-SUFFIX,uibep.com
@@ -88930,6 +88951,8 @@ HOST-SUFFIX,upchinaproduct.com
 HOST-SUFFIX,upcv.tech
 HOST-SUFFIX,upd.kaspersky.com
 HOST-SUFFIX,update8.com
+HOST-SUFFIX,updates-http.cdn-apple.com
+HOST-SUFFIX,updates.cdn-apple.com
 HOST-SUFFIX,updeals.com
 HOST-SUFFIX,updf.com
 HOST-SUFFIX,updownstream.xyz
@@ -89981,7 +90004,6 @@ HOST-SUFFIX,vlinke.com
 HOST-SUFFIX,vlion.mobi
 HOST-SUFFIX,vlong.tv
 HOST-SUFFIX,vlongbiz.com
-HOST-SUFFIX,vlportal.download.prss.microsoft.com
 HOST-SUFFIX,vlrzgf.sbs
 HOST-SUFFIX,vlss.com
 HOST-SUFFIX,vlssu.com
@@ -90207,7 +90229,6 @@ HOST-SUFFIX,volcwaf.com
 HOST-SUFFIX,volcwaf001.com
 HOST-SUFFIX,voldp.com
 HOST-SUFFIX,voleai.com
-HOST-SUFFIX,volic.download.prss.microsoft.com
 HOST-SUFFIX,volit.com
 HOST-SUFFIX,volkswagen-anhui.com
 HOST-SUFFIX,volkswagen-cea.com
@@ -90333,7 +90354,6 @@ HOST-SUFFIX,vsaol.com
 HOST-SUFFIX,vsbclub.com
 HOST-SUFFIX,vsbuys.com
 HOST-SUFFIX,vscenevideo.com
-HOST-SUFFIX,vscode.download.prss.microsoft.com
 HOST-SUFFIX,vscops.com
 HOST-SUFFIX,vsean.net
 HOST-SUFFIX,vsearch.club
@@ -90460,7 +90480,6 @@ HOST-SUFFIX,vyin.com
 HOST-SUFFIX,vynior.com
 HOST-SUFFIX,vyuan8.com
 HOST-SUFFIX,vyymnahi.com
-HOST-SUFFIX,vz.download.prss.microsoft.com
 HOST-SUFFIX,vzan.cc
 HOST-SUFFIX,vzan.com
 HOST-SUFFIX,vzhang.net
@@ -91255,9 +91274,6 @@ HOST-SUFFIX,wearesellers.com
 HOST-SUFFIX,wearosbox.com
 HOST-SUFFIX,weartrends.com
 HOST-SUFFIX,weasing.com
-HOST-SUFFIX,weather-analytics-events.apple.com
-HOST-SUFFIX,weather-data.apple.com
-HOST-SUFFIX,weather-map.apple.com
 HOST-SUFFIX,weathercn.com
 HOST-SUFFIX,weatherdt.com
 HOST-SUFFIX,weatherol.com
@@ -91318,6 +91334,7 @@ HOST-SUFFIX,webkv.com
 HOST-SUFFIX,webmaster.me
 HOST-SUFFIX,webmulu.com
 HOST-SUFFIX,webnovel.com
+HOST-SUFFIX,webofscience.com
 HOST-SUFFIX,webok.me
 HOST-SUFFIX,webok.net
 HOST-SUFFIX,webond.net
@@ -92741,7 +92758,6 @@ HOST-SUFFIX,wincomn.com
 HOST-SUFFIX,wind.ink
 HOST-SUFFIX,wind.moe
 HOST-SUFFIX,windaka.com
-HOST-SUFFIX,windbg.download.prss.microsoft.com
 HOST-SUFFIX,windcoder.com
 HOST-SUFFIX,windesign.cc
 HOST-SUFFIX,windeyenergy.com
@@ -93145,6 +93161,7 @@ HOST-SUFFIX,wmqt.net
 HOST-SUFFIX,wmqzyyy.com
 HOST-SUFFIX,wmrjkf.com
 HOST-SUFFIX,wms100.com
+HOST-SUFFIX,wmsjsteam.com
 HOST-SUFFIX,wmsjyun.com
 HOST-SUFFIX,wmslz.com
 HOST-SUFFIX,wmsub.com
@@ -95864,6 +95881,7 @@ HOST-SUFFIX,xiaositv.com
 HOST-SUFFIX,xiaot.com
 HOST-SUFFIX,xiaota.com
 HOST-SUFFIX,xiaotangketang.com
+HOST-SUFFIX,xiaote.net
 HOST-SUFFIX,xiaotee.com
 HOST-SUFFIX,xiaotengyouxi.com
 HOST-SUFFIX,xiaotiancai.com
@@ -104664,6 +104682,7 @@ HOST-SUFFIX,zhangzhuo.ltd
 HOST-SUFFIX,zhangzidao.com
 HOST-SUFFIX,zhangzifan.com
 HOST-SUFFIX,zhangziran.com
+HOST-SUFFIX,zhangzs.com
 HOST-SUFFIX,zhanh.com
 HOST-SUFFIX,zhanhi.com
 HOST-SUFFIX,zhanhome.com
@@ -108315,39 +108334,12 @@ HOST-SUFFIX,zzzyy.com
 HOST-SUFFIX,zzzyyy.com
 HOST-SUFFIX,zzzzaaaa.com
 HOST-SUFFIX,zzzzzz.me
-HOST-KEYWORD,amp-api.podcasts.apple.com
-HOST-KEYWORD,anti-ad.net
-HOST-KEYWORD,api-adservices.apple.com
-HOST-KEYWORD,api.smoot.apple.cn
-HOST-KEYWORD,api.smoot.apple.com
-HOST-KEYWORD,aw-s.tripcdn.com
-HOST-KEYWORD,ax1x.com
-HOST-KEYWORD,bfzycdn.com
-HOST-KEYWORD,buy.itunes.apple.com
 HOST-KEYWORD,cnki.net
-HOST-KEYWORD,ctc.qzs.qzone.qq.com
 HOST-KEYWORD,deepdyve
 HOST-KEYWORD,els-cdn
 HOST-KEYWORD,elsevier
-HOST-KEYWORD,ess.apple.com
-HOST-KEYWORD,gsa.apple.com
-HOST-KEYWORD,humb.apple.com
-HOST-KEYWORD,icloud.com
-HOST-KEYWORD,ls.apple.com
-HOST-KEYWORD,o.lencr.org
 HOST-KEYWORD,pkulaw
-HOST-KEYWORD,push.apple.com
 HOST-KEYWORD,readcube
 HOST-KEYWORD,sciencedirect
-HOST-KEYWORD,ssl.apple.com
-HOST-KEYWORD,trip.com
-HOST-KEYWORD,ttcdn-tos.kkimg.cc
-HOST-KEYWORD,vip.ffzy-online
-HOST-KEYWORD,vip.ffzy-play
-HOST-KEYWORD,vip.kuaikan-cdn
-HOST-KEYWORD,vip.lz-cdn
 HOST-KEYWORD,wanfangdata
-HOST-KEYWORD,wb_ad
-HOST-KEYWORD,weather-adge.apple.com
-HOST-KEYWORD,weather-edge.apple.com
 HOST-KEYWORD,westlawchina

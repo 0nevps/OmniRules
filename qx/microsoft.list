@@ -23,6 +23,8 @@ HOST-SUFFIX,21vbluecloud.net
 HOST-SUFFIX,a-msedge.net
 HOST-SUFFIX,aadrm.cn
 HOST-SUFFIX,aadrm.com
+HOST-SUFFIX,acompli.com
+HOST-SUFFIX,acompli.net
 HOST-SUFFIX,adaptivecards.io
 HOST-SUFFIX,aggresmart.com
 HOST-SUFFIX,aka.ms
@@ -37,6 +39,7 @@ HOST-SUFFIX,appserviceenvironment.cn
 HOST-SUFFIX,aria.ms
 HOST-SUFFIX,asp.net
 HOST-SUFFIX,aspnetcdn.com
+HOST-SUFFIX,assets-yammer.com
 HOST-SUFFIX,atom.io
 HOST-SUFFIX,azchcdna.com
 HOST-SUFFIX,azchcdnb.com
@@ -126,6 +129,7 @@ HOST-SUFFIX,azureplanetscale.info
 HOST-SUFFIX,azureplanetscale.net
 HOST-SUFFIX,azureprivatedns.cn
 HOST-SUFFIX,azurerms.cn
+HOST-SUFFIX,azurerms.com
 HOST-SUFFIX,azuresandbox.cn
 HOST-SUFFIX,azureserviceprofiler.com
 HOST-SUFFIX,azuresmartspaces.net
@@ -194,6 +198,7 @@ HOST-SUFFIX,doom.com
 HOST-SUFFIX,dot.net
 HOST-SUFFIX,dynamics.cn
 HOST-SUFFIX,dynamics.com
+HOST-SUFFIX,edgesuite.net
 HOST-SUFFIX,efproject.net
 HOST-SUFFIX,elderscrolls.com
 HOST-SUFFIX,engkoo.com
@@ -271,6 +276,7 @@ HOST-SUFFIX,live.net
 HOST-SUFFIX,livefilestore.com
 HOST-SUFFIX,livingyourambition.com
 HOST-SUFFIX,lync.cn
+HOST-SUFFIX,lync.com
 HOST-SUFFIX,m12.vc
 HOST-SUFFIX,makecode.org
 HOST-SUFFIX,managedmeetingrooms.com
@@ -421,9 +427,11 @@ HOST-SUFFIX,ms-studiosmedia.com
 HOST-SUFFIX,ms365surfaceoffer.com
 HOST-SUFFIX,msads.net
 HOST-SUFFIX,msappproxy.cn
+HOST-SUFFIX,msappproxy.net
 HOST-SUFFIX,msauth.cn
 HOST-SUFFIX,msauth.net
 HOST-SUFFIX,msauthimages.cn
+HOST-SUFFIX,msauthimages.net
 HOST-SUFFIX,mschallenge2018.com
 HOST-SUFFIX,mschcdn.com
 HOST-SUFFIX,msdn.com
@@ -438,6 +446,7 @@ HOST-SUFFIX,msftauthimages.net
 HOST-SUFFIX,msftcloudes.cn
 HOST-SUFFIX,msftconnecttest.com
 HOST-SUFFIX,msfteducation.ca
+HOST-SUFFIX,msftidentity.com
 HOST-SUFFIX,msftncsi.com
 HOST-SUFFIX,msftnet.org
 HOST-SUFFIX,msftstatic.com
@@ -461,6 +470,7 @@ HOST-SUFFIX,mspairlift.com
 HOST-SUFFIX,mspil.cn
 HOST-SUFFIX,msra.cn
 HOST-SUFFIX,msropendata.com
+HOST-SUFFIX,mstea.ms
 HOST-SUFFIX,msturing.org
 HOST-SUFFIX,msudalosti.com
 HOST-SUFFIX,msunlimitedcloudsummit.com
@@ -479,6 +489,7 @@ HOST-SUFFIX,o365files.cn
 HOST-SUFFIX,o365weve-dev.com
 HOST-SUFFIX,o365weve-ppe.com
 HOST-SUFFIX,o365weve.com
+HOST-SUFFIX,oaspapps.com
 HOST-SUFFIX,octocaptcha.com
 HOST-SUFFIX,office
 HOST-SUFFIX,office.com
@@ -489,7 +500,9 @@ HOST-SUFFIX,office365.com
 HOST-SUFFIX,office365love.com
 HOST-SUFFIX,office365tw.com
 HOST-SUFFIX,officeplus.cn
+HOST-SUFFIX,officeppe.net
 HOST-SUFFIX,officewebapps.cn
+HOST-SUFFIX,omniroot.com
 HOST-SUFFIX,onedrive.co
 HOST-SUFFIX,onedrive.co.uk
 HOST-SUFFIX,onedrive.com
@@ -507,8 +520,10 @@ HOST-SUFFIX,orithegame.com
 HOST-SUFFIX,outingsapp.com
 HOST-SUFFIX,outlook.cn
 HOST-SUFFIX,outlook.com
+HOST-SUFFIX,outlookmobile.com
 HOST-SUFFIX,passport.net
 HOST-SUFFIX,pbiwebcontent.cn
+HOST-SUFFIX,phonefactor.net
 HOST-SUFFIX,pixapp.net
 HOST-SUFFIX,playfab.com
 HOST-SUFFIX,playfabapi.com
@@ -523,6 +538,7 @@ HOST-SUFFIX,powerbi.com
 HOST-SUFFIX,powershellgallery.com
 HOST-SUFFIX,projectmurphy.net
 HOST-SUFFIX,projectsangam.com
+HOST-SUFFIX,public-trust.com
 HOST-SUFFIX,pwabuilder.com
 HOST-SUFFIX,pxt.io
 HOST-SUFFIX,reactorms.com.cn
@@ -550,6 +566,7 @@ HOST-SUFFIX,skype.net
 HOST-SUFFIX,skypeassets.com
 HOST-SUFFIX,skypeassets.net
 HOST-SUFFIX,skypedata.akadns.net
+HOST-SUFFIX,skypeforbusiness.com
 HOST-SUFFIX,sovcloud-mx.cn
 HOST-SUFFIX,sovcloud-static.cn
 HOST-SUFFIX,sovcloud-usercontent.cn
@@ -563,6 +580,7 @@ HOST-SUFFIX,successwithteams.com
 HOST-SUFFIX,surface.com
 HOST-SUFFIX,svc.ms
 HOST-SUFFIX,sway-cdn.com
+HOST-SUFFIX,sway-extensions.com
 HOST-SUFFIX,sway.com
 HOST-SUFFIX,sysinternals.com
 HOST-SUFFIX,t-msedge.net
@@ -579,6 +597,7 @@ HOST-SUFFIX,trustcenter.cn
 HOST-SUFFIX,tryfunctions.com
 HOST-SUFFIX,unlocklimitlesslearning.com
 HOST-SUFFIX,userpxt.io
+HOST-SUFFIX,uservoice.com
 HOST-SUFFIX,uwpcommunitytoolkit.com
 HOST-SUFFIX,vfsforgit.com
 HOST-SUFFIX,vfsforgit.org
@@ -619,6 +638,7 @@ HOST-SUFFIX,windowssearch.com
 HOST-SUFFIX,windowsupdate.com
 HOST-SUFFIX,winhec.com
 HOST-SUFFIX,winhec.net
+HOST-SUFFIX,wunderlist.com
 HOST-SUFFIX,xamarin.com
 HOST-SUFFIX,xbox
 HOST-SUFFIX,xbox.co
@@ -642,3 +662,7 @@ HOST-SUFFIX,xboxservices.com
 HOST-SUFFIX,xboxstudios.com
 HOST-SUFFIX,xbx.lv
 HOST-SUFFIX,yammer.com
+HOST-SUFFIX,yammerusercontent.com
+HOST-KEYWORD,1drv
+HOST-KEYWORD,hotmail
+HOST-KEYWORD,microsoft

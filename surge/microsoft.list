@@ -23,6 +23,8 @@ DOMAIN-SUFFIX,21vbluecloud.net
 DOMAIN-SUFFIX,a-msedge.net
 DOMAIN-SUFFIX,aadrm.cn
 DOMAIN-SUFFIX,aadrm.com
+DOMAIN-SUFFIX,acompli.com
+DOMAIN-SUFFIX,acompli.net
 DOMAIN-SUFFIX,adaptivecards.io
 DOMAIN-SUFFIX,aggresmart.com
 DOMAIN-SUFFIX,aka.ms
@@ -37,6 +39,7 @@ DOMAIN-SUFFIX,appserviceenvironment.cn
 DOMAIN-SUFFIX,aria.ms
 DOMAIN-SUFFIX,asp.net
 DOMAIN-SUFFIX,aspnetcdn.com
+DOMAIN-SUFFIX,assets-yammer.com
 DOMAIN-SUFFIX,atom.io
 DOMAIN-SUFFIX,azchcdna.com
 DOMAIN-SUFFIX,azchcdnb.com
@@ -126,6 +129,7 @@ DOMAIN-SUFFIX,azureplanetscale.info
 DOMAIN-SUFFIX,azureplanetscale.net
 DOMAIN-SUFFIX,azureprivatedns.cn
 DOMAIN-SUFFIX,azurerms.cn
+DOMAIN-SUFFIX,azurerms.com
 DOMAIN-SUFFIX,azuresandbox.cn
 DOMAIN-SUFFIX,azureserviceprofiler.com
 DOMAIN-SUFFIX,azuresmartspaces.net
@@ -194,6 +198,7 @@ DOMAIN-SUFFIX,doom.com
 DOMAIN-SUFFIX,dot.net
 DOMAIN-SUFFIX,dynamics.cn
 DOMAIN-SUFFIX,dynamics.com
+DOMAIN-SUFFIX,edgesuite.net
 DOMAIN-SUFFIX,efproject.net
 DOMAIN-SUFFIX,elderscrolls.com
 DOMAIN-SUFFIX,engkoo.com
@@ -271,6 +276,7 @@ DOMAIN-SUFFIX,live.net
 DOMAIN-SUFFIX,livefilestore.com
 DOMAIN-SUFFIX,livingyourambition.com
 DOMAIN-SUFFIX,lync.cn
+DOMAIN-SUFFIX,lync.com
 DOMAIN-SUFFIX,m12.vc
 DOMAIN-SUFFIX,makecode.org
 DOMAIN-SUFFIX,managedmeetingrooms.com
@@ -421,9 +427,11 @@ DOMAIN-SUFFIX,ms-studiosmedia.com
 DOMAIN-SUFFIX,ms365surfaceoffer.com
 DOMAIN-SUFFIX,msads.net
 DOMAIN-SUFFIX,msappproxy.cn
+DOMAIN-SUFFIX,msappproxy.net
 DOMAIN-SUFFIX,msauth.cn
 DOMAIN-SUFFIX,msauth.net
 DOMAIN-SUFFIX,msauthimages.cn
+DOMAIN-SUFFIX,msauthimages.net
 DOMAIN-SUFFIX,mschallenge2018.com
 DOMAIN-SUFFIX,mschcdn.com
 DOMAIN-SUFFIX,msdn.com
@@ -438,6 +446,7 @@ DOMAIN-SUFFIX,msftauthimages.net
 DOMAIN-SUFFIX,msftcloudes.cn
 DOMAIN-SUFFIX,msftconnecttest.com
 DOMAIN-SUFFIX,msfteducation.ca
+DOMAIN-SUFFIX,msftidentity.com
 DOMAIN-SUFFIX,msftncsi.com
 DOMAIN-SUFFIX,msftnet.org
 DOMAIN-SUFFIX,msftstatic.com
@@ -461,6 +470,7 @@ DOMAIN-SUFFIX,mspairlift.com
 DOMAIN-SUFFIX,mspil.cn
 DOMAIN-SUFFIX,msra.cn
 DOMAIN-SUFFIX,msropendata.com
+DOMAIN-SUFFIX,mstea.ms
 DOMAIN-SUFFIX,msturing.org
 DOMAIN-SUFFIX,msudalosti.com
 DOMAIN-SUFFIX,msunlimitedcloudsummit.com
@@ -479,6 +489,7 @@ DOMAIN-SUFFIX,o365files.cn
 DOMAIN-SUFFIX,o365weve-dev.com
 DOMAIN-SUFFIX,o365weve-ppe.com
 DOMAIN-SUFFIX,o365weve.com
+DOMAIN-SUFFIX,oaspapps.com
 DOMAIN-SUFFIX,octocaptcha.com
 DOMAIN-SUFFIX,office
 DOMAIN-SUFFIX,office.com
@@ -489,7 +500,9 @@ DOMAIN-SUFFIX,office365.com
 DOMAIN-SUFFIX,office365love.com
 DOMAIN-SUFFIX,office365tw.com
 DOMAIN-SUFFIX,officeplus.cn
+DOMAIN-SUFFIX,officeppe.net
 DOMAIN-SUFFIX,officewebapps.cn
+DOMAIN-SUFFIX,omniroot.com
 DOMAIN-SUFFIX,onedrive.co
 DOMAIN-SUFFIX,onedrive.co.uk
 DOMAIN-SUFFIX,onedrive.com
@@ -507,8 +520,10 @@ DOMAIN-SUFFIX,orithegame.com
 DOMAIN-SUFFIX,outingsapp.com
 DOMAIN-SUFFIX,outlook.cn
 DOMAIN-SUFFIX,outlook.com
+DOMAIN-SUFFIX,outlookmobile.com
 DOMAIN-SUFFIX,passport.net
 DOMAIN-SUFFIX,pbiwebcontent.cn
+DOMAIN-SUFFIX,phonefactor.net
 DOMAIN-SUFFIX,pixapp.net
 DOMAIN-SUFFIX,playfab.com
 DOMAIN-SUFFIX,playfabapi.com
@@ -523,6 +538,7 @@ DOMAIN-SUFFIX,powerbi.com
 DOMAIN-SUFFIX,powershellgallery.com
 DOMAIN-SUFFIX,projectmurphy.net
 DOMAIN-SUFFIX,projectsangam.com
+DOMAIN-SUFFIX,public-trust.com
 DOMAIN-SUFFIX,pwabuilder.com
 DOMAIN-SUFFIX,pxt.io
 DOMAIN-SUFFIX,reactorms.com.cn
@@ -550,6 +566,7 @@ DOMAIN-SUFFIX,skype.net
 DOMAIN-SUFFIX,skypeassets.com
 DOMAIN-SUFFIX,skypeassets.net
 DOMAIN-SUFFIX,skypedata.akadns.net
+DOMAIN-SUFFIX,skypeforbusiness.com
 DOMAIN-SUFFIX,sovcloud-mx.cn
 DOMAIN-SUFFIX,sovcloud-static.cn
 DOMAIN-SUFFIX,sovcloud-usercontent.cn
@@ -563,6 +580,7 @@ DOMAIN-SUFFIX,successwithteams.com
 DOMAIN-SUFFIX,surface.com
 DOMAIN-SUFFIX,svc.ms
 DOMAIN-SUFFIX,sway-cdn.com
+DOMAIN-SUFFIX,sway-extensions.com
 DOMAIN-SUFFIX,sway.com
 DOMAIN-SUFFIX,sysinternals.com
 DOMAIN-SUFFIX,t-msedge.net
@@ -579,6 +597,7 @@ DOMAIN-SUFFIX,trustcenter.cn
 DOMAIN-SUFFIX,tryfunctions.com
 DOMAIN-SUFFIX,unlocklimitlesslearning.com
 DOMAIN-SUFFIX,userpxt.io
+DOMAIN-SUFFIX,uservoice.com
 DOMAIN-SUFFIX,uwpcommunitytoolkit.com
 DOMAIN-SUFFIX,vfsforgit.com
 DOMAIN-SUFFIX,vfsforgit.org
@@ -619,6 +638,7 @@ DOMAIN-SUFFIX,windowssearch.com
 DOMAIN-SUFFIX,windowsupdate.com
 DOMAIN-SUFFIX,winhec.com
 DOMAIN-SUFFIX,winhec.net
+DOMAIN-SUFFIX,wunderlist.com
 DOMAIN-SUFFIX,xamarin.com
 DOMAIN-SUFFIX,xbox
 DOMAIN-SUFFIX,xbox.co
@@ -642,3 +662,7 @@ DOMAIN-SUFFIX,xboxservices.com
 DOMAIN-SUFFIX,xboxstudios.com
 DOMAIN-SUFFIX,xbx.lv
 DOMAIN-SUFFIX,yammer.com
+DOMAIN-SUFFIX,yammerusercontent.com
+DOMAIN-KEYWORD,1drv
+DOMAIN-KEYWORD,hotmail
+DOMAIN-KEYWORD,microsoft
