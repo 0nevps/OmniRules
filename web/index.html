@@ -964,7 +964,7 @@
         client: localStorage.getItem("rh_client") || "mihomo",
         mihomoMode: localStorage.getItem("rh_mihomo_mode") || "mrs", // mrs | list
         singboxMode: localStorage.getItem("rh_singbox_mode") || "srs", // srs | json
-        mirror: localStorage.getItem("rh_mirror") || "raw",
+        mirror: localStorage.getItem("rh_mirror") || (window.location.protocol.startsWith("http") ? "origin" : "raw"),
         customPrefix: localStorage.getItem("rh_custom_prefix") || "",
         group: "All",
         searchMode: "filter", // filter | lookup

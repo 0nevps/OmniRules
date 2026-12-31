@@ -142,6 +142,7 @@ jobs:
             --branch ruleset
 
       - name: Publish to ruleset branch (only when rules changed)
+        id: publish
         if: github.event_name != 'pull_request'
         run: |
           set -euo pipefail
@@ -172,12 +173,29 @@ jobs:
           git add -A
 
           if [ "$IS_NEW_BRANCH" = "false" ]; then
-            if git diff --cached --quiet -- surge loon egern qx mihomo singbox shadowrocket index.html; then
+            if git diff --cached --quiet -- surge loon egern qx mihomo singbox shadowrocket index.html _headers; then
               echo "No rule or web UI changes detected; skipping commit."
+              echo "changed=false" >> "$GITHUB_OUTPUT"
               exit 0
             fi
           fi
 
-          DIFF_SUMMARY=$(git diff --cached --shortstat -- surge loon egern qx mihomo singbox shadowrocket index.html || true)
+          DIFF_SUMMARY=$(git diff --cached --shortstat -- surge loon egern qx mihomo singbox shadowrocket index.html _headers || true)
           git commit -m "chore(ruleset): update compiled rulesets" -m "${DIFF_SUMMARY}"
           git push origin ruleset
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Deploy to Cloudflare Pages
+        if: github.event_name != 'pull_request' && steps.publish.outputs.changed == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "${CLOUDFLARE_API_TOKEN:-}" ] || [ -z "${CLOUDFLARE_ACCOUNT_ID:-}" ]; then
+            echo "CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID not configured; skipping direct Pages deploy."
+            exit 0
+          fi
+          npx --yes wrangler pages deploy dist \
+            --project-name="${{ vars.CF_PAGES_PROJECT || 'myruleset' }}" \
+            --branch=ruleset \
+            --commit-dirty=true

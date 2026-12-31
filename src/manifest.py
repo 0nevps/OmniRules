@@ -152,10 +152,16 @@ def write_ruleset_readme(
 
 
 def write_web_ui(out_dir: Path, base_dir: Path) -> Path | None:
-    """Copy static web/index.html explorer into out_dir/index.html if present."""
-    src_html = base_dir / "web" / "index.html"
+    """Copy static web/index.html explorer (and optional _headers) into out_dir."""
+    web_dir = base_dir / "web"
+    src_html = web_dir / "index.html"
     if not src_html.is_file():
         return None
     dest = out_dir / "index.html"
     dest.write_bytes(src_html.read_bytes())
+
+    src_headers = web_dir / "_headers"
+    if src_headers.is_file():
+        (out_dir / "_headers").write_bytes(src_headers.read_bytes())
+
     return dest

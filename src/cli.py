@@ -322,7 +322,7 @@ def cmd_diff(args: argparse.Namespace) -> int:
     changes: list[dict[str, object]] = []
 
     for rel in all_keys:
-        if rel in ("README.md", "manifest.json", "index.html"):
+        if rel in ("README.md", "manifest.json", "index.html", "_headers"):
             continue
         old_p = old_files.get(rel)
         new_p = new_files.get(rel)
