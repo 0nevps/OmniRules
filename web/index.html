@@ -789,7 +789,7 @@
         </div>
       </div>
       <div class="topbar-actions">
-        <a class="pill-link" href="./manifest.json" target="_blank" rel="noopener">
+        <a id="manifestLink" class="pill-link" href="https://raw.githubusercontent.com/0nevps/OmniRules/ruleset/manifest.json" target="_blank" rel="noopener">
           manifest.json
         </a>
         <button id="themeToggle" class="icon-btn" type="button" title="Toggle light/dark theme">
@@ -825,7 +825,6 @@
           <select id="mirrorSelect" title="Subscription URL base">
             <option value="raw">GitHub Raw</option>
             <option value="jsdelivr">jsDelivr CDN</option>
-            <option value="origin">Same Origin (this host)</option>
             <option value="custom">Custom URL Prefix</option>
           </select>
           <input
@@ -940,6 +939,10 @@
 
   <script>
     (() => {
+      const DEFAULT_REPO = "0nevps/OmniRules";
+      const DEFAULT_BRANCH = "ruleset";
+      const REMOTE_RAW_BASE = `https://raw.githubusercontent.com/${DEFAULT_REPO}/${DEFAULT_BRANCH}`;
+
       const CLIENTS = [
         { id: "mihomo", label: "Mihomo" },
         { id: "singbox", label: "sing-box" },
@@ -957,13 +960,15 @@
 
       const LARGE_RULESETS = new Set(["cn_domain", "direct", "proxy"]);
 
+      const savedMirror = localStorage.getItem("or_mirror");
       const state = {
         manifest: null,
+        dataBaseUrl: REMOTE_RAW_BASE,
         orderedNames: [],
         client: localStorage.getItem("rh_client") || "mihomo",
         mihomoMode: localStorage.getItem("rh_mihomo_mode") || "mrs", // mrs | list
         singboxMode: localStorage.getItem("rh_singbox_mode") || "srs", // srs | json
-        mirror: localStorage.getItem("or_mirror") || "raw",
+        mirror: ["raw", "jsdelivr", "custom"].includes(savedMirror) ? savedMirror : "raw",
         customPrefix: localStorage.getItem("rh_custom_prefix") || "",
         group: "All",
         searchMode: "filter", // filter | lookup
@@ -1044,13 +1049,10 @@
       }
 
       function getBaseUrl() {
-        const repo = state.manifest?.repo || "<USER>/<REPO>";
-        const branch = state.manifest?.branch || "ruleset";
+        const repo = state.manifest?.repo || DEFAULT_REPO;
+        const branch = state.manifest?.branch || DEFAULT_BRANCH;
         if (state.mirror === "jsdelivr") {
           return `https://cdn.jsdelivr.net/gh/${repo}@${branch}`;
-        }
-        if (state.mirror === "origin") {
-          return new URL("./", window.location.href).href.replace(/\/$/, "");
         }
         if (state.mirror === "custom") {
           const p = (state.customPrefix || "").trim().replace(/\/+$/, "");
@@ -1402,7 +1404,7 @@
 
       async function fetchRuleFile(relPath) {
         if (state.textCache.has(relPath)) return state.textCache.get(relPath);
-        const res = await fetch(`./${relPath}`);
+        const res = await fetch(`${state.dataBaseUrl}/${relPath}`);
         if (!res.ok) throw new Error(`HTTP ${res.status} loading ${relPath}`);
         const text = await res.text();
         state.textCache.set(relPath, text);
@@ -1493,7 +1495,9 @@
         $("previewTitle").textContent = relPath;
         $("previewCode").textContent = "Loading...";
         $("previewFilter").value = state.lookupQuery || "";
-        $("previewDownloadLink").href = `./${relPath}`;
+        $("previewDownloadLink").href = buildUrl(relPath);
+        $("previewDownloadLink").setAttribute("target", "_blank");
+        $("previewDownloadLink").setAttribute("rel", "noopener");
         $("previewDownloadLink").setAttribute("download", relPath.split("/").pop());
         $("previewModal").classList.add("open");
 
@@ -1737,13 +1741,33 @@
         });
       }
 
+      async function loadManifest() {
+        const isLocal = ["localhost", "127.0.0.1", ""].includes(window.location.hostname);
+        if (isLocal) {
+          try {
+            const localRes = await fetch("./manifest.json");
+            if (localRes.ok) {
+              state.dataBaseUrl = ".";
+              $("manifestLink").href = "./manifest.json";
+              return await localRes.json();
+            }
+          } catch {
+            // Fall back to remote GitHub Raw
+          }
+        }
+        state.dataBaseUrl = REMOTE_RAW_BASE;
+        const remoteUrl = `${REMOTE_RAW_BASE}/manifest.json`;
+        $("manifestLink").href = remoteUrl;
+        const res = await fetch(remoteUrl);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return await res.json();
+      }
+
       async function boot() {
         initTheme();
         bindEvents();
         try {
-          const res = await fetch("./manifest.json");
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          const data = await res.json();
+          const data = await loadManifest();
           state.manifest = data;
           const allNames = Object.keys(data.rulesets || {});
           const explicitOrder = Array.isArray(data.order)

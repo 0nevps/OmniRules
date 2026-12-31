@@ -173,19 +173,19 @@ jobs:
           git add -A
 
           if [ "$IS_NEW_BRANCH" = "false" ]; then
-            if git diff --cached --quiet -- surge loon egern qx mihomo singbox shadowrocket index.html _headers; then
+            if git diff --cached --quiet -- surge loon egern qx mihomo singbox shadowrocket index.html; then
               echo "No rule or web UI changes detected; skipping commit."
               echo "changed=false" >> "$GITHUB_OUTPUT"
               exit 0
             fi
           fi
 
-          DIFF_SUMMARY=$(git diff --cached --shortstat -- surge loon egern qx mihomo singbox shadowrocket index.html _headers || true)
+          DIFF_SUMMARY=$(git diff --cached --shortstat -- surge loon egern qx mihomo singbox shadowrocket index.html || true)
           git commit -m "chore(ruleset): update compiled rulesets" -m "${DIFF_SUMMARY}"
           git push origin ruleset
           echo "changed=true" >> "$GITHUB_OUTPUT"
 
-      - name: Deploy to Cloudflare Workers Static Assets
+      - name: Deploy Web UI (index.html only) to Cloudflare Workers
         if: github.event_name != 'pull_request' && steps.publish.outputs.changed == 'true'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -196,6 +196,6 @@ jobs:
             exit 0
           fi
           npx --yes wrangler deploy \
-            --assets dist \
+            --assets web \
             --name "${{ vars.CF_WORKER_NAME || 'omnirules' }}" \
             --compatibility-date 2026-12-31
