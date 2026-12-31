@@ -185,17 +185,17 @@ jobs:
           git push origin ruleset
           echo "changed=true" >> "$GITHUB_OUTPUT"
 
-      - name: Deploy to Cloudflare Pages
+      - name: Deploy to Cloudflare Workers Static Assets
         if: github.event_name != 'pull_request' && steps.publish.outputs.changed == 'true'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           if [ -z "${CLOUDFLARE_API_TOKEN:-}" ] || [ -z "${CLOUDFLARE_ACCOUNT_ID:-}" ]; then
-            echo "CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID not configured; skipping direct Pages deploy."
+            echo "CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID not configured; skipping Cloudflare deploy."
             exit 0
           fi
-          npx --yes wrangler pages deploy dist \
-            --project-name="${{ vars.CF_PAGES_PROJECT || 'myruleset' }}" \
-            --branch=ruleset \
-            --commit-dirty=true
+          npx --yes wrangler deploy \
+            --assets dist \
+            --name "${{ vars.CF_WORKER_NAME || 'myruleset' }}" \
+            --compatibility-date 2026-12-31
