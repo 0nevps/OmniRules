@@ -1,4 +1,0 @@
-# 广告拦截误杀白名单（从 ads 规则集中剔除）
-# 示例：
-#   VALUE,example.com
-#   DOMAIN-SUFFIX,metrics.needed-site.com

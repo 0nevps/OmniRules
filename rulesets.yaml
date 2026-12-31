@@ -6,28 +6,7 @@ defaults:
 
 rulesets:
   # ============================================================================
-  # 1. 个人最高优先级自定义（Custom）
-  # ============================================================================
-  direct:
-    group: "Custom"
-    description: "Personal high-priority direct rules"
-    min_rules: 1
-    sources: []
-    include:
-      files:
-        - custom/direct_include.list
-
-  proxy:
-    group: "Custom"
-    description: "Personal high-priority proxy rules"
-    min_rules: 1
-    sources: []
-    include:
-      files:
-        - custom/proxy_include.list
-
-  # ============================================================================
-  # 2. 广告、隐私追踪与劫持拦截（Reject）
+  # 1. 广告、隐私追踪与劫持拦截（Reject）
   # ============================================================================
   ads:
     group: "Reject"
@@ -36,12 +15,6 @@ rulesets:
     sources:
       - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ads-all.list
         format: domain-list
-    exclude:
-      files:
-        - custom/ads_exclude.list
-    include:
-      files:
-        - custom/ads_include.list
 
   httpdns:
     group: "Reject"
@@ -54,7 +27,7 @@ rulesets:
         format: classical
 
   # ============================================================================
-  # 3. AI 服务（细粒度独立 + 全量聚合）
+  # 2. AI 服务（细粒度独立 + 全量聚合）
   # ============================================================================
   openai:
     group: "AI"
@@ -88,14 +61,17 @@ rulesets:
 
   copilot:
     group: "AI"
-    description: "AI Coding (GitHub Copilot, Cursor, Windsurf, Codeium, etc.)"
+    description: "AI Coding (GitHub Copilot, Cursor, Windsurf)"
     min_rules: 20
     sources:
+      - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/github-copilot.list
+        format: domain-list
+      - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cursor.list
+        format: domain-list
+      - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/windsurf.list
+        format: domain-list
       - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Copilot/Copilot.list
         format: classical
-    include:
-      files:
-        - custom/copilot_include.list
 
   ai:
     group: "AI"
@@ -116,18 +92,17 @@ rulesets:
         format: domain-list
       - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Gemini/Gemini.list
         format: classical
+      - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/github-copilot.list
+        format: domain-list
+      - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cursor.list
+        format: domain-list
+      - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/windsurf.list
+        format: domain-list
       - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Copilot/Copilot.list
         format: classical
-    exclude:
-      files:
-        - custom/ai_exclude.list
-    include:
-      files:
-        - custom/ai_include.list
-        - custom/copilot_include.list
 
   # ============================================================================
-  # 4. 加密货币与 Web3（细粒度头部交易所 + 全量聚合，便于避开风控地区节点）
+  # 3. 加密货币与 Web3（细粒度头部交易所 + 全量聚合）
   # ============================================================================
   binance:
     group: "Crypto"
@@ -172,15 +147,9 @@ rulesets:
         format: domain-list
       - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/bybit.list
         format: domain-list
-    exclude:
-      files:
-        - custom/crypto_exclude.list
-    include:
-      files:
-        - custom/crypto_include.list
 
   # ============================================================================
-  # 5. 流媒体（细粒度独立 + 海外流媒体聚合）
+  # 4. 流媒体（细粒度独立 + 海外流媒体聚合）
   # ============================================================================
   youtube:
     group: "Streaming"
@@ -261,7 +230,7 @@ rulesets:
         format: domain-list
 
   # ============================================================================
-  # 6. 社交与即时通讯（细粒度独立 + 聚合）
+  # 5. 社交与即时通讯（细粒度独立 + 聚合）
   # ============================================================================
   telegram:
     group: "Social"
@@ -314,7 +283,7 @@ rulesets:
         format: domain-list
 
   # ============================================================================
-  # 7. 开发者服务（细粒度独立 + 聚合）
+  # 6. 开发者服务（细粒度独立 + 聚合）
   # ============================================================================
   github:
     group: "Dev"
@@ -335,7 +304,7 @@ rulesets:
         format: domain-list
 
   # ============================================================================
-  # 8. 科技大厂与系统生态（Tech）
+  # 7. 科技大厂与系统生态（Tech）
   # ============================================================================
   apple_cn:
     group: "Tech"
@@ -370,7 +339,30 @@ rulesets:
         format: domain-list
 
   # ============================================================================
-  # 9. 局域网与国内直连兜底（Direct & LAN）
+  # 8. 通用海外代理（Proxy）
+  # ============================================================================
+  gfw:
+    group: "Proxy"
+    description: "Curated GFW-blocked domains (lightweight blacklist proxy)"
+    min_rules: 3000
+    sources:
+      - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/gfw.list
+        format: domain-list
+
+  proxy:
+    group: "Proxy"
+    description: "Comprehensive non-CN proxy rules (geolocation-!cn + GFW + Proxy_All)"
+    min_rules: 20000
+    sources:
+      - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/geolocation-!cn.list
+        format: domain-list
+      - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/gfw.list
+        format: domain-list
+      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Proxy/Proxy_All.list
+        format: classical
+
+  # ============================================================================
+  # 9. 局域网与国内直连（Direct & LAN）
   # ============================================================================
   lan:
     group: "Direct & LAN"
@@ -382,9 +374,19 @@ rulesets:
       - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/private.list
         format: ipcidr-list
 
+  direct:
+    group: "Direct & LAN"
+    description: "Comprehensive direct rules (Mainland China domains + upstream direct CDN/update fixes)"
+    min_rules: 10000
+    sources:
+      - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cn.list
+        format: domain-list
+      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Direct/Direct.list
+        format: classical
+
   cn_domain:
     group: "Direct & LAN"
-    description: "Mainland China domains (DIRECT)"
+    description: "Mainland China domains (pure geosite/cn, DIRECT)"
     min_rules: 10000
     sources:
       - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cn.list

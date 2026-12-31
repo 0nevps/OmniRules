@@ -1,5 +1,0 @@
-# 本地剔除的 AI 规则
-# 支持：
-#   精确剔除：DOMAIN-SUFFIX,example.com
-#   按值通配：VALUE,example.com
-#   正则剔除：regex:^DOMAIN-KEYWORD,.*tracking.*

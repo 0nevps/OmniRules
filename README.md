@@ -1,6 +1,6 @@
 # Ruleset Hub (`MyRuleset`)
 
-A declarative multi-client proxy ruleset builder with a single source of truth on `main`. It fetches and merges upstream community lists, applies local overrides (include / exclude / regex / domain & CIDR collapsing / circuit-breaker protection), and automatically publishes compiled artifacts via GitHub Actions to an isolated `ruleset` branch for **7 proxy clients**:
+A declarative multi-client proxy ruleset builder synced 100% from trusted upstream community sources on `main`. It fetches, merges, deduplicates, collapses domains & CIDRs, runs circuit-breaker checks, and automatically publishes compiled artifacts via GitHub Actions to an isolated `ruleset` branch for **7 proxy clients**:
 
 - **Mihomo** (`.list`, `*_domain.mrs`, `*_ip.mrs`, `*_extra.list`)
 - **sing-box** (`.json` v2 headless source + compiled `.srs` binary)
@@ -16,17 +16,16 @@ When configuring your proxy client, place rules from **top to bottom** in the fo
 
 | Priority | Group | Rulesets | Recommended Policy |
 | :---: | :--- | :--- | :--- |
-| 1 | **Custom** | `direct` | `DIRECT` (highest-priority personal direct rules) |
-| 2 | **Reject** | `ads`, `httpdns` | `REJECT` (ad blocking, trackers & HTTPDNS blocking) |
-| 3 | **Custom** | `proxy` | `PROXY` (highest-priority personal proxy rules) |
-| 4 | **AI** | `openai`, `claude`, `gemini`, `copilot` (or aggregated `ai`) | Dedicated AI node (e.g., US / SG) |
-| 5 | **Crypto** | `binance`, `okx`, `bybit` (or aggregated `crypto`) | Compliant non-restricted region node (e.g., JP / TW) |
-| 6 | **Streaming** | `youtube`, `netflix`, `disney`, `tiktok`, `spotify`, `bilibili` (or aggregated `streaming`) | Media unlock nodes (`bilibili` direct or HK/TW) |
-| 7 | **Social** | `telegram`, `twitter`, `discord` (or aggregated `social`) | Proxy node (stable low-latency node for Telegram) |
-| 8 | **Dev** | `github` (or aggregated `dev`) | Proxy node |
-| 9 | **Tech** | `apple_cn` → `apple`, `google`, `microsoft` | `DIRECT` for `apple_cn`; route others as needed |
-| 10 | **Direct & LAN** | `lan` → `cn_domain` → `cn_ip` | `DIRECT` (private networks & Mainland China) |
-| 11 | **Fallback** | `MATCH` / `FINAL` | `PROXY` |
+| 1 | **Reject** | `ads`, `httpdns` | `REJECT` (ad blocking, trackers & HTTPDNS blocking) |
+| 2 | **AI** | `openai`, `claude`, `gemini`, `copilot` (or aggregated `ai`) | Dedicated AI node (e.g., US / SG) |
+| 3 | **Crypto** | `binance`, `okx`, `bybit` (or aggregated `crypto`) | Compliant non-restricted region node (e.g., JP / TW) |
+| 4 | **Streaming** | `youtube`, `netflix`, `disney`, `tiktok`, `spotify`, `bilibili` (or aggregated `streaming`) | Media unlock nodes (`bilibili` direct or HK/TW) |
+| 5 | **Social** | `telegram`, `twitter`, `discord` (or aggregated `social`) | Proxy node (stable low-latency node for Telegram) |
+| 6 | **Dev** | `github` (or aggregated `dev`) | Proxy node |
+| 7 | **Tech** | `apple_cn` → `apple`, `google`, `microsoft` | `DIRECT` for `apple_cn`; route others as needed |
+| 8 | **Proxy** | `gfw`, `proxy` | `PROXY` (GFW or comprehensive non-CN proxy list) |
+| 9 | **Direct & LAN** | `lan` → `direct` (or `cn_domain`) → `cn_ip` | `DIRECT` (private networks & Mainland China) |
+| 10 | **Fallback** | `MATCH` / `FINAL` | `PROXY` (whitelist mode) or `DIRECT` (blacklist mode) |
 
 ## Processing Pipeline
 
@@ -79,7 +78,7 @@ To host it online, point **GitHub Pages** (`ruleset` branch, `/ (root)`) or **Cl
 
 ## Automation & Branch Isolation
 
-- **`main` branch**: Source configuration (`rulesets.yaml`), local overrides (`custom/*.list`), builder (`src/`), and tests (`tests/`).
+- **`main` branch**: Declarative upstream configuration (`rulesets.yaml`), builder (`src/`), web explorer (`web/`), and tests (`tests/`).
 - **`ruleset` branch**: Auto-generated client artifacts, `manifest.json` (with SHA-256 checksums), and a categorized `README.md` containing direct subscription URLs.
 - **GitHub Actions** (`.github/workflows/build.yml`):
   - Runs automatically on pushes to `main`, daily at `20:00 UTC` (`04:00 CST`), and on manual `workflow_dispatch`.
@@ -88,8 +87,7 @@ To host it online, point **GitHub Pages** (`ruleset` branch, `/ (root)`) or **Cl
 
 ## Repository Layout
 
-- `rulesets.yaml` — Declarative manifest of upstream sources, groups, overrides, targets, and `min_rules` thresholds
-- `custom/` — Local include/exclude override lists (no policy column)
+- `rulesets.yaml` — Declarative manifest of upstream sources, groups, targets, and `min_rules` thresholds
 - `src/` — IR models, fetcher, multi-format parsers, processor, 7-client emitters (including `.mrs` & `.srs` compilation), manifest generator, and CLI
 - `web/` — Static single-page Ruleset Explorer (`index.html`) copied into the `ruleset` branch root
 - `tests/` — Unit tests covering parsing, pruning precedence, domain/CIDR collapsing, emitters, and CLI

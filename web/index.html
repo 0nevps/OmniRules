@@ -857,7 +857,7 @@
         </div>
         <label id="includeCnWrap" class="checkbox-inline" style="display:none;">
           <input id="includeCnCheckbox" type="checkbox" />
-          Include cn_domain (100k+)
+          Include large lists (direct / cn_domain / proxy)
         </label>
         <button id="lookupBtn" class="btn btn-primary" type="button" style="display:none;">
           Scan Rules
@@ -954,9 +954,11 @@
       ];
 
       const RECOMMENDED_SET = [
-        "direct", "ads", "httpdns", "proxy", "ai", "crypto",
-        "streaming", "social", "dev", "apple_cn", "lan", "cn_domain", "cn_ip",
+        "ads", "httpdns", "ai", "crypto", "streaming", "social",
+        "dev", "apple_cn", "proxy", "lan", "direct", "cn_ip",
       ];
+
+      const LARGE_RULESETS = new Set(["cn_domain", "direct", "proxy"]);
 
       const state = {
         manifest: null,
@@ -1429,8 +1431,8 @@
           showToast("Enter a domain, keyword, or IP to scan");
           return;
         }
-        const includeCn = $("includeCnCheckbox").checked;
-        const targets = state.orderedNames.filter((n) => includeCn || n !== "cn_domain");
+        const includeLarge = $("includeCnCheckbox").checked;
+        const targets = state.orderedNames.filter((n) => includeLarge || !LARGE_RULESETS.has(n));
         const banner = $("lookupBanner");
         const status = $("lookupStatus");
         banner.classList.add("visible");
@@ -1472,7 +1474,7 @@
         await Promise.all(Array.from({ length: concurrency }, () => worker()));
         state.lookupMatches = matches;
         state.lookupQuery = q;
-        status.textContent = `Found ${matches.size} matching ruleset(s) for "${q}"${includeCn ? "" : " (cn_domain skipped)"}.`;
+        status.textContent = `Found ${matches.size} matching ruleset(s) for "${q}"${includeLarge ? "" : " (large lists skipped)"}.`;
         renderCards();
       }
 

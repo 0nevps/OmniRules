@@ -1,3 +1,0 @@
-# 本地自定义代理规则（不写策略名）
-DOMAIN-SUFFIX,github.com
-DOMAIN-SUFFIX,githubusercontent.com
