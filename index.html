@@ -963,7 +963,7 @@
         client: localStorage.getItem("rh_client") || "mihomo",
         mihomoMode: localStorage.getItem("rh_mihomo_mode") || "mrs", // mrs | list
         singboxMode: localStorage.getItem("rh_singbox_mode") || "srs", // srs | json
-        mirror: localStorage.getItem("rh_mirror") || (window.location.protocol.startsWith("http") ? "origin" : "raw"),
+        mirror: localStorage.getItem("or_mirror") || "raw",
         customPrefix: localStorage.getItem("rh_custom_prefix") || "",
         group: "All",
         searchMode: "filter", // filter | lookup
@@ -1586,7 +1586,7 @@
 
         $("mirrorSelect").addEventListener("change", (e) => {
           state.mirror = e.target.value;
-          localStorage.setItem("rh_mirror", state.mirror);
+          localStorage.setItem("or_mirror", state.mirror);
           $("customPrefixInput").style.display = state.mirror === "custom" ? "inline-block" : "none";
           renderCards();
         });
