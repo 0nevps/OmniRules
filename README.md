@@ -18,7 +18,7 @@ When configuring your proxy client, place rules from **top to bottom** in the fo
 
 | Priority | Group | Rulesets | Recommended Policy |
 | :---: | :--- | :--- | :--- |
-| 1 | **Reject** | `ads`, `httpdns` | `REJECT` (ad blocking, trackers & HTTPDNS blocking) |
+| 1 | **Reject** | `ads` (or `ads_lite`), `httpdns` | `REJECT` (ad blocking, trackers & HTTPDNS blocking) |
 | 2 | **AI** | `openai`, `claude`, `gemini`, `copilot` (or aggregated `ai`) | Dedicated AI node (e.g., US / SG) |
 | 3 | **Crypto** | `binance`, `okx`, `bybit` (or aggregated `crypto`) | Compliant non-restricted region node (e.g., JP / TW) |
 | 4 | **Streaming** | `youtube`, `netflix`, `disney`, `tiktok`, `spotify`, `bilibili` (or aggregated `streaming`) | Media unlock nodes (`bilibili` direct or HK/TW) |

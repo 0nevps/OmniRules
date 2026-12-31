@@ -853,7 +853,7 @@
         </div>
         <label id="includeCnWrap" class="checkbox-inline" style="display:none;">
           <input id="includeCnCheckbox" type="checkbox" />
-          Include large lists (direct / cn_domain / proxy)
+          Include large lists (ads / direct / cn_domain / proxy)
         </label>
         <button id="lookupBtn" class="btn btn-primary" type="button" style="display:none;">
           Scan Rules
@@ -958,7 +958,7 @@
         "dev", "apple_cn", "proxy", "lan", "direct", "cn_ip",
       ];
 
-      const LARGE_RULESETS = new Set(["cn_domain", "direct", "proxy"]);
+      const LARGE_RULESETS = new Set(["ads", "cn_domain", "direct", "proxy"]);
 
       const savedMirror = localStorage.getItem("or_mirror");
       const state = {

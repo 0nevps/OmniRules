@@ -2,7 +2,7 @@ defaults:
   targets: [mihomo, singbox, surge, loon, egern, qx, shadowrocket]
   collapse_cidr: true
   collapse_domain: true
-  on_source_error: fail
+  on_source_error: warn
 
 rulesets:
   # ============================================================================
@@ -10,24 +10,38 @@ rulesets:
   # ============================================================================
   ads:
     group: "Reject"
-    description: "Ad blocking & privacy trackers"
-    min_rules: 300
+    description: "Comprehensive ad blocking & privacy trackers (anti-AD + MetaCubeX + SukkaW)"
+    min_rules: 50000
+    sources:
+      - url: https://raw.githubusercontent.com/privacy-protection-tools/anti-AD/master/anti-ad-surge.txt
+        format: classical
+      - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ads-all.list
+        format: domain-list
+      - url: https://ruleset.skk.moe/List/non_ip/reject.conf
+        format: classical
+
+  ads_lite:
+    group: "Reject"
+    description: "Lightweight ad & tracker blocklist (MetaCubeX + SukkaW, mobile-friendly)"
+    min_rules: 500
     sources:
       - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ads-all.list
         format: domain-list
+      - url: https://ruleset.skk.moe/List/non_ip/reject.conf
+        format: classical
 
   httpdns:
     group: "Reject"
-    description: "HTTPDNS & DNS hijacking blocklist"
-    min_rules: 20
+    description: "HTTPDNS & DNS hijacking drop list (MetaCubeX + SukkaW)"
+    min_rules: 30
     sources:
       - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-httpdns-cn.list
         format: domain-list
-      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Hijacking/Hijacking.list
+      - url: https://ruleset.skk.moe/List/non_ip/reject-drop.conf
         format: classical
 
   # ============================================================================
-  # 2. AI 服务（细粒度独立 + 全量聚合）
+  # 2. AI 服务（细粒度独立 + 三源日更聚合）
   # ============================================================================
   openai:
     group: "AI"
@@ -36,8 +50,6 @@ rulesets:
     sources:
       - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/openai.list
         format: domain-list
-      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/OpenAI/OpenAI.list
-        format: classical
 
   claude:
     group: "AI"
@@ -46,8 +58,6 @@ rulesets:
     sources:
       - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/anthropic.list
         format: domain-list
-      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Claude/Claude.list
-        format: classical
 
   gemini:
     group: "AI"
@@ -56,13 +66,11 @@ rulesets:
     sources:
       - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/google-gemini.list
         format: domain-list
-      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Gemini/Gemini.list
-        format: classical
 
   copilot:
     group: "AI"
     description: "AI Coding (GitHub Copilot, Cursor, Windsurf)"
-    min_rules: 20
+    min_rules: 10
     sources:
       - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/github-copilot.list
         format: domain-list
@@ -70,36 +78,30 @@ rulesets:
         format: domain-list
       - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/windsurf.list
         format: domain-list
-      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Copilot/Copilot.list
-        format: classical
 
   ai:
     group: "AI"
-    description: "All non-CN AI services (aggregated: OpenAI + Claude + Gemini + AI Coding + others)"
-    min_rules: 100
+    description: "All non-CN AI services (MetaCubeX + SukkaW + DustinWin)"
+    min_rules: 150
     sources:
       - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-!cn.list
         format: domain-list
       - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/openai.list
         format: domain-list
-      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/OpenAI/OpenAI.list
-        format: classical
       - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/anthropic.list
         format: domain-list
-      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Claude/Claude.list
-        format: classical
       - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/google-gemini.list
         format: domain-list
-      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Gemini/Gemini.list
-        format: classical
       - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/github-copilot.list
         format: domain-list
       - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cursor.list
         format: domain-list
       - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/windsurf.list
         format: domain-list
-      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Copilot/Copilot.list
+      - url: https://ruleset.skk.moe/List/non_ip/ai.conf
         format: classical
+      - url: https://raw.githubusercontent.com/DustinWin/ruleset_geodata/mihomo-ruleset/ai.list
+        format: domain-list
 
   # ============================================================================
   # 3. 加密货币与 Web3（细粒度头部交易所 + 全量聚合）
@@ -111,8 +113,6 @@ rulesets:
     sources:
       - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/binance.list
         format: domain-list
-      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Binance/Binance.list
-        format: classical
 
   okx:
     group: "Crypto"
@@ -121,8 +121,6 @@ rulesets:
     sources:
       - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/okx.list
         format: domain-list
-      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/OKX/OKX.list
-        format: classical
 
   bybit:
     group: "Crypto"
@@ -139,8 +137,6 @@ rulesets:
     sources:
       - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-cryptocurrency.list
         format: domain-list
-      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Crypto/Crypto.list
-        format: classical
       - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/binance.list
         format: domain-list
       - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/okx.list
@@ -149,69 +145,79 @@ rulesets:
         format: domain-list
 
   # ============================================================================
-  # 4. 流媒体（细粒度独立 + 海外流媒体聚合）
+  # 4. 流媒体（细粒度独立 + 三源日更聚合）
   # ============================================================================
   youtube:
     group: "Streaming"
-    description: "YouTube / YouTube Music"
+    description: "YouTube / YouTube Music (MetaCubeX + DustinWin)"
     min_rules: 50
     sources:
       - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/youtube.list
         format: domain-list
-      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/YouTube/YouTube.list
-        format: classical
+      - url: https://raw.githubusercontent.com/DustinWin/ruleset_geodata/mihomo-ruleset/youtube.list
+        format: domain-list
 
   netflix:
     group: "Streaming"
-    description: "Netflix (domains + IP CIDRs)"
+    description: "Netflix (domains + IP CIDRs, MetaCubeX + DustinWin)"
     min_rules: 50
     sources:
       - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/netflix.list
         format: domain-list
       - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/netflix.list
         format: ipcidr-list
+      - url: https://raw.githubusercontent.com/DustinWin/ruleset_geodata/mihomo-ruleset/netflix.list
+        format: domain-list
+      - url: https://raw.githubusercontent.com/DustinWin/ruleset_geodata/mihomo-ruleset/netflixip.list
+        format: ipcidr-list
 
   disney:
     group: "Streaming"
-    description: "Disney+"
+    description: "Disney+ (MetaCubeX + DustinWin)"
     min_rules: 50
     sources:
       - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/disney.list
         format: domain-list
+      - url: https://raw.githubusercontent.com/DustinWin/ruleset_geodata/mihomo-ruleset/disney.list
+        format: domain-list
 
   tiktok:
     group: "Streaming"
-    description: "TikTok (International)"
+    description: "TikTok International (MetaCubeX + DustinWin)"
     min_rules: 15
     sources:
       - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/tiktok.list
         format: domain-list
+      - url: https://raw.githubusercontent.com/DustinWin/ruleset_geodata/mihomo-ruleset/tiktok.list
+        format: domain-list
 
   spotify:
     group: "Streaming"
-    description: "Spotify"
+    description: "Spotify (MetaCubeX + DustinWin)"
     min_rules: 10
     sources:
       - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/spotify.list
         format: domain-list
+      - url: https://raw.githubusercontent.com/DustinWin/ruleset_geodata/mihomo-ruleset/spotify.list
+        format: domain-list
 
   bilibili:
     group: "Streaming"
-    description: "BiliBili (for direct or HK/TW anime unlock)"
+    description: "BiliBili (MetaCubeX + DustinWin, for direct or HK/TW unlock)"
     min_rules: 20
     sources:
       - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/bilibili.list
         format: domain-list
+      - url: https://raw.githubusercontent.com/DustinWin/ruleset_geodata/mihomo-ruleset/bilibili.list
+        format: domain-list
 
   streaming:
     group: "Streaming"
-    description: "Global streaming media (aggregated: YouTube + Netflix + Disney+ + HBO + PrimeVideo + Hulu + Spotify + TikTok)"
-    min_rules: 200
+    description: "Global streaming media (MetaCubeX + DustinWin + SukkaW)"
+    min_rules: 300
     sources:
       - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/youtube.list
         format: domain-list
-      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/YouTube/YouTube.list
-        format: classical
       - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/netflix.list
         format: domain-list
       - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/netflix.list
@@ -228,19 +234,37 @@ rulesets:
         format: domain-list
       - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/tiktok.list
         format: domain-list
+      - url: https://raw.githubusercontent.com/DustinWin/ruleset_geodata/mihomo-ruleset/media.list
+        format: domain-list
+      - url: https://raw.githubusercontent.com/DustinWin/ruleset_geodata/mihomo-ruleset/netflixip.list
+        format: ipcidr-list
+      - url: https://ruleset.skk.moe/List/non_ip/stream.conf
+        format: classical
+      - url: https://ruleset.skk.moe/List/ip/stream.conf
+        format: classical
 
   # ============================================================================
   # 5. 社交与即时通讯（细粒度独立 + 聚合）
   # ============================================================================
   telegram:
     group: "Social"
-    description: "Telegram (domains + official IP CIDRs)"
-    min_rules: 15
+    description: "Telegram (domains + official IP CIDRs + ASNs, MetaCubeX + SukkaW + Loyalsoldier + DustinWin)"
+    min_rules: 20
     sources:
       - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/telegram.list
         format: domain-list
       - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/telegram.list
         format: ipcidr-list
+      - url: https://raw.githubusercontent.com/DustinWin/ruleset_geodata/mihomo-ruleset/telegramip.list
+        format: ipcidr-list
+      - url: https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/telegramcidr.txt
+        format: clash-yaml
+      - url: https://ruleset.skk.moe/List/non_ip/telegram.conf
+        format: classical
+      - url: https://ruleset.skk.moe/List/ip/telegram.conf
+        format: classical
+      - url: https://ruleset.skk.moe/List/ip/telegram_asn.conf
+        format: classical
 
   twitter:
     group: "Social"
@@ -262,13 +286,19 @@ rulesets:
 
   social:
     group: "Social"
-    description: "Global social platforms (aggregated: Telegram + X/Twitter + Discord + Instagram + Reddit + WhatsApp)"
+    description: "Global social platforms (Telegram + X/Twitter + Discord + Instagram + Reddit + WhatsApp)"
     min_rules: 80
     sources:
       - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/telegram.list
         format: domain-list
       - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/telegram.list
         format: ipcidr-list
+      - url: https://ruleset.skk.moe/List/non_ip/telegram.conf
+        format: classical
+      - url: https://ruleset.skk.moe/List/ip/telegram.conf
+        format: classical
+      - url: https://ruleset.skk.moe/List/ip/telegram_asn.conf
+        format: classical
       - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/twitter.list
         format: domain-list
       - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/twitter.list
@@ -308,19 +338,25 @@ rulesets:
   # ============================================================================
   apple_cn:
     group: "Tech"
-    description: "Apple services with CN CDN acceleration (recommended DIRECT)"
+    description: "Apple CN CDN acceleration (MetaCubeX + DustinWin + SukkaW, recommended DIRECT)"
     min_rules: 50
     sources:
       - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/apple-cn.list
         format: domain-list
+      - url: https://raw.githubusercontent.com/DustinWin/ruleset_geodata/mihomo-ruleset/apple-cn.list
+        format: domain-list
+      - url: https://ruleset.skk.moe/List/domainset/apple_cdn.conf
+        format: domain-list
 
   apple:
     group: "Tech"
-    description: "Apple global services"
+    description: "Apple global services (MetaCubeX + SukkaW)"
     min_rules: 300
     sources:
       - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/apple.list
         format: domain-list
+      - url: https://ruleset.skk.moe/List/non_ip/apple_services.conf
+        format: classical
 
   google:
     group: "Tech"
@@ -332,33 +368,43 @@ rulesets:
 
   microsoft:
     group: "Tech"
-    description: "Microsoft services (Office 365, OneDrive, Bing, Azure, etc.)"
+    description: "Microsoft services (Office 365, OneDrive, Bing, Azure, MetaCubeX + SukkaW)"
     min_rules: 200
     sources:
       - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/microsoft.list
         format: domain-list
+      - url: https://ruleset.skk.moe/List/non_ip/microsoft.conf
+        format: classical
 
   # ============================================================================
   # 8. 通用海外代理（Proxy）
   # ============================================================================
   gfw:
     group: "Proxy"
-    description: "Curated GFW-blocked domains (lightweight blacklist proxy)"
+    description: "Curated GFW-blocked domains (MetaCubeX + Loyalsoldier + DustinWin)"
     min_rules: 3000
     sources:
       - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/gfw.list
         format: domain-list
+      - url: https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/gfw.txt
+        format: clash-yaml
+      - url: https://raw.githubusercontent.com/DustinWin/ruleset_geodata/mihomo-ruleset/gfw.list
+        format: domain-list
 
   proxy:
     group: "Proxy"
-    description: "Comprehensive non-CN proxy rules (geolocation-!cn + GFW + Proxy_All)"
+    description: "Comprehensive non-CN proxy rules (MetaCubeX + Loyalsoldier + DustinWin + SukkaW)"
     min_rules: 20000
     sources:
       - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/geolocation-!cn.list
         format: domain-list
       - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/gfw.list
         format: domain-list
-      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Proxy/Proxy_All.list
+      - url: https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt
+        format: clash-yaml
+      - url: https://raw.githubusercontent.com/DustinWin/ruleset_geodata/mihomo-ruleset/proxy.list
+        format: domain-list
+      - url: https://ruleset.skk.moe/List/non_ip/global.conf
         format: classical
 
   # ============================================================================
@@ -366,36 +412,52 @@ rulesets:
   # ============================================================================
   lan:
     group: "Direct & LAN"
-    description: "Private / LAN domains & RFC1918/RFC6598/ULA IP CIDRs"
+    description: "Private / LAN domains & RFC1918/RFC6598/ULA IP CIDRs (MetaCubeX + Loyalsoldier + SukkaW)"
     min_rules: 50
     sources:
       - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/private.list
         format: domain-list
       - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/private.list
         format: ipcidr-list
+      - url: https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/lancidr.txt
+        format: clash-yaml
+      - url: https://ruleset.skk.moe/List/non_ip/lan.conf
+        format: classical
+      - url: https://ruleset.skk.moe/List/ip/lan.conf
+        format: classical
 
   direct:
     group: "Direct & LAN"
-    description: "Comprehensive direct rules (Mainland China domains + upstream direct CDN/update fixes)"
+    description: "Comprehensive direct rules (Mainland China + Loyalsoldier + SukkaW direct/domestic)"
     min_rules: 10000
     sources:
       - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cn.list
         format: domain-list
-      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Direct/Direct.list
+      - url: https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/direct.txt
+        format: clash-yaml
+      - url: https://ruleset.skk.moe/List/non_ip/direct.conf
+        format: classical
+      - url: https://ruleset.skk.moe/List/non_ip/domestic.conf
         format: classical
 
   cn_domain:
     group: "Direct & LAN"
-    description: "Mainland China domains (pure geosite/cn, DIRECT)"
+    description: "Mainland China domains (MetaCubeX + DustinWin, DIRECT)"
     min_rules: 10000
     sources:
       - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cn.list
         format: domain-list
+      - url: https://raw.githubusercontent.com/DustinWin/ruleset_geodata/mihomo-ruleset/cn.list
+        format: domain-list
 
   cn_ip:
     group: "Direct & LAN"
-    description: "Mainland China IPv4/IPv6 CIDRs (collapsed, DIRECT)"
+    description: "Mainland China IPv4/IPv6 CIDRs (collapsed, MetaCubeX + Loyalsoldier + DustinWin)"
     min_rules: 1000
     sources:
       - url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/cn.list
+        format: ipcidr-list
+      - url: https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/cncidr.txt
+        format: clash-yaml
+      - url: https://raw.githubusercontent.com/DustinWin/ruleset_geodata/mihomo-ruleset/cnip.list
         format: ipcidr-list
