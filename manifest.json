@@ -43,30 +43,30 @@
     "ads": {
       "group": "Reject",
       "description": "Comprehensive ad blocking & privacy trackers (anti-AD + MetaCubeX + SukkaW)",
-      "total_rules": 107527,
+      "total_rules": 108940,
       "counts_by_type": {
         "DOMAIN": 54,
-        "DOMAIN-SUFFIX": 107271,
+        "DOMAIN-SUFFIX": 108684,
         "DOMAIN-KEYWORD": 151,
         "IP-CIDR": 47,
         "IP-CIDR6": 4
       },
       "files": {
         "egern/ads.yaml": {
-          "sha256": "61651cd8a3a8fc00401ce177c899e8956e8dc6b024c3931969f944086ab00674",
-          "size": 2267952
+          "sha256": "7733c818d6df260ef56d061eb801db5dceb8d4595274b66adb7dc8950d4998d5",
+          "size": 2295401
         },
         "loon/ads.list": {
-          "sha256": "5fd7c0898f230d800889ca819da6f079aa63967012c08a721cd44f4454895650",
-          "size": 3558213
+          "sha256": "d47045754f03cc5e863290a2de976bb06428951b3640fefbd71ee7e201fc245f",
+          "size": 3602618
         },
         "mihomo/ads.list": {
-          "sha256": "5fd7c0898f230d800889ca819da6f079aa63967012c08a721cd44f4454895650",
-          "size": 3558213
+          "sha256": "d47045754f03cc5e863290a2de976bb06428951b3640fefbd71ee7e201fc245f",
+          "size": 3602618
         },
         "mihomo/ads_domain.mrs": {
-          "sha256": "ee2472b4f143bcbaa3926b2dd40096cd7c9790c526e14e5a4cfb7ac181b187d0",
-          "size": 913225
+          "sha256": "2529ad48aae41287a2941a4994aa5702de20a24928240b833d08a2623100e81b",
+          "size": 923486
         },
         "mihomo/ads_extra.list": {
           "sha256": "3f652847994ce2ff7cef8e0702ff5f09fabed16dace17ea29ad948e64fa3f64f",
@@ -77,24 +77,24 @@
           "size": 317
         },
         "qx/ads.list": {
-          "sha256": "0e2f40aec082a9e80c50c1269a235036187bf1f66a55b383dbc93977041c0b22",
-          "size": 3342700
+          "sha256": "38cd8d97f2c55b2437d67a9dc89ddb46afee52349544764032ed3b927b6906cb",
+          "size": 3384279
         },
         "shadowrocket/ads.list": {
-          "sha256": "999fe0b7966759f265e18288a2a2db3c57af046fa4a6c1621e5031fbbfb7c7ca",
-          "size": 3558209
+          "sha256": "f59cd682340c604c2d7859069e01727ca2071f90c53a74041055188feced0d85",
+          "size": 3602614
         },
         "singbox/ads.json": {
-          "sha256": "940cbe071af6ec6d382eaebac7e4bf11b7cd9496013bd1a5a648f7a183bb9034",
-          "size": 3235780
+          "sha256": "4f936cd8ca39c76928c2947d3f92a124504c92471dfe9a15fa7b331709b23b4e",
+          "size": 3275946
         },
         "singbox/ads.srs": {
-          "sha256": "f98615e7c04b1da9da74c5a162f6a1faa58470914613d00d512c858d7ca2bfb4",
-          "size": 824041
+          "sha256": "9663025406d6435facee0f0e8ff67b5013caa6013ce8b37a18ad6cf9231e3b02",
+          "size": 833623
         },
         "surge/ads.list": {
-          "sha256": "5fd7c0898f230d800889ca819da6f079aa63967012c08a721cd44f4454895650",
-          "size": 3558213
+          "sha256": "d47045754f03cc5e863290a2de976bb06428951b3640fefbd71ee7e201fc245f",
+          "size": 3602618
         }
       }
     },
@@ -503,94 +503,94 @@
     "cn_domain": {
       "group": "Direct & LAN",
       "description": "Mainland China domains (MetaCubeX + DustinWin, DIRECT)",
-      "total_rules": 108527,
+      "total_rules": 108574,
       "counts_by_type": {
         "DOMAIN": 402,
-        "DOMAIN-SUFFIX": 108125
+        "DOMAIN-SUFFIX": 108172
       },
       "files": {
         "egern/cn_domain.yaml": {
-          "sha256": "3fbaa1f86d695606ea0b18009c5ab3d30022dd87805edb75af265fb4a9abaabd",
-          "size": 1585790
+          "sha256": "75ab67a9b1754bf1e081af2b1644e391cee4fce1fdd61f17bf8ebc17a8a8740a",
+          "size": 1586510
         },
         "loon/cn_domain.list": {
-          "sha256": "adc66c61b5033d3422c2dd4f7645a1112c81f24944e58d5299d4627a2b04f31d",
-          "size": 2885252
+          "sha256": "f51892dedc93df7f4d6b808a7402b363245dc591827cbb1e0baacdb8e3e786af",
+          "size": 2886536
         },
         "mihomo/cn_domain.list": {
-          "sha256": "adc66c61b5033d3422c2dd4f7645a1112c81f24944e58d5299d4627a2b04f31d",
-          "size": 2885252
+          "sha256": "f51892dedc93df7f4d6b808a7402b363245dc591827cbb1e0baacdb8e3e786af",
+          "size": 2886536
         },
         "mihomo/cn_domain_domain.mrs": {
-          "sha256": "ebcd903f7c00ca5267e6d9017b2ded1fdfd4670e3919459a7d9986a0a10f2350",
-          "size": 519734
+          "sha256": "a6e45161a46fca38aeb6836afdf8401ca1af3e315bf238fbf459d07cfdf31b35",
+          "size": 519974
         },
         "qx/cn_domain.list": {
-          "sha256": "5132dd109154a025c8b942b28e3d4f17b506d92a3a50a95581a82a0c2b3ec834",
-          "size": 2668198
+          "sha256": "9ba99c8c17bd2576f6bb1d7147cedd34a8a4a6d4fc4bad962bf1fbb69aa7c561",
+          "size": 2669388
         },
         "shadowrocket/cn_domain.list": {
-          "sha256": "adc66c61b5033d3422c2dd4f7645a1112c81f24944e58d5299d4627a2b04f31d",
-          "size": 2885252
+          "sha256": "f51892dedc93df7f4d6b808a7402b363245dc591827cbb1e0baacdb8e3e786af",
+          "size": 2886536
         },
         "singbox/cn_domain.json": {
-          "sha256": "3e52a5cbf7933af32ad9991365a0bd43dff4a6e072e3b2e20da239d416d2f006",
-          "size": 2562592
+          "sha256": "fb997c75c41daba37fc23f472e504b80a72ceb249edbf68a464dfd3db7da420e",
+          "size": 2563735
         },
         "singbox/cn_domain.srs": {
-          "sha256": "9ade72db90bb7895c1b95e342144d956a8ddc275bd875058da1d133fdd532f0e",
-          "size": 427890
+          "sha256": "d3bd2a2c17bd5b28faf345788f3e71f5fe0ae53f2703b180b7595b87900922c8",
+          "size": 427926
         },
         "surge/cn_domain.list": {
-          "sha256": "adc66c61b5033d3422c2dd4f7645a1112c81f24944e58d5299d4627a2b04f31d",
-          "size": 2885252
+          "sha256": "f51892dedc93df7f4d6b808a7402b363245dc591827cbb1e0baacdb8e3e786af",
+          "size": 2886536
         }
       }
     },
     "cn_ip": {
       "group": "Direct & LAN",
       "description": "Mainland China IPv4/IPv6 CIDRs (collapsed, MetaCubeX + Loyalsoldier + DustinWin)",
-      "total_rules": 9547,
+      "total_rules": 9553,
       "counts_by_type": {
-        "IP-CIDR": 6416,
-        "IP-CIDR6": 3131
+        "IP-CIDR": 6417,
+        "IP-CIDR6": 3136
       },
       "files": {
         "egern/cn_ip.yaml": {
-          "sha256": "f5d83532e54c8b5e1adecce7302a872004e866f23ca1135aceba6364f01843b5",
-          "size": 170541
+          "sha256": "9ae2fc32d8e95bb58c5a3723bf7262f41772210560680b5409960781d596b5b4",
+          "size": 170669
         },
         "loon/cn_ip.list": {
-          "sha256": "724a0b254a3c70178c933e8b19c2ef39beaefc241762c97537680ce440fec788",
-          "size": 335927
+          "sha256": "b20dbfdaf15aff3323483a68940319f5a3463560be9071ab289c0a99831682d2",
+          "size": 336162
         },
         "mihomo/cn_ip.list": {
-          "sha256": "724a0b254a3c70178c933e8b19c2ef39beaefc241762c97537680ce440fec788",
-          "size": 335927
+          "sha256": "b20dbfdaf15aff3323483a68940319f5a3463560be9071ab289c0a99831682d2",
+          "size": 336162
         },
         "mihomo/cn_ip_ip.mrs": {
-          "sha256": "66a97af919f98f3a805cfe0d7bc00a57789e5b04bd3c13bcbe18b3505be9b7f3",
-          "size": 40204
+          "sha256": "75182a315cf396bf1521c97774d504d5f677692cfacf986df1ed375e99c01e03",
+          "size": 40244
         },
         "qx/cn_ip.list": {
-          "sha256": "1fe355e4272c81d362da10506e62e9dabc682509c62089886d3300a10fcf5386",
-          "size": 230910
+          "sha256": "72216deebf91e741c8a8cb3c86a2c137d67a7683c2eabd48ca3daa6f03dab48a",
+          "size": 231079
         },
         "shadowrocket/cn_ip.list": {
-          "sha256": "a673160ee25c3389bbbae377b4b49e3fdbf64ede145b848e27512577b818d6d6",
-          "size": 332796
+          "sha256": "752ea9cc4538e4102bb46e684ef8ef2c96fcafe7fe684aa848404160067a7f41",
+          "size": 333026
         },
         "singbox/cn_ip.json": {
-          "sha256": "6d1a1aa10bd6d2bf733b619fbda25ceb4b0521f6edf8db5be9da2292ba8a6b65",
-          "size": 256495
+          "sha256": "d5e376c89a622f552733ddf1bd3c008e542b1bf4124492ad39e0789d082ab533",
+          "size": 256677
         },
         "singbox/cn_ip.srs": {
-          "sha256": "3f336435e18668ce8c8a5d5e02c726e8574f4ef45656a07c1ae0064bb65f67c1",
-          "size": 38686
+          "sha256": "d10f54c43e7a2ad842ba9e90903565d6a62b15e04d4182626197c6d62ea2f472",
+          "size": 38714
         },
         "surge/cn_ip.list": {
-          "sha256": "724a0b254a3c70178c933e8b19c2ef39beaefc241762c97537680ce440fec788",
-          "size": 335927
+          "sha256": "b20dbfdaf15aff3323483a68940319f5a3463560be9071ab289c0a99831682d2",
+          "size": 336162
         }
       }
     },
@@ -738,53 +738,53 @@
     "direct": {
       "group": "Direct & LAN",
       "description": "Comprehensive direct rules (Mainland China + Loyalsoldier + SukkaW direct/domestic)",
-      "total_rules": 108381,
+      "total_rules": 108428,
       "counts_by_type": {
         "DOMAIN": 28,
-        "DOMAIN-SUFFIX": 108308,
+        "DOMAIN-SUFFIX": 108355,
         "DOMAIN-KEYWORD": 9,
         "PROCESS-NAME": 36
       },
       "files": {
         "egern/direct.yaml": {
-          "sha256": "bfce0fd34b963cf08e43b7c197b5731205987b14a0182add69aba83bb0d47b85",
-          "size": 1578509
+          "sha256": "d7635425f3f3897415f590d354deb2ba024e9f117816fe99ea6814201d89ede7",
+          "size": 1579229
         },
         "loon/direct.list": {
-          "sha256": "19f8894dbdfa49e5888bb03c25ff946a24407fae48abd21b643bae11f726ba36",
-          "size": 2878394
+          "sha256": "9168535b05a345cfe67553800e6d2addb11a29393aa96327c4c1760d3fa4b43b",
+          "size": 2879678
         },
         "mihomo/direct.list": {
-          "sha256": "9aa27173ea217d495acf2049a3bebb6e0ff0c17d372486d62dafc401f0ad4fb4",
-          "size": 2879274
+          "sha256": "a4ceee39e5c3d2d363a28ca938ba4d8227da0430693ad8e030251a3cf9862e9d",
+          "size": 2880558
         },
         "mihomo/direct_domain.mrs": {
-          "sha256": "4bef032c256effe1cc999e255606af45636c7d324149431084dcb06a735f6656",
-          "size": 518292
+          "sha256": "903e87839ebf7a74cfd30315a22615364a9cb5ddce747438ee6afd52a819d378",
+          "size": 518413
         },
         "mihomo/direct_extra.list": {
           "sha256": "9c10f0625ad582f0e05b9e71ccf94b08b58ccd25d2675dc439856bdf0b09ccac",
           "size": 1105
         },
         "qx/direct.list": {
-          "sha256": "9599e3ffda22231f838e0a648e4bb132ce239f474d88031e89d25370d2fc5cb8",
-          "size": 2661704
+          "sha256": "f942c20185902511ec0adda9491403187e0a5756869c38c732735ef80702492a",
+          "size": 2662894
         },
         "shadowrocket/direct.list": {
-          "sha256": "19f8894dbdfa49e5888bb03c25ff946a24407fae48abd21b643bae11f726ba36",
-          "size": 2878394
+          "sha256": "9168535b05a345cfe67553800e6d2addb11a29393aa96327c4c1760d3fa4b43b",
+          "size": 2879678
         },
         "singbox/direct.json": {
-          "sha256": "88c106ed1e7d319ae9735b14332ef69d5fe0697f9315fb37a7d4a14537cc2a4f",
-          "size": 2554539
+          "sha256": "7bef1fcea0ec446de5a6838ee42b3f0923baa927d3730dae928f827666be34de",
+          "size": 2555682
         },
         "singbox/direct.srs": {
-          "sha256": "cd9897a5f49d4bf6ee95926c44363995d0522a28ec3755a0aad7568dd89b327d",
-          "size": 426493
+          "sha256": "c7501337071e272b33f5297fdc42821ed0167813edecc09925ea0b4abb8c1932",
+          "size": 426633
         },
         "surge/direct.list": {
-          "sha256": "9aa27173ea217d495acf2049a3bebb6e0ff0c17d372486d62dafc401f0ad4fb4",
-          "size": 2879274
+          "sha256": "a4ceee39e5c3d2d363a28ca938ba4d8227da0430693ad8e030251a3cf9862e9d",
+          "size": 2880558
         }
       }
     },

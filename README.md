@@ -6,7 +6,7 @@
 
 | Group | Ruleset | Description | Total | Domain | IP | Other |
 | :--- | :--- | :--- | ---: | ---: | ---: | ---: |
-| Reject | `ads` | Comprehensive ad blocking & privacy trackers (anti-AD + MetaCubeX + SukkaW) | 107527 | 107476 | 51 | 0 |
+| Reject | `ads` | Comprehensive ad blocking & privacy trackers (anti-AD + MetaCubeX + SukkaW) | 108940 | 108889 | 51 | 0 |
 | Reject | `ads_lite` | Lightweight ad & tracker blocklist (MetaCubeX + SukkaW, mobile-friendly) | 1263 | 1212 | 51 | 0 |
 | Reject | `httpdns` | HTTPDNS & DNS hijacking drop list (MetaCubeX + SukkaW) | 79 | 79 | 0 | 0 |
 | AI | `openai` | OpenAI / ChatGPT / Sora | 29 | 29 | 0 | 0 |
@@ -38,9 +38,9 @@
 | Proxy | `gfw` | Curated GFW-blocked domains (MetaCubeX + Loyalsoldier + DustinWin) | 4515 | 4515 | 0 | 0 |
 | Proxy | `proxy` | Comprehensive non-CN proxy rules (MetaCubeX + Loyalsoldier + DustinWin + SukkaW) | 21774 | 21774 | 0 | 0 |
 | Direct & LAN | `lan` | Private / LAN domains & RFC1918/RFC6598/ULA IP CIDRs (MetaCubeX + Loyalsoldier + SukkaW) | 173 | 145 | 28 | 0 |
-| Direct & LAN | `direct` | Comprehensive direct rules (Mainland China + Loyalsoldier + SukkaW direct/domestic) | 108381 | 108345 | 0 | 36 |
-| Direct & LAN | `cn_domain` | Mainland China domains (MetaCubeX + DustinWin, DIRECT) | 108527 | 108527 | 0 | 0 |
-| Direct & LAN | `cn_ip` | Mainland China IPv4/IPv6 CIDRs (collapsed, MetaCubeX + Loyalsoldier + DustinWin) | 9547 | 0 | 9547 | 0 |
+| Direct & LAN | `direct` | Comprehensive direct rules (Mainland China + Loyalsoldier + SukkaW direct/domestic) | 108428 | 108392 | 0 | 36 |
+| Direct & LAN | `cn_domain` | Mainland China domains (MetaCubeX + DustinWin, DIRECT) | 108574 | 108574 | 0 | 0 |
+| Direct & LAN | `cn_ip` | Mainland China IPv4/IPv6 CIDRs (collapsed, MetaCubeX + Loyalsoldier + DustinWin) | 9553 | 0 | 9553 | 0 |
 
 ## Direct Subscription Links
 
