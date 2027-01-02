@@ -6,7 +6,7 @@
 
 | Group | Ruleset | Description | Total | Domain | IP | Other |
 | :--- | :--- | :--- | ---: | ---: | ---: | ---: |
-| Reject | `ads` | Comprehensive ad blocking & privacy trackers (anti-AD + MetaCubeX + SukkaW) | 108940 | 108889 | 51 | 0 |
+| Reject | `ads` | Comprehensive ad blocking & privacy trackers (anti-AD + MetaCubeX + SukkaW) | 109238 | 109187 | 51 | 0 |
 | Reject | `ads_lite` | Lightweight ad & tracker blocklist (MetaCubeX + SukkaW, mobile-friendly) | 1263 | 1212 | 51 | 0 |
 | Reject | `httpdns` | HTTPDNS & DNS hijacking drop list (MetaCubeX + SukkaW) | 79 | 79 | 0 | 0 |
 | AI | `openai` | OpenAI / ChatGPT / Sora | 29 | 29 | 0 | 0 |
@@ -32,7 +32,7 @@
 | Dev | `github` | GitHub / GitHub Assets / Releases | 40 | 40 | 0 | 0 |
 | Dev | `dev` | Developer platforms & package registries (GitHub, Docker, npm, PyPI, etc.) | 689 | 689 | 0 | 0 |
 | Tech | `apple_cn` | Apple CN CDN acceleration (MetaCubeX + DustinWin + SukkaW, recommended DIRECT) | 250 | 250 | 0 | 0 |
-| Tech | `apple` | Apple global services (MetaCubeX + SukkaW) | 1437 | 1428 | 1 | 8 |
+| Tech | `apple` | Apple global services (MetaCubeX + SukkaW) | 1441 | 1428 | 5 | 8 |
 | Tech | `google` | Google services (Search, Gmail, Drive, Cloud, etc.) | 869 | 869 | 0 | 0 |
 | Tech | `microsoft` | Microsoft services (Office 365, OneDrive, Bing, Azure, MetaCubeX + SukkaW) | 668 | 668 | 0 | 0 |
 | Proxy | `gfw` | Curated GFW-blocked domains (MetaCubeX + Loyalsoldier + DustinWin) | 4515 | 4515 | 0 | 0 |
@@ -40,7 +40,7 @@
 | Direct & LAN | `lan` | Private / LAN domains & RFC1918/RFC6598/ULA IP CIDRs (MetaCubeX + Loyalsoldier + SukkaW) | 173 | 145 | 28 | 0 |
 | Direct & LAN | `direct` | Comprehensive direct rules (Mainland China + Loyalsoldier + SukkaW direct/domestic) | 108428 | 108392 | 0 | 36 |
 | Direct & LAN | `cn_domain` | Mainland China domains (MetaCubeX + DustinWin, DIRECT) | 108574 | 108574 | 0 | 0 |
-| Direct & LAN | `cn_ip` | Mainland China IPv4/IPv6 CIDRs (collapsed, MetaCubeX + Loyalsoldier + DustinWin) | 9553 | 0 | 9553 | 0 |
+| Direct & LAN | `cn_ip` | Mainland China IPv4/IPv6 CIDRs (collapsed, MetaCubeX + Loyalsoldier + DustinWin) | 9558 | 0 | 9558 | 0 |
 
 ## Direct Subscription Links
 

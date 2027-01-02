@@ -1427,3 +1427,7 @@ DOMAIN-SUFFIX,xn--ohq11k7pl25iyo8a.cn
 DOMAIN-SUFFIX,xn--ruq8a011kt6y.xn--hxt814e
 DOMAIN-SUFFIX,yourmonsterbeats.com
 IP-CIDR,17.0.0.0/8,no-resolve
+IP-CIDR,2403:300:a42::/48,no-resolve
+IP-CIDR,2403:300:a51::/48,no-resolve
+IP-CIDR,2620:149:a44::/48,no-resolve
+IP-CIDR,2a01:b740:a42::/48,no-resolve
